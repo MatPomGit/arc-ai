@@ -8,12 +8,13 @@ Automatycznym źródłem jest [config/documentation-policy.json](../config/docum
 
 | Dokument | Limit znaków |
 | --- | ---: |
-| `AGENTS.md`, `README.md`, `ARCHITECTURE.md` | 12 000 |
+| `README.md` | 8 000 |
+| `AGENTS.md`, `ARCHITECTURE.md` | 12 000 |
 | `SECURITY.md`, procedura agentów, runbook | 10 000 |
 | `CODE_OF_CONDUCT.md`, `SUPPORT.md`, pojedynczy ADR | 6 000–6 500 |
 | `GOVERNANCE.md` | 7 000 |
 | Rozdziały architektury i bezpieczeństwa | 8 500 |
-| Publiczna strona `pages/**/*.md` | 6 000 |
+| Publiczna strona `site/**/*.md` | 6 000 |
 | Pozostałe `docs/**/*.md` | 10 000 |
 
 Kontrole `python scripts/validate_documentation.py` i `python scripts/validate_pages.py` są częścią CI. Przekroczenie limitu to `FAIL` z liczbą znaków i ścieżką. Nie skracaj kluczowych dowodów lub zapisów naukowych tylko dla osiągnięcia limitu. W razie przepełnienia wyeliminuj powtórzenia, przenieś szczegóły do właściwego istniejącego dokumentu albo utwórz jeden uzasadniony aneks z odnośnikiem, zamiast automatycznie zwiększać limit.
@@ -29,3 +30,5 @@ Kontrole `python scripts/validate_documentation.py` i `python scripts/validate_p
 **Pierwsza strona Pages:** użyj odrębnego `site/`, zatwierdź każdy plik i zewnętrzną widoczność, usuń instrukcje agentowe, uwagi redakcyjne i wewnętrzne metadane. Najpierw przegląd, potem osobna autoryzacja publikacji.
 
 **Przed wydaniem:** potwierdź licencję, bezpieczeństwo, prawa do treści, aktualność SHA, statusy artykułów, wygenerowany katalog i wynik testów. Przed zmianą każdej polityki zachowaj dokładny SHA i decyzję review.
+
+Zasady pakietów naukowych i wspólne limity: [standard ARC](arc-standard.md).
