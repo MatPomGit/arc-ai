@@ -53,3 +53,6 @@ Każda publikacja, szkic manuskryptu i pozycja portfolio przygotowywana w ramach
 ## Wspólny standard dokumentacji
 
 Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate_arc_standard.py --report`. Własne nowe prace muszą spełniać wspólny kontrakt; zastane braki usuwać bez wymyślania dowodów.
+
+## KISS / DRY / YAGNI
+Twórz wyłącznie potrzebne katalogi. Metody i wyniki przy właściwym manuskrypcie; konfiguracja w `config/`, schematy w `schemas/`, dokumentacja w `docs/`, skrypty w `scripts/`, testy i syntetyczne przykłady w `tests/`. Źródła strony: `site/`; wynik: `build/site/`. Nie duplikuj metadanych, aparatury ani oprogramowania. Zachowuj zweryfikowane archiwa migracyjne.
