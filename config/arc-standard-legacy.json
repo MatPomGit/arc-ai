@@ -1,0 +1,93 @@
+{
+  "standard_version": "1.0.0",
+  "missing": {
+    "manuscripts/MSC-AAL-P01": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AAL-P03": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AAL-P04": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AAL-P05": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AAL-P09": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AAL-P10": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AAL-P11": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AFFECT-P01": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AFFECT-P02": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AFFECT-P03": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AFFECT-P04": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AFFECT-P06": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AFFECT-P08": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AGENT-P01": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AR-P19": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-AR-P20": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-POLICY-P01": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-POLICY-P02": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-SYNC-P01": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-SYNC-P02": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-SYNC-P03": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ],
+    "manuscripts/MSC-ZAH-P06": [
+      "journal-targets.md",
+      "CHANGELOG.md"
+    ]
+  }
+}
