@@ -34,7 +34,7 @@ REQUIRED = (
     "program.json", "config/research-lines.json", "docs/research-lines.md",
     "config/projects.json", "config/papers-v2.json",
     "config/dependencies-v2.json", "docs/registry.md",
-    "equipment/README.md", "software/README.md",
+    "docs/equipment.md", "docs/software.md",
     "docs/index.md", "docs/scientific-scope.md", "docs/publication-policy.md",
     "docs/data-policy.md", "docs/submodules.md", "docs/pages.md",
     "docs/releases.md",
