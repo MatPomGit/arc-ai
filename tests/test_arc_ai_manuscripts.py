@@ -54,7 +54,7 @@ class AiManuscriptTests(unittest.TestCase):
                 })
                 self.assertEqual(p["study_plan"], f"manuscripts/{p['id']}/study.yaml")
                 for name in ("main.tex", "study.yaml", "references.bib",
-                             "README.md", "journal_targets.md"):
+                             "README.md", "journal-targets.md"):
                     file = base / name
                     self.assertTrue(file.is_file(), file)
                     self.assertFalse(file.is_symlink(), file)
@@ -65,7 +65,7 @@ class AiManuscriptTests(unittest.TestCase):
                 self.assertIn(r"\end{document}", tex)
                 self.assertIn("No empirical", tex)
                 self.assertIn(p["id"], (base / "README.md").read_text(encoding="utf-8"))
-                targets = (base / "journal_targets.md").read_text(encoding="utf-8")
+                targets = (base / "journal-targets.md").read_text(encoding="utf-8")
                 self.assertEqual(len(re.findall(r"(?m)^[123]\. ", targets)), 3)
 
     def test_candidates_remain_held_and_existing_stages_preserved(self):
