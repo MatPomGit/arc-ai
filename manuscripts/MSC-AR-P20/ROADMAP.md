@@ -1,21 +1,18 @@
-# Roadmap: MSC-AR-P20: Kontrfaktyczna ocena polityk XR
+# Roadmap: MSC-AR-P20: Kontrfaktyczna ocena XR
 
-Wersja 0.1.0, 2026-11-30. Status planu: PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit). Źródła: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Przed wykonaniem sprawdzić aktualne Issues i PR; nie tworzyć równoległej kolejki.
+Wersja 0.1.1, 2026-11-30. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
-| ID | Zadanie | Kryterium odbioru i wymagany dowód | Zależność | Stan |
-| --- | --- | --- | --- | --- |
-| T01 | Audyt nowości i wykonalności: Audyt off-policy evaluation; rozstrzygnąć granicę wobec POLICY-P02, który bada braki zależne od interwencji. | results/evidence-audit.md: źródła pierwotne, luka i decyzja GO/NO-GO | brak | NOT_RUN |
-| T02 | Uzgodnienie i zamrożenie protokołu: Zamrozić wartość alternatywnej polityki, horyzont, decyzje, propensities i warunki identyfikacji; główny kontrast przy pełnej obserwacji zgodnie z study.md. | study.md i study.yaml: spójne definicje, estymand, komparator, jednostka, progi, reguły braków i zgody | T01 GO | BLOCKED |
-| T03 | Minimalny pipeline i testy: Zbudować syntetyczny replay z prawdą wartości; porównać direct method, IPS i doubly robust. | analysis/ i tests/: manifest wersji, deterministyczne fixture i log testów | T02 | BLOCKED |
-| T04 | Pilotaż lub symulacja precyzji: Sprawdzić positivity, efektywną liczebność, oracle i pokrycie przedziałów; niepełne logi tylko w odrębnej analizie wrażliwości po uzgodnieniu main.tex. | results/feasibility.md: precyzja, kryteria akceptacji i decyzja GO/NO-GO | T03 | BLOCKED |
-| T05 | Zatwierdzona ewaluacja: Wykonać benchmark rozłącznych trajektorii i polityk o kontrolowanym overlap. | results/manifest.json: SHA, wersje, seedy/podziały, log QC i odstępstwa | T04 GO i wymagane zgody | BLOCKED |
-| T06 | Analiza i odporność: Oszacować bias i pokrycie, wariancję wag oraz wrażliwość na naruszenia założeń. | analysis/ i results/: odtwarzalne skrypty Python, przedziały, tabele, wykresy i ograniczenia | T05 | BLOCKED |
-| T07 | Redakcja i decyzja publikacyjna: Zredagować wyłącznie zweryfikowane wyniki i ograniczenia; sprawdzić nowość, APA 7 lub wymagania czasopisma i gotowość zgłoszeniową. | main.tex: zgodność twierdzeń z dowodami, bibliografia, kompilacja, decyzja właściciela | T06 | BLOCKED |
+Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. Statusy powiązanych Issues mają pierwszeństwo; bez odrębnej kolejki.
+Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
 
-## Bramki
+| ID | Zadanie i kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- |
+| T01 | Rozstrzygnąć odrębność od POLICY-P02 i rozbieżność zakresu study.md/main.tex. | brak | NOT_RUN |
+| T02 | Uzgodnić warunki identyfikacji i zakres obserwacji; protokół. | T01 GO | BLOCKED |
+| T03 | Przygotować replay z niezależną prawdą wartości polityki; testy. | T02 | BLOCKED |
+| T04 | Sprawdzić positivity i stabilność wag; raport. | T03 | BLOCKED |
+| T05 | Ocenić rozłączne trajektorie i polityki; manifest. | T04 GO i wymagane zgody | BLOCKED |
+| T06 | Zweryfikować obciążenie i pokrycie przy naruszeniach założeń; raport. | T05 | BLOCKED |
+| T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-NO-GO przy braku identyfikacji; przed aktywacją rozstrzygnąć rozbieżność study.md i main.tex. Wszystkie parametry są propozycjami do uzgodnienia z kanonicznym protokołem. Nie aktywować IDEA/HOLD bez zgody właściciela. Zero-spend; dane ograniczone i osobowe poza Git. Pomiary, zgłoszenie i publikacja wymagają odrębnych zgód.
-
-## Następne zadanie
-
-T01: zweryfikować istniejące dowody, Issues i PR; przejść do pierwszego nieukończonego zadania dopiero po spełnieniu zależności. Stany początkowe nie są oceną dotychczasowych osiągnięć. Dowód ukończenia: nieudokumentowany; przy odbiorze zapisać aktualny SHA, odnośnik do dowodu i decyzję. E0–E8 stosować w ramach każdego zadania, nie jako substytut metodologii.
+Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
