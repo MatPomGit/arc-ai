@@ -38,6 +38,25 @@ class MetadataTests(unittest.TestCase):
         (root/"config/projects.json").write_text(json.dumps({"schema_version":2,"projects":[PROJECT.copy()]}),encoding="utf-8")
         (root/"config/papers-v2.json").write_text(json.dumps({"schema_version":2,"papers":[PAPER.copy()]}),encoding="utf-8")
         return root
+    def test_v3_external_reference_needs_no_local_package(self):
+        from validate_v3_metadata import validate as validate_v3
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "schemas").mkdir()
+            (root / "config").mkdir()
+            for filename in ("program.v3.schema.json", "paper.v3.schema.json"):
+                shutil.copyfile(ROOT / "schemas" / filename, root / "schemas" / filename)
+            shutil.copyfile(ROOT / "program.json", root / "program.json")
+            external = dict(PAPER, publication_stage="concept")
+            index = root / "config/papers-v2.json"
+            index.write_text(json.dumps({"papers": [external]}), encoding="utf-8")
+            self.assertEqual(validate_v3(root), 0)
+            local = dict(external, owner={"mode": "local", "repository": "MatPomGit/arc-ai", "project_id": None},
+                         manuscript={"path": "manuscripts/MSC-CR-P05/main.tex", "format": "latex"})
+            index.write_text(json.dumps({"papers": [local]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Local v3 paper inventory"):
+                validate_v3(root)
+
     def test_published_requires_evidence(self):
         with tempfile.TemporaryDirectory() as d:
             issues=validate(self.fixture(d))

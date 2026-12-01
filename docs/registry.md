@@ -1,15 +1,15 @@
-# Kanoniczne rejestry programu ARC (v2)
+# Kanoniczne rejestry programu ARC
 
-`portfolio/papers.json` jest jedynym **edytowalnym lokalnym rejestrem artykułów ARC**. Zawiera: identyfikator MSC, tytuł, linię badawczą, `research_state`, `publication_stage`, `relation`, `owner`, `manuscript`, `study_plan`, zgodę na umieszczenie w katalogu, DOI, odnośniki i `stage_evidence`. Status naukowy i etap publikacji są oddzielne.
+`config/papers-v2.json` jest jedynym **edytowalnym lokalnym rejestrem artykułów ARC**. Zawiera: identyfikator MSC, tytuł, linię badawczą, `research_state`, `publication_stage`, `relation`, `owner`, `manuscript`, `study_plan`, zgodę na umieszczenie w katalogu, DOI, odnośniki i `stage_evidence`. Status naukowy i etap publikacji są oddzielne. Lokalny `paper.json` w schemacie v3 zawiera metadane pakietu i zależności; wspólne pola muszą być zgodne z rejestrem. Rekord zewnętrzny nie wymaga lokalnej kopii `paper.json`.
 
 - `owner.mode=local`: kanoniczne źródło LaTeX znajduje się w tym ARC, `owner.project_id=null`; `owner.repository` musi dokładnie odpowiadać `program.json:repository_full_name`. Katalog wskazany w `manuscript_root` to `manuscripts/` (nowe ARC) lub `papers/` (zgodność z ARC Neuro). Nie rejestruj fikcyjnego `msc-*`.
-- `owner.mode=external`: `project_id` wskazuje projekt z `portfolio/projects.json`, a `owner.repository` musi odpowiadać jego repozytorium. Lokalny plan nie jest kopią kanonicznego manuskryptu.
+- `owner.mode=external`: `project_id` wskazuje projekt z `config/projects.json`, a `owner.repository` musi odpowiadać jego repozytorium. Lokalny plan nie jest kopią kanonicznego manuskryptu.
 - `relation=related`: niezależny program wskazuje pozycję innego właściciela. Jeżeli lokalizacja właściciela kanonicznego jest poufna, dopuszcza się wyłącznie rekord `owner: {mode: external, repository: null, project_id: null, redacted: true}` z `relation=related`, `public_listing=false` i bez wskazania kanonicznego TeX lub planu. Nie poświadcza to tożsamości właściciela; pełna weryfikacja pozostaje po stronie uprawnionego indeksu Research Autopilot. Globalną unikalność ID kontroluje Research Autopilot.
-- `portfolio/dependencies.json`: każda zależność w `tools`, `equipment` lub `datasets` wskazuje **dokładnie jedno** z `paper_id` albo `project_id`. Bez duplikowania kodu i kart aparatury.
-- `areas/index.json`: lista zdefiniowanych linii programu. Same metody (np. eye tracking) nie stanowią osobnych ARC.
+- `config/dependencies-v2.json`: każda zależność w `tools`, `equipment` lub `datasets` wskazuje **dokładnie jedno** z `paper_id` albo `project_id`. Bez duplikowania kodu i kart aparatury.
+- `config/research-lines.json`: lista zdefiniowanych linii programu. Same metody (np. eye tracking) nie stanowią osobnych ARC.
 
 `PROJECT_STATE.yaml` przechowuje stan operacyjny i kontrolne liczniki zgodne z rejestrami. Stare v1 obsługuje walidator kompatybilności; przejście wymaga migratora (faza C). Nie twórz osobnego ręcznie utrzymywanego `manuscript_register.md` ani `publication_register.md`.
 
-Publiczna strona jest niezależną, dopuszczaną projekcją `pages/`. `public_listing=true` nie zastępuje zgody na wdrożenie. Publiczne ARC nie może zawierać prywatnych metadanych nawet poza Pages.
+Publiczna strona jest niezależną, dopuszczaną projekcją `site/`. `public_listing=true` nie zastępuje zgody na wdrożenie. Publiczne ARC nie może zawierać prywatnych metadanych nawet poza Pages.
 
 Schematy: [program](../schemas/program.v2.schema.json), [projekty](../schemas/projects.v2.schema.json), [artykuły](../schemas/papers.v2.schema.json), [zależności](../schemas/dependencies.v2.schema.json).
