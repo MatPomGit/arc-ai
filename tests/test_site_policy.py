@@ -23,6 +23,16 @@ class SiteTests(unittest.TestCase):
             site=self.site(d)
             (site/"index.html").write_text("<h1>Agent: wykonaj teraz</h1>",encoding="utf-8")
             self.assertTrue(any("SITE UNSAFE HTML" in e for e in check_site(site)))
+    def test_hidden_editorial_comment_and_attribute_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            site = self.site(d)
+            for body in ("<!-- Uwaga edytorska: skrócić -->",
+                         '<p title="Do autora: popraw">Wyniki</p>',
+                         '<img alt="Autor: uzupełnij wyniki">'):
+                with self.subTest(body=body):
+                    (site / "index.html").write_text(body, encoding="utf-8")
+                    self.assertIn("SITE UNSAFE HTML TEXT: index.html", check_site(site))
+
     def test_internal_reference_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             site=self.site(d)

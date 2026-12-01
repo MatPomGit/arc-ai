@@ -1,7 +1,7 @@
 # Publiczne projekty
 
-Ten katalog obejmuje wyłącznie projekty zatwierdzone do publikacji przez właściciela.
+Katalog projektów badawczych programu.
 
-Brak zatwierdzonych wpisów publicznych.
+Obecnie katalog nie zawiera projektów.
 
-Informacje o badaniach i wynikach znajdują się w kanonicznych repozytoriach projektów. Nie publikuje się tutaj danych uczestników.
+Informacje o metodach i wynikach badań są dostępne w repozytoriach poszczególnych projektów.

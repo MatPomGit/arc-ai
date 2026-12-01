@@ -36,6 +36,7 @@ class PageParser(HTMLParser):
         self.parts: list[str] = []
         self.references: list[str] = []
         self.issues: list[str] = []
+        self.comments: list[str] = []
         self.ignored = 0
         self.inline_script = False
         self.inline_parts: list[str] = []
@@ -43,6 +44,7 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
         attributes = {k.lower(): v or "" for k, v in attrs}
+        self.parts.extend(attributes[key] for key in ("alt", "title", "aria-label") if key in attributes)
         if tag in {"script", "style"}:
             self.ignored += 1
         if tag in {"iframe", "object", "embed", "base"} or (tag == "form" and attributes):
@@ -86,6 +88,9 @@ class PageParser(HTMLParser):
         if tag.lower() in {"script", "style"} and self.ignored:
             self.ignored -= 1
 
+    def handle_comment(self, data):
+        self.comments.append(data)
+
     def handle_data(self, data):
         if self.inline_script:
             self.inline_parts.append(data)
@@ -125,9 +130,10 @@ def read_policy(root: Path) -> tuple[dict, list[str]]:
 
 
 def check_site(site: Path, *, strict: bool = False, root: Path = ROOT) -> list[str]:
-    site = Path(site).resolve()
-    if not site.is_dir() or site.is_symlink():
+    site = Path(site)
+    if site.is_symlink() or not site.is_dir():
         return ["SITE MISSING: generated site is required"]
+    site = site.resolve()
     policy, errors = read_policy(Path(root).resolve())
     if errors:
         return errors
@@ -172,7 +178,8 @@ def check_site(site: Path, *, strict: bool = False, root: Path = ROOT) -> list[s
                 parser.close()
                 issues.extend(parser.issues)
                 visible = " ".join(parser.parts)
-                if any(p.search(visible) for p in BANNED):
+                if any(p.search(visible) or any(p.search(comment) for comment in parser.comments)
+                       for p in BANNED):
                     issues.append("SITE UNSAFE HTML TEXT: " + name)
                 if any(INTERNAL.search(ref) for ref in parser.references) or INTERNAL.search(html):
                     issues.append("SITE INTERNAL URL: " + name)
