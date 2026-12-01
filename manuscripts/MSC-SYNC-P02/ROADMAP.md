@@ -1,6 +1,6 @@
 # Roadmap: MSC-SYNC-P02 — Niepewność opóźnienia kamery Android w synchronizacji spojrzenia ze zdarzeniami gry 2D
 
-Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](study.md). Przed pracą uzgodnić istniejące Issues i protokoły; nie duplikować zadań.
+Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](study.md). ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |

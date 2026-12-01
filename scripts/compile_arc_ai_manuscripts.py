@@ -1,6 +1,7 @@
 """Compile each registered ARC AI main.tex in isolation with no network or source mutations."""
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -60,7 +61,17 @@ def copy_package(source: Path, destination: Path) -> None:
             raise ValueError("Nonregular manuscript asset: " + str(relative))
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf-dir", type=Path, help="Export candidates to a new directory under build/ after every manuscript compiles; not a public release")
+    args = parser.parse_args(argv)
+    export = None
+    if args.pdf_dir is not None:
+        build = ROOT / "build"
+        export = args.pdf_dir.absolute()
+        if (build.is_symlink() or export.resolve() != export or export.parent != build
+                or export.name == "site" or export.exists() or export.is_symlink()):
+            parser.error("--pdf-dir must be a new non-symlink direct child of build/, except build/site")
     if not shutil.which("latexmk") or not shutil.which("pdflatex"):
         print("LaTeX toolchain required; refusing to claim success", file=sys.stderr)
         return 2
@@ -69,6 +80,11 @@ def main() -> int:
         raise ValueError("Duplicate manuscript IDs")
     papers = [p for p in records if p["owner"]["mode"] == "local"]
     validate_inventory(papers, ROOT / "manuscripts")
+    with tempfile.TemporaryDirectory(prefix="arc-ai-pdf-export-") as staging:
+        return compile_papers(papers, Path(staging), export)
+
+
+def compile_papers(papers: list[dict], staging: Path, export: Path | None) -> int:
     for paper in papers:
         source = ROOT / paper["manuscript"]["path"]
         if (source.name != "main.tex" or source.is_symlink()
@@ -90,8 +106,13 @@ def main() -> int:
             if (dst / "main.pdf").stat().st_size < 1000:
                 print("PDF too small:", paper["id"], file=sys.stderr)
                 return 1
+            if export is not None:
+                shutil.copyfile(dst / "main.pdf", staging / (paper["id"] + ".pdf"))
             print("LaTeX PASS:", paper["id"])
     print(f"ARC AI {len(papers)}/{len(papers)} LaTeX manuscripts compiled in isolated temporary directories.")
+    if export is not None:
+        shutil.copytree(staging, export)
+        print("PDF candidates exported:", export, "(not published)")
     return 0
 
 

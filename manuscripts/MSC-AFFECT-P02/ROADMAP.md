@@ -1,8 +1,8 @@
 # ROADMAP — MSC-AFFECT-P02
 
-Plan skonsolidowany z treści Issues (2026-11-30). [Protokół](study.md), [manuskrypt](main.tex). Issues pozostają źródłem bieżących statusów i dowodów; poniższe checklisty są migawką zakresu, nie niezależną kolejką. Przed wykonaniem sprawdzić aktualne komentarze, PR i dowody. Status wykonania: NOT_VERIFIED; nie zamykać etapów na podstawie samego planu. Ścieżki nowych raportów przy manuskrypcie w results/; kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Historyczne odnośniki zachowane wyłącznie jako proweniencja, nie polecenie pracy w starym repozytorium. Wymagania naukowe nie zostały zatwierdzone na nowo. Następne zadanie: pierwsze nieukończone M0–M6 po sprawdzeniu zależności i zgód.
+Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Niniejsza roadmapa jest jedynym rejestrem kolejności, statusów i dowodów M0–M6. Issues służą wyłącznie konkretnym usterkom, blokadom lub wspólnym zależnościom. Status początkowy: NOT_VERIFIED (brak potwierdzenia pełnego odbioru, nie cofa wcześniejszego postępu). Przed pracą sprawdzić aktualne dowody i wymagane zgody. Nowe raporty w results/, kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Wymagania naukowe pozostają bez zmian. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap M0–M6; aktualizować checklistę, status i odnośnik do dowodu na exact SHA w tym samym PR.
 
-## Zakres i bramki · [#23](https://github.com/MatPomGit/arc-ai/issues/23)
+## Zakres i bramki
 
 **Publication track P02.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P02-robust-fusion.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
 
@@ -18,12 +18,14 @@ Confirm synchronized EEG/video and compatible labels from an actually licensed m
 ### Acceptance / G0–G4 publication gates
 Unimodal/naive vs quality-gated fusion, missingness/delay ablations, calibration/abstention and grouped uncertainty; go/no-go if streams unavailable.
 
-**Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not close issue because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+**Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
 
-## M0 · [#29](https://github.com/MatPomGit/arc-ai/issues/29)
+## M0
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P02-M0 · Feasibility, novelty and evidence audit
-**Parent issue:** [Issue 23](https://github.com/MatPomGit/arc-ai/issues/23) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** calibrated multimodal affect inference with missing and asynchronous streams. **Prospective local participants:** licensed public synchronized data, N=0.
 **Priority:** P0 critical foundation.
 
@@ -47,10 +49,12 @@ Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) 
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
 
-## M1 · [#35](https://github.com/MatPomGit/arc-ai/issues/35)
+## M1
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P02-M1 · Pre-registered experimental protocol
-**Parent issue:** [Issue 23](https://github.com/MatPomGit/arc-ai/issues/23) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** calibrated multimodal affect inference with missing and asynchronous streams. **Prospective local participants:** licensed public synchronized data, N=0.
 **Priority:** P0 critical foundation.
 
@@ -69,15 +73,17 @@ Check-list completed, reviewable files and tests, frozen measurement definitions
 No information from test set used to learn thresholds, calibration or missingness regimes.
 
 ### Dependencies
-Previous publication gate P02-M0 (tracked in this paper's epic). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) paired-data evidence mandatory; [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema.
+Previous publication gate P02-M0 (tracked in this roadmap). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) paired-data evidence mandatory; [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema.
 
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
 
-## M2 · [#41](https://github.com/MatPomGit/arc-ai/issues/41)
+## M2
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P02-M2 · Dataset, instrument and quality-assurance pipeline
-**Parent issue:** [Issue 23](https://github.com/MatPomGit/arc-ai/issues/23) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** calibrated multimodal affect inference with missing and asynchronous streams. **Prospective local participants:** licensed public synchronized data, N=0.
 **Priority:** P0 critical foundation.
 
@@ -96,7 +102,7 @@ src/ multimodal loader and tests for fault-injected pairing. Restricted data/rec
 Verified pairing and synchronization, with reproducible synthetic time-shift failures.
 
 ### Dependencies
-Previous publication gate P02-M1 (tracked in this paper's epic). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) paired-data evidence mandatory; [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema.
+Previous publication gate P02-M1 (tracked in this roadmap). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) paired-data evidence mandatory; [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema.
 
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
@@ -104,11 +110,13 @@ Check-list completed, reviewable files and tests, frozen measurement definitions
 ### Consolidation after issue creation
 - [ ] Synchronization details: fail closed on missing paired timestamps/label timing; explicit clock drift, corrupt stream and no-peek QA.
 
-Canonical M2 issue. Duplicate MatPomGit/arc-affective#35 closed; subsequent milestones refer to this issue.
+Canonical M2 stage; subsequent milestones refer to M2.
 
-## M3 · [#47](https://github.com/MatPomGit/arc-ai/issues/47)
+## M3
 
-**Publication epic:** [Issue 23](https://github.com/MatPomGit/arc-ai/issues/23). **Milestone:** P02-M3 (frozen engineering baselines). **Prerequisite:** [Issue 41](https://github.com/MatPomGit/arc-ai/issues/41) (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/#3 audit.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P02-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) audit.
 
 ### Work units
 - [ ] Train EEG-only and video-only baselines on exactly aligned paired examples
@@ -120,9 +128,11 @@ Canonical M2 issue. Duplicate MatPomGit/arc-affective#35 closed; subsequent mile
 
 **Acceptance / gate:** Baseline groups, labels, windows and calibration folds identical; no unavailable paired modalities. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
 
-## M4 · [#53](https://github.com/MatPomGit/arc-ai/issues/53)
+## M4
 
-**Publication epic:** [Issue 23](https://github.com/MatPomGit/arc-ai/issues/23). **Milestone:** P02-M4 (original technical contribution). **Depends on:** [Issue 47](https://github.com/MatPomGit/arc-ai/issues/47) (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P02-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
 
 ### Reviewable JRA sub-units
 - [ ] Implement sensor-quality masks and modality-specific uncertainty estimates
@@ -134,9 +144,11 @@ Canonical M2 issue. Duplicate MatPomGit/arc-affective#35 closed; subsequent mile
 
 **Acceptance:** All-zero available modalities abstain; model not silently confident under corruption. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
 
-## M5 · [#59](https://github.com/MatPomGit/arc-ai/issues/59)
+## M5
 
-**Publication epic:** [Issue 23](https://github.com/MatPomGit/arc-ai/issues/23). **Milestone:** P02-M5 (validation, ablations and research gates). **Depends on:** [Issue 53](https://github.com/MatPomGit/arc-ai/issues/53) (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/#2/#4 as applicable.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P02-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
 
 ### Validation sub-units (independently verifiable JRA)
 - [ ] Inject missingness, modality delay/clock skew, corruption and degraded stream quality
@@ -149,9 +161,11 @@ Canonical M2 issue. Duplicate MatPomGit/arc-affective#35 closed; subsequent mile
 
 **Go/no-go:** Graceful degradation and explicit abstention demonstrated against paired baselines, no label/time leakage. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
 
-## M6 · [#65](https://github.com/MatPomGit/arc-ai/issues/65)
+## M6
 
-**Publication epic:** [Issue 23](https://github.com/MatPomGit/arc-ai/issues/23). **Milestone:** P02-M6 (submission-ready artifact, not a submission claim). **Depends on:** [Issue 59](https://github.com/MatPomGit/arc-ai/issues/59) (M5 evidence go) and unique contribution gate.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P02-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
 
 ### Deliverables (JRA units)
 - [ ] Prepare paired-data synchronization diagram and selective risk/coverage plots

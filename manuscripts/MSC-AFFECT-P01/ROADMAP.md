@@ -1,13 +1,13 @@
 # ROADMAP — MSC-AFFECT-P01
 
-Plan skonsolidowany z treści Issues (2026-11-30). [Protokół](study.md), [manuskrypt](main.tex). Issues pozostają źródłem bieżących statusów i dowodów; poniższe checklisty są migawką zakresu, nie niezależną kolejką. Przed wykonaniem sprawdzić aktualne komentarze, PR i dowody. Status wykonania: NOT_VERIFIED; nie zamykać etapów na podstawie samego planu. Ścieżki nowych raportów przy manuskrypcie w results/; kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Historyczne odnośniki zachowane wyłącznie jako proweniencja, nie polecenie pracy w starym repozytorium. Wymagania naukowe nie zostały zatwierdzone na nowo. Następne zadanie: pierwsze nieukończone M0–M6 po sprawdzeniu zależności i zgód.
+Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Niniejsza roadmapa jest jedynym rejestrem kolejności, statusów i dowodów M0–M6. Issues służą wyłącznie konkretnym usterkom, blokadom lub wspólnym zależnościom. Status początkowy: NOT_VERIFIED (brak potwierdzenia pełnego odbioru, nie cofa wcześniejszego postępu). Przed pracą sprawdzić aktualne dowody i wymagane zgody. Nowe raporty w results/, kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Wymagania naukowe pozostają bez zmian. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap M0–M6; aktualizować checklistę, status i odnośnik do dowodu na exact SHA w tym samym PR.
 
-## Zakres i bramki · [#22](https://github.com/MatPomGit/arc-ai/issues/22)
+## Zakres i bramki
 
 **Publication track P01.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P01-low-channel-transfer.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
-DEAP, DREAMER and AMIGOS access verified; evaluate grouped LOSO, channel sparseness and corpus shift; never imply Muse-equivalent electrode positions.
+Verify actual access and rights for DEAP, DREAMER and AMIGOS; evaluate grouped LOSO, channel sparseness and corpus shift; never imply Muse-equivalent electrode positions.
 
 ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
 - [ ] JRA-1: Audit licences/electrode montage and affect targets
@@ -18,12 +18,14 @@ DEAP, DREAMER and AMIGOS access verified; evaluate grouped LOSO, channel sparsen
 ### Acceptance / G0–G4 publication gates
 Group-safe subject/corpus transfer results, full vs sparse baseline, calibration and session/subject CI; honest limitations.
 
-**Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not close issue because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+**Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
 
-## M0 · [#28](https://github.com/MatPomGit/arc-ai/issues/28)
+## M0
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P01-M0 · Feasibility, novelty and evidence audit
-**Parent issue:** [Issue 22](https://github.com/MatPomGit/arc-ai/issues/22) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** subject/corpus-disjoint low-channel EEG affect transfer. **Prospective local participants:** public data only, N=0.
 **Priority:** P0 critical foundation.
 
@@ -47,17 +49,19 @@ Common prerequisites: Data licence and montage audit [Issue 19](https://github.c
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
 
-## M1 · [#34](https://github.com/MatPomGit/arc-ai/issues/34)
+## M1
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P01-M1 · Pre-registered experimental protocol
-**Parent issue:** [Issue 22](https://github.com/MatPomGit/arc-ai/issues/22) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** subject/corpus-disjoint low-channel EEG affect transfer. **Prospective local participants:** public data only, N=0.
 **Priority:** P0 critical foundation.
 
 **Objective:** Freeze hypothesis and compatibility protocol for corpus, person and channel shift.
 
 ### Concrete tasks (each checkbox is an independent JRA work unit)
-- [ ] Define primary endpoint: subject-level macro-F1 or CCC, chosen according to target definition
+- [ ] Define primary endpoint: participant-level CCC for continuous valence; MSE secondary; classification metrics only for a separately justified alternative target
 - [ ] Specify grouped LOSO/nested validation and a held-out corpus only where targets are harmonizable
 - [ ] Fix channel configurations, participant identifiers, metadata, exclusion rules, negative shuffled-label control
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
@@ -69,15 +73,17 @@ Check-list completed, reviewable files and tests, frozen measurement definitions
 No subject/session/window leakage; labels and montages are meaningfully comparable or scope narrowed.
 
 ### Dependencies
-Previous publication gate P01-M0 (tracked in this paper's epic). Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
+Previous publication gate P01-M0 (tracked in this roadmap). Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
 
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
 
-## M2 · [#40](https://github.com/MatPomGit/arc-ai/issues/40)
+## M2
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P01-M2 · Dataset, instrument and quality-assurance pipeline
-**Parent issue:** [Issue 22](https://github.com/MatPomGit/arc-ai/issues/22) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** subject/corpus-disjoint low-channel EEG affect transfer. **Prospective local participants:** public data only, N=0.
 **Priority:** P0 critical foundation.
 
@@ -97,7 +103,7 @@ src/ and tests/ EEG loaders, configs/P01 preprocessing metadata. Restricted data
 Known corpus and sensor differences are not silently interpolated into equivalent channels.
 
 ### Dependencies
-Previous publication gate P01-M1 (tracked in this paper's epic). Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
+Previous publication gate P01-M1 (tracked in this roadmap). Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
 
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
@@ -105,11 +111,13 @@ Check-list completed, reviewable files and tests, frozen measurement definitions
 ### Consolidation after issue creation
 - [ ] EEG corpus adapter details: preserve checksum, train-only normalization, and per-electrode montage QA; no false equivalence to Muse hardware.
 
-Canonical M2 issue. Duplicate MatPomGit/arc-affective#34 closed; subsequent milestones refer to this issue.
+Canonical M2 stage; subsequent milestones refer to M2.
 
-## M3 · [#46](https://github.com/MatPomGit/arc-ai/issues/46)
+## M3
 
-**Publication epic:** [Issue 22](https://github.com/MatPomGit/arc-ai/issues/22). **Milestone:** P01-M3 (frozen engineering baselines). **Prerequisite:** [Issue 40](https://github.com/MatPomGit/arc-ai/issues/40) (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/#3 audit.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P01-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) audit.
 
 ### Work units
 - [ ] Train majority/regularized linear spectral baselines and compact neural model using grouped subject splits
@@ -121,9 +129,11 @@ Canonical M2 issue. Duplicate MatPomGit/arc-affective#34 closed; subsequent mile
 
 **Acceptance / gate:** Baseline tables include independent subject/corpus results, error bars and correct units. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
 
-## M4 · [#52](https://github.com/MatPomGit/arc-ai/issues/52)
+## M4
 
-**Publication epic:** [Issue 22](https://github.com/MatPomGit/arc-ai/issues/22). **Milestone:** P01-M4 (original technical contribution). **Depends on:** [Issue 46](https://github.com/MatPomGit/arc-ai/issues/46) (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P01-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
 
 ### Reviewable JRA sub-units
 - [ ] Implement channel-mask and domain generalization formulation with explicit references
@@ -135,9 +145,11 @@ Canonical M2 issue. Duplicate MatPomGit/arc-affective#34 closed; subsequent mile
 
 **Acceptance:** New method has documented algorithmic delta and comparable split/provenance. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
 
-## M5 · [#58](https://github.com/MatPomGit/arc-ai/issues/58)
+## M5
 
-**Publication epic:** [Issue 22](https://github.com/MatPomGit/arc-ai/issues/22). **Milestone:** P01-M5 (validation, ablations and research gates). **Depends on:** [Issue 52](https://github.com/MatPomGit/arc-ai/issues/52) (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/#2/#4 as applicable.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P01-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
 
 ### Validation sub-units (independently verifiable JRA)
 - [ ] Perform LOSO and truly held-out corpus testing only for harmonizable labels
@@ -150,9 +162,11 @@ Canonical M2 issue. Duplicate MatPomGit/arc-affective#34 closed; subsequent mile
 
 **Go/no-go:** No unqualified transfer claim; submit only with measured robust gains or defensible negative study. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
 
-## M6 · [#64](https://github.com/MatPomGit/arc-ai/issues/64)
+## M6
 
-**Publication epic:** [Issue 22](https://github.com/MatPomGit/arc-ai/issues/22). **Milestone:** P01-M6 (submission-ready artifact, not a submission claim). **Depends on:** [Issue 58](https://github.com/MatPomGit/arc-ai/issues/58) (M5 evidence go) and unique contribution gate.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P01-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
 
 ### Deliverables (JRA units)
 - [ ] Complete IEEE-style IMRaD manuscript with channel/reference transfer diagrams and clear electrode geometry limitations
