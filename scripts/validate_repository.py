@@ -49,10 +49,7 @@ REQUIRED = (
     "scripts/build_public_catalog.py", "scripts/validate_pages.py",
     "scripts/validate_documentation.py", "scripts/validate_state.py",
 
-    "scripts/validate_site.py", "tests/test_repository_contract.py",
-    "tests/test_pages_policy.py", "tests/test_documentation_policy.py",
-    "tests/test_agent_policy.py", "tests/test_state_policy.py",
-    "tests/test_metadata_policy.py", "tests/test_site_policy.py",
+    "scripts/validate_site.py",
 )
 IDENTIFIER = re.compile(r"^[a-z][a-z0-9-]{2,63}$")
 PAPER_IDENTIFIER = re.compile(r"^(?:MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*|[a-z][a-z0-9-]{2,63})$")
@@ -132,6 +129,11 @@ def validate(root: Path, phase: str = "scaffold", verified_repository: str | Non
         if not f.is_file() or f.is_symlink() or not f.read_bytes().strip():
             issues.append(f"Missing or empty required regular file: {rel}")
 
+    test_root = root / "tests"
+    if (test_root.is_symlink() or not test_root.is_dir() or
+            not any(p.is_file() and not p.is_symlink() for p in test_root.glob("test_*.py"))):
+        issues.append("Missing discoverable offline test suite")
+
     issues.extend(check_documentation(root))
     issues.extend(check_pages(root))
     if (root / "CONTRIBUTING.md").exists():
@@ -166,9 +168,7 @@ def validate(root: Path, phase: str = "scaffold", verified_repository: str | Non
                     "schemas/study.v1.schema.json", "scripts/init_arc.py",
                     "scripts/new_manuscript.py", "scripts/validate_study.py",
                     "scripts/_generator_io.py", "requirements-research.txt",
-                    "tests/test_generators.py", "scripts/build_article_catalog.py",
-                    "scripts/migrate_arc.py", "tests/test_article_catalog.py",
-                    "tests/test_migrations.py"):
+                    "scripts/build_article_catalog.py", "scripts/migrate_arc.py"):
             f = root / rel
             if not f.is_file() or f.is_symlink() or not f.read_bytes().strip():
                 issues.append("Missing v2 schema: " + rel)

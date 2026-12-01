@@ -30,6 +30,13 @@ class ARCContractTests(unittest.TestCase):
     def test_scaffold_passes(self):
         self.assertEqual(validate(ROOT,"scaffold"),[])
 
+    def test_test_filenames_are_not_part_of_the_scaffold_contract(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = copytree_scaffold(ROOT, Path(d) / "arc", ignore=shutil.ignore_patterns(".git", "build", "__pycache__", ".venv"))
+            original = root / "tests/test_repository_contract.py"
+            original.rename(root / "tests/test_renamed_contract.py")
+            self.assertEqual(validate(root, "scaffold"), [])
+
     def test_unconfigured_publish_is_blocked(self):
         with tempfile.TemporaryDirectory() as d:
             root = copytree_scaffold(ROOT, Path(d) / "arc", ignore=shutil.ignore_patterns(".git", "build", "__pycache__", ".venv"))
