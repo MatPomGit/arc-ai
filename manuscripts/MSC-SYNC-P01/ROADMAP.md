@@ -1,6 +1,6 @@
 # Roadmap: MSC-SYNC-P01 — Dryf zegarów smartfonu i EEG a dokładność czasowych miar samoregulacji
 
-Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](study.md). Przed pracą uzgodnić istniejące Issues i protokoły; nie duplikować zadań.
+Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](study.md). ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
