@@ -68,6 +68,8 @@ class ArcCliLifecycleTests(unittest.TestCase):
         self.assertIn("DRY_RUN", preview)
         self.assertEqual(before, (self.root / "program.json").read_bytes())
         self.initialize()
+        self.cli("build_article_catalog.py")
+        empty_catalog = (self.root / "site/articles.md").read_bytes()
         self.assertIn("DRY_RUN", self.manuscript())
         tex = self.root / "manuscripts" / NEW_ID / "main.tex"
         self.assertFalse(tex.exists())
@@ -83,7 +85,9 @@ class ArcCliLifecycleTests(unittest.TestCase):
         catalog = self.root / "site" / "articles.md"
         body = catalog.read_text(encoding="utf-8")
         self.assertNotIn(NEW_ID, body)
-        self.assertIn("Brak zatwierdzonych", body)
+        self.assertNotIn("Prospective learning protocol", body)
+        self.assertEqual(empty_catalog, catalog.read_bytes())
+        self.assertFalse(any(line.startswith("- ") for line in body.splitlines()))
         self.cli("validate_pages.py")
         register = json.loads((self.root / "config/papers-v2.json").read_text())
         self.assertEqual(len(register["papers"]), 1)

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "compile_arc_ai_manuscripts.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "compile_arc_ai_manuscripts.py"
 spec = importlib.util.spec_from_file_location("arc_ai_compile", SCRIPT)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

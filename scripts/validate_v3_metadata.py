@@ -32,7 +32,7 @@ def validate(root: Path = ROOT) -> int:
         if record["id"] != path.parent.name:
             raise ValueError("V3 paper ID does not match package: " + str(path))
         for key in ("owner", "relation", "publication_stage", "research_state",
-                    "public_listing", "manuscript"):
+                    "public_listing", "manuscript", "study_plan"):
             if record[key] != local[record["id"]][key]:
                 raise ValueError(f"V3 registry mismatch: {record['id']} / {key}")
         for rel in (record["study_plan"], (record["manuscript"] or {}).get("path")):
