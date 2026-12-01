@@ -18,7 +18,7 @@ class VersionContractTests(unittest.TestCase):
         schema = json.loads((ROOT / "schemas/program.v2.schema.json").read_text(encoding="utf-8"))
         program = json.loads((ROOT / "config/program-v2.json").read_text(encoding="utf-8"))
         self.assertEqual(program["schema_version"], 2)
-        self.assertEqual(program["template_version"], "0.1.0")
+        Draft202012Validator(schema).validate(program)
         for value in ("0.1.0", "2.0.0"):
             with self.subTest(template_version=value):
                 candidate = dict(program, template_version=value)

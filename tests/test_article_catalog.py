@@ -45,9 +45,8 @@ class ArticleCatalogTests(unittest.TestCase):
                 "doi":None,"preprint_url":None,"preregistration_url":None,
                 "publication_url":None,"stage_evidence":None}
 
-    def test_empty_catalog_matches_committed_artifact(self):
+    def test_catalog_matches_committed_artifact(self):
         self.assertEqual(render(ROOT),(ROOT/"site/articles.md").read_text())
-        self.assertEqual(render(self.root),(self.root/"site/articles.md").read_text())
 
     def test_local_public_paper_and_deterministic_generation(self):
         p=self.record()

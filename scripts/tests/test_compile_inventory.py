@@ -46,6 +46,37 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsafe manuscript package"):
             module.validate_inventory([self.paper], self.root)
 
+    def test_inventory_accepts_new_registered_package(self):
+        second = self.root / "MSC-NEW-P02"
+        second.mkdir()
+        module.validate_inventory([self.paper, {"id": second.name,
+            "manuscript": {"path": "manuscripts/MSC-NEW-P02/main.tex"}}], self.root)
+
+    def test_duplicate_registry_id_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            module.validate_inventory([self.paper, self.paper], self.root)
+
+    def test_package_accepts_arbitrary_sections_and_assets(self):
+        nested = self.package / "chapters"
+        nested.mkdir()
+        (nested / "new-section.tex").write_text("New section")
+        (self.package / "main.tex").write_text("Current manuscript")
+        (self.package / "main.pdf").write_bytes(b"stale PDF")
+        original = self.package / "original"
+        original.mkdir()
+        (original / "main.tex").write_text("Frozen")
+        dst = Path(self.temp.name) / "stage"
+        dst.mkdir()
+        module.copy_package(self.package, dst)
+        self.assertEqual((dst / "chapters/new-section.tex").read_text(), "New section")
+        self.assertFalse((dst / "main.pdf").exists())
+        self.assertFalse((dst / "original").exists())
+
+    def test_symlinked_asset_is_rejected(self):
+        (self.package / "linked.tex").symlink_to(self.root / "outside.tex")
+        with self.assertRaisesRegex(ValueError, "Symlinked"):
+            module.copy_package(self.package, Path(self.temp.name) / "stage")
+
 
 if __name__ == "__main__":
     unittest.main()

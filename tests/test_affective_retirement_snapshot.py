@@ -1,5 +1,8 @@
 """Pre-deletion audit must not silently lose archived issue discussions."""
 import json
+import shutil
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -30,6 +33,23 @@ class RetirementSnapshotTests(unittest.TestCase):
         report = (ARCHIVE / "README.md").read_text(encoding="utf-8")
         self.assertIn("DELETE_NOT_SAFE", report)
         self.assertIn("git bundle", report)
+
+    def test_archived_source_is_independent_of_active_edits(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from verify_affective_snapshot import inspect, ARCHIVE as SOURCE, MANIFEST
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(ROOT / SOURCE, root / SOURCE)
+            manifest = root / MANIFEST
+            manifest.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / MANIFEST, manifest)
+            records = json.loads(manifest.read_text())["files"]
+            active = root / records[0]["destination_path"]
+            active.write_text("Edited active source", encoding="utf-8")
+            self.assertEqual(inspect(root)["status"], "PASS")
+            (root / SOURCE / records[0]["source_path"]).write_text("Tampered archive")
+            with self.assertRaisesRegex(ValueError, "Pinned source blob mismatch"):
+                inspect(root)
 
 
 if __name__ == "__main__":

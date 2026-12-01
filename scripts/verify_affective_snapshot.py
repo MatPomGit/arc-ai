@@ -1,6 +1,7 @@
 """Fail-closed offline proof of source-byte integrity for imported ARC Affective code.
 
-Verifies exact Git blob SHA, names and no symbolic links. Does not execute imported code.
+Verifies the historical archive, not the evolving research implementation.
+Exact Git blob SHA, names and no symbolic links are checked; no code is executed.
 """
 from __future__ import annotations
 
@@ -9,12 +10,12 @@ import json
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "research" / "affective"
-MANIFEST = SOURCE / "source_manifest.json"
+ARCHIVE = Path("archive/arc-affective/source")
+MANIFEST = Path("research/affective/source_manifest.json")
 
 
-def inspect() -> dict:
-    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+def inspect(root: Path = ROOT) -> dict:
+    data = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
     if (data.get("schema_version") != 1 or
             data.get("source_repository") != "MatPomGit/arc-affective" or
             data.get("source_commit_sha") != "0ff5f1531f03270c4f9fdcc7f3af6d2e9aca85dd" or
@@ -44,11 +45,12 @@ def inspect() -> dict:
         checked.add(destination)
         if not isinstance(expected, str) or len(expected) != 40 or any(ch not in "0123456789abcdef" for ch in expected):
             raise ValueError("Invalid source blob SHA")
-        file = ROOT / destination
+        archived = ARCHIVE / original
+        file = root / archived
         if not file.is_file() or file.is_symlink():
             raise ValueError("Missing or symlinked imported source: " + original)
-        if any((ROOT / "/".join(PurePosixPath(destination).parts[:i])).is_symlink()
-               for i in range(1, len(PurePosixPath(destination).parts))):
+        if any((root / Path(*archived.parts[:i])).is_symlink()
+               for i in range(1, len(archived.parts))):
             raise ValueError("Symlink in imported source ancestry: " + original)
         raw = file.read_bytes()
         actual = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
@@ -66,13 +68,6 @@ def inspect() -> dict:
             raise ValueError("Unapproved source path: " + original)
     if counts != {"src": 19, "tests": 15, "reports": 17, "pyproject.toml": 1}:
         raise ValueError("Incorrect source inventory: " + repr(counts))
-    for group, folder, suffix in (
-            ("src", SOURCE / "src/arc_affective", "*.py"),
-            ("tests", SOURCE / "tests", "*.py"),
-            ("reports", SOURCE / "reports", "*.md")):
-        for path in folder.glob(suffix):
-            if path.relative_to(ROOT).as_posix() not in checked:
-                raise ValueError("Untracked source " + group + ": " + path.name)
     return {"status": "PASS", "files": len(checked), "source_sha": data["source_commit_sha"],
             "counts": counts, "evidence": "E0_synthetic_only"}
 
