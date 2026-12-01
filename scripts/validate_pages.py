@@ -24,10 +24,13 @@ BANNED = (
     re.compile(r"\b(?:TODO|FIXME|REPLACE(?:_[A-Z0-9_]+)?|PLACEHOLDER|TBD|"
                r"NOT_RUN|NOT_VERIFIED|NOT_CONFIGURED|NOT_ASSESSED|NOT_COLLECTED)\b", re.I),
     re.compile(r"(?:instrukcj\w*\s+dla\s+agent\w*|poleceni\w*\s+dla\s+agent\w*|"
-               r"dla\s+agenta\s*:|agent\s*:\s*(?:wykonaj|zmień|dodaj|popraw|sprawdź)|"
+               r"dla\s+agenta\s*:|agent\s*:\s*(?:wykonaj|zmień|dodaj|popraw|sprawdź|uzupełnij|usuń|napisz)|"
                r"agent instructions|system prompt|developer instructions)", re.I),
-    re.compile(r"(?:uwagi?\s+redakcyjne|notatk\w*\s+(?:dla\s+)?(?:autora|redaktora)|"
-               r"editorial notes?|notes? to (?:author|editor)|"
+    re.compile(r"(?:uwag\w*\s+(?:redakcyjn\w*|edytorsk\w*)|"
+               r"(?:notatk\w*|uwag\w*|poleceni\w*|instrukcj\w*)\s+(?:dla\s+)?(?:autora|redaktora)\b|"
+               r"do\s+(?:autora|redaktora)\s*:|"
+               r"(?:autor|redaktor)\s*:\s*(?:uzupełnij|popraw|zmień|dodaj|usuń|sprawdź)|"
+               r"editorial notes?|(?:editorial|editing) comments?|notes? (?:to|for) (?:the )?(?:author|editor)|"
                r"przed publikacją|do uzupełnienia|wstaw tutaj)", re.I),
     re.compile(r"(?:jak\s+(?:pomóc|wspierać)\s+(?:projekt|repozytorium)|"
                r"how to contribute|contributing guidelines|"

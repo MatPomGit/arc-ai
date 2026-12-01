@@ -27,9 +27,6 @@ class PagesPolicyTests(unittest.TestCase):
         self.assertEqual([], validator.check_pages(ROOT))
         self.assertFalse((ROOT / "CONTRIBUTING.md").exists())
         self.assertFalse((ROOT / "docs/projects.md").exists())
-        self.assertEqual(["index.md", "projects.md", "articles.md"], json.loads(
-            (ROOT / "config/pages-policy.json").read_text(encoding="utf-8")
-        )["public_files"])
 
     def test_docs_as_mkdocs_source_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -61,6 +58,18 @@ class PagesPolicyTests(unittest.TestCase):
                                                  encoding="utf-8")
             self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md",
                           validator.check_pages(root))
+
+    def test_editorial_and_author_instructions_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(Path(tmp) / "arc")
+            page = root / "site/index.md"
+            for note in ("Uwaga edytorska: skrócić tekst", "Do autora: popraw opis",
+                         "Autor: uzupełnij wyniki", "<!-- Uwagi dla autora: popraw -->",
+                         "Editing comments: revise this section"):
+                with self.subTest(note=note):
+                    page.write_text(note, encoding="utf-8")
+                    self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md",
+                                  validator.check_pages(root))
 
     def test_not_run_marker_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

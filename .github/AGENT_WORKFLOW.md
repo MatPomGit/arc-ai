@@ -18,7 +18,7 @@ Wykonaj offline `python scripts/validate_repository.py --phase scaffold`, `pytho
 
 Przed merge sprawdź diff, CI, granice prywatności i integralność metadanych na finalnym SHA. Niezależne review jest opcjonalne, nie wymaga się `APPROVED` od drugiej osoby. Przestrzegaj pozostałych aktywnych reguł. Po scaleniu sprawdź `main` i wyniki testów.
 
-Wydanie publicznego katalogu to **osobna czynność**. W `pages/` mogą znaleźć się tylko zasoby z `config/pages-policy.json`, po sprawdzeniu tekstów, danych, obrazów, linków, renderowanego HTML, widoczności i praw do ujawnienia. Nigdy nie publikuj `docs/`, `.github/`, instrukcji agentowych ani informacji redakcyjnych. Prywatne repo nie zapewnia prywatnej strony. Nie twórz workflow automatycznie publikującego z merge.
+Wydanie publicznego katalogu to **osobna czynność**. W `site/` mogą znaleźć się tylko zasoby z `config/pages-policy.json`, po sprawdzeniu tekstów, danych, obrazów, linków, renderowanego HTML, widoczności i praw do ujawnienia. Nigdy nie publikuj `docs/`, `.github/`, instrukcji agentowych ani informacji redakcyjnych. Prywatne repo nie zapewnia prywatnej strony. Nie twórz workflow automatycznie publikującego z merge.
 
 ## D. Odbiór, blokady i sprzątanie
 

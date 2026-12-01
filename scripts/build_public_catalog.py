@@ -31,9 +31,9 @@ def render(root:Path)->str:
         if isinstance(ident,str) and re.fullmatch(r"[a-z][a-z0-9-]{2,63}",ident):
             logo=approved_logo(root,policy,"assets/projects/"+ident)
         public.append((name,url,logo))
-    lines=["# Publiczne projekty", "", "Ten katalog obejmuje wyłącznie projekty zatwierdzone do publikacji przez właściciela.",""]
+    lines=["# Publiczne projekty", "", "Katalog projektów badawczych programu.",""]
     if not public:
-        lines += ["Brak zatwierdzonych wpisów publicznych.",""]
+        lines += ["Obecnie katalog nie zawiera projektów.",""]
     else:
         for title,url,logo in sorted(public):
             if logo:
@@ -43,7 +43,7 @@ def render(root:Path)->str:
             else:
                 lines.append(f"- [{title}]({url})")
         lines.append("")
-    lines += ["Informacje o badaniach i wynikach znajdują się w kanonicznych repozytoriach projektów. Nie publikuje się tutaj danych uczestników.",""]
+    lines += ["Informacje o metodach i wynikach badań są dostępne w repozytoriach poszczególnych projektów.",""]
     return "\n".join(lines)
 
 

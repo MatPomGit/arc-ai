@@ -30,7 +30,7 @@ def render(root: Path) -> str:
     lines=["# Artykuły naukowe","",
            "Publikacje i planowane badania prowadzone w programie.",""]
     if papers.get("schema_version")!=2 or program.get("repository_visibility")!="public":
-        return "\n".join(lines+["Brak zatwierdzonych artykułów do prezentacji.",""])
+        return "\n".join(lines+["Obecnie katalog nie zawiera artykułów.",""])
     public_projects={x.get("id"):x for x in projects.get("projects",[])
                      if isinstance(x,dict) and x.get("visibility")=="public"}
     records=[]
@@ -72,7 +72,7 @@ def render(root: Path) -> str:
         lines.extend(text for _,text in sorted(records))
         lines.append("")
     else:
-        lines.extend(["Brak zatwierdzonych artykułów do prezentacji.",""])
+        lines.extend(["Obecnie katalog nie zawiera artykułów.",""])
     return "\n".join(lines)
 
 

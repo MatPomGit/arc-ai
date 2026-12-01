@@ -1,6 +1,6 @@
-# Program badawczy ARC
+# ARC AI
 
-Informacje o programie i jego publikacjach zostaną udostępnione po zatwierdzeniu materiałów do publikacji.
+Program badawczy poświęcony metodom sztucznej inteligencji i systemom adaptacyjnym. Obejmuje uczenie multimodalne, odporność modeli na zmiany domeny i brak danych, estymację niepewności, przetwarzanie brzegowe oraz niezawodność systemów asystujących.
 
 [Projekty](projects.md)
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 from scaffold_fixture import copytree_scaffold
 import copy
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -29,10 +30,18 @@ class ARCContractTests(unittest.TestCase):
     def test_scaffold_passes(self):
         self.assertEqual(validate(ROOT,"scaffold"),[])
 
+    def test_test_filenames_are_not_part_of_the_scaffold_contract(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = copytree_scaffold(ROOT, Path(d) / "arc", ignore=shutil.ignore_patterns(".git", "build", "__pycache__", ".venv"))
+            original = root / "tests/test_repository_contract.py"
+            original.rename(root / "tests/test_renamed_contract.py")
+            self.assertEqual(validate(root, "scaffold"), [])
+
     def test_unconfigured_publish_is_blocked(self):
-        issues=validate(ROOT,"publish")
-        self.assertTrue(issues)
-        self.assertIn("Program publishing requires at least one project and research line", issues)
+        with tempfile.TemporaryDirectory() as d:
+            root = copytree_scaffold(ROOT, Path(d) / "arc", ignore=shutil.ignore_patterns(".git", "build", "__pycache__", ".venv"))
+            issues = validate(root, "publish")
+            self.assertIn("Program publishing requires at least one project and research line", issues)
 
     def test_github_url_forbids_token_and_untrusted_host(self):
         self.assertTrue(github_repo_url("MatPomGit/example","https://github.com/MatPomGit/example"))
@@ -147,9 +156,9 @@ class ARCContractTests(unittest.TestCase):
 
     def test_unconfigured_empty_template_accepts_public_ci(self):
         from validate_repository import main
-        from unittest.mock import patch
-        with patch("sys.argv", ["validate_repository.py"]):
-            self.assertEqual(main(["--root", str(ROOT), "--phase", "scaffold",
+        with tempfile.TemporaryDirectory() as d:
+            root = copytree_scaffold(ROOT, Path(d) / "arc", ignore=shutil.ignore_patterns(".git", "build", "__pycache__", ".venv"))
+            self.assertEqual(main(["--root", str(root), "--phase", "scaffold",
                                    "--repo-visibility", "public"]), 0)
 
     def test_public_pages_urls_reject_markup_injection(self):

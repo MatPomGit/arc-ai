@@ -14,6 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def validate_inventory(papers: list[dict], manuscript_root: Path) -> None:
     """Reject missing, unregistered, redirected or symlinked MSC packages."""
     registered = {paper["id"] for paper in papers}
+    if len(registered) != len(papers):
+        raise ValueError("Duplicate manuscript IDs")
+    if not manuscript_root.exists() and not registered:
+        return
+    if manuscript_root.is_symlink():
+        raise ValueError("Symlinked manuscript root")
     on_disk = {
         entry.name for entry in manuscript_root.iterdir()
         if entry.name.startswith("MSC-")
@@ -32,13 +38,36 @@ def validate_inventory(papers: list[dict], manuscript_root: Path) -> None:
             raise ValueError("Unsafe manuscript package: " + paper["id"])
 
 
+def copy_package(source: Path, destination: Path) -> None:
+    """Stage regular package files, excluding frozen originals and generated output."""
+    if source.is_symlink():
+        raise ValueError("Symlinked manuscript package")
+    for path in source.rglob("*"):
+        relative = path.relative_to(source)
+        if path.is_symlink():
+            raise ValueError("Symlinked manuscript asset: " + str(relative))
+        if any(part in {"original", ".git", ".venv", "__pycache__", "build"} for part in relative.parts):
+            continue
+        if relative == Path("main.pdf"):
+            continue
+        target = destination / relative
+        if path.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+        elif path.is_file():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+        else:
+            raise ValueError("Nonregular manuscript asset: " + str(relative))
+
+
 def main() -> int:
     if not shutil.which("latexmk") or not shutil.which("pdflatex"):
         print("LaTeX toolchain required; refusing to claim success", file=sys.stderr)
         return 2
-    papers = json.loads((ROOT / "config/papers-v2.json").read_text(encoding="utf-8"))["papers"]
-    if not papers or len({p["id"] for p in papers}) != len(papers):
-        raise ValueError("Expected a nonempty set of unique MSC manuscripts")
+    records = json.loads((ROOT / "config/papers-v2.json").read_text(encoding="utf-8"))["papers"]
+    if len({p["id"] for p in records}) != len(records):
+        raise ValueError("Duplicate manuscript IDs")
+    papers = [p for p in records if p["owner"]["mode"] == "local"]
     validate_inventory(papers, ROOT / "manuscripts")
     for paper in papers:
         source = ROOT / paper["manuscript"]["path"]
@@ -47,33 +76,10 @@ def main() -> int:
             raise ValueError("Unsafe manuscript source: " + paper["id"])
         with tempfile.TemporaryDirectory(prefix="arc-ai-latex-") as temp:
             dst = Path(temp)
-            # Copy the registered manuscript and its explicit LaTeX inputs only.
-            # This prevents hidden dependencies on files from the source tree.
-            shutil.copyfile(source, dst / "main.tex")
-            latex = source.read_text(encoding="utf-8")
-            if r"\input{sections/" in latex:
-                section_names = ("introduction", "methods", "results", "discussion")
-                section_dir = source.parent / "sections"
-                if section_dir.is_symlink():
-                    raise ValueError("Symlinked LaTeX sections: " + paper["id"])
-                (dst / "sections").mkdir()
-                for section_name in section_names:
-                    relative = f"sections/{section_name}.tex"
-                    if r"\input{sections/" + section_name + "}" not in latex:
-                        raise ValueError("Missing LaTeX inclusion: " + paper["id"])
-                    section_file = section_dir / (section_name + ".tex")
-                    if (not section_file.is_file() or section_file.is_symlink()
-                            or not section_file.resolve().is_relative_to(ROOT.resolve())):
-                        raise ValueError("Unsafe LaTeX section: " + relative)
-                    shutil.copyfile(section_file, dst / relative)
-            if r"\bibliography{references}" in latex:
-                bibliography = source.parent / "references.bib"
-                if (not bibliography.is_file() or bibliography.is_symlink()
-                        or not bibliography.resolve().is_relative_to(ROOT.resolve())):
-                    raise ValueError("Unsafe references.bib: " + paper["id"])
-                shutil.copyfile(bibliography, dst / "references.bib")
+            copy_package(source.parent, dst)
             result = subprocess.run(
-                ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+                ["latexmk", "-norc", "-pdf", "-latexoption=-no-shell-escape",
+                 "-interaction=nonstopmode", "-halt-on-error",
                  "-file-line-error", "main.tex"],
                 cwd=dst, text=True, capture_output=True, timeout=75, check=False,
             )

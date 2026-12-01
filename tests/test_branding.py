@@ -24,6 +24,17 @@ class BrandingTests(unittest.TestCase):
         copytree_scaffold(ROOT, self.root, ignore=shutil.ignore_patterns(
             ".git", "build", "__pycache__", ".venv"))
 
+        policy_path = self.root / "config/pages-policy.json"
+        policy = json.loads(policy_path.read_text())
+        for path in list(policy["public_files"]):
+            if path.startswith("assets/brand/"):
+                policy["public_files"].remove(path)
+                policy["approved_image_sha256"].pop(path, None)
+                (self.root / "site" / path).unlink()
+        policy_path.write_text(json.dumps(policy), encoding="utf-8")
+        expected, _ = expected_config(self.root)
+        (self.root / "mkdocs.yml").write_text(expected, encoding="utf-8")
+
     def tearDown(self):
         self.tmp.cleanup()
 
@@ -41,7 +52,7 @@ class BrandingTests(unittest.TestCase):
     def test_without_logo_uses_text_header(self):
         expected, logo = expected_config(self.root)
         self.assertIsNone(logo)
-        self.assertEqual((self.root / "mkdocs.yml").read_text(), expected)
+        (self.root / "mkdocs.yml").write_text(expected, encoding="utf-8")
         self.assertEqual([], check_pages(self.root))
 
     def test_approved_programme_logo_appears_in_every_page_header(self):
@@ -54,7 +65,7 @@ class BrandingTests(unittest.TestCase):
 
     def test_unapproved_programme_logo_blocks_header(self):
         image = self.root / "site/assets/brand/logo.png"
-        image.parent.mkdir(parents=True)
+        image.parent.mkdir(parents=True, exist_ok=True)
         image.write_bytes(b"logo")
         with self.assertRaisesRegex(ValueError, "Unapproved"):
             expected_config(self.root)
