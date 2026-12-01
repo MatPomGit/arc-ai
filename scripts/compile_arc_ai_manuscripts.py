@@ -69,8 +69,9 @@ def main(argv=None) -> int:
     if args.pdf_dir is not None:
         build = ROOT / "build"
         export = args.pdf_dir.absolute()
-        if build.is_symlink() or export.resolve() != export or not export.is_relative_to(build) or export == build or export.exists() or export.is_symlink():
-            parser.error("--pdf-dir must be a new non-symlink directory under build/")
+        if (build.is_symlink() or export.resolve() != export or export.parent != build
+                or export.name == "site" or export.exists() or export.is_symlink()):
+            parser.error("--pdf-dir must be a new non-symlink direct child of build/, except build/site")
     if not shutil.which("latexmk") or not shutil.which("pdflatex"):
         print("LaTeX toolchain required; refusing to claim success", file=sys.stderr)
         return 2

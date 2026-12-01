@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from validate_repository import github_repo_url, safe_public_page_url
-from validate_pages import BANNED
+from validate_pages import BANNED, reviewed_pdf, valid_pdf_registry
 
 ID = re.compile(r"^MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 STAGES = {"concept","protocol","preregistered","collection","analysis",
@@ -33,11 +33,24 @@ def render(root: Path) -> str:
         return "\n".join(lines+["Obecnie katalog nie zawiera artykułów.",""])
     public_projects={x.get("id"):x for x in projects.get("projects",[])
                      if isinstance(x,dict) and x.get("visibility")=="public"}
+    policy=json.loads((root/"config/pages-policy.json").read_text(encoding="utf-8"))
+    if not valid_pdf_registry(policy):
+        raise ValueError("Invalid reviewed PDF registry")
     records=[]
     for paper in papers.get("papers",[]):
-        if not isinstance(paper,dict) or paper.get("public_listing") is not True:
+        if not isinstance(paper,dict):
             continue
         ident=paper.get("id")
+        owner=paper.get("owner")
+        local=isinstance(owner,dict) and owner.get("mode")=="local"
+        pdf=f"pdf/{ident}.pdf" if local else None
+        if local:
+            if pdf not in policy.get("approved_pdf_sha256",{}):
+                continue
+            if not reviewed_pdf(root/"site",pdf,policy):
+                raise ValueError("Unreviewed or missing PDF: "+str(ident))
+        elif paper.get("public_listing") is not True:
+            continue
         if not isinstance(ident,str) or not ID.fullmatch(ident):
             raise ValueError("Invalid public MSC identifier")
         owner=paper.get("owner")
@@ -62,7 +75,13 @@ def render(root: Path) -> str:
         if stage not in STAGES:
             raise ValueError("Unknown publication stage: "+ident)
         title=clean(paper.get("title"),ident)
-        summary=clean(paper.get("public_summary"),ident)
+        summary_value=paper.get("public_summary")
+        if local:
+            summary=(" "+clean(summary_value,ident)) if summary_value is not None else ""
+            records.append((ident, "- **"+ident+" — "+title+"**."+summary+
+                            " Etap: "+stage+". [PDF]("+pdf+")"))
+            continue
+        summary=clean(summary_value,ident)
         link=paper.get("publication_url")
         if not safe_public_page_url(link):
             link=repo_url

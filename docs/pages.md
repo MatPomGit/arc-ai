@@ -33,7 +33,7 @@ Aplikacje `app-*` i biblioteki `lib-*` opisuj jedynie jako odrębne, wersjonowan
 
 ## 4. Wizualizacje, prywatność i dostępność
 
-Decyzja właściciela 2026-12-01: także szkice z PDF. Eksport kandydatów: `python scripts/compile_arc_ai_manuscripts.py --pdf-dir build/manuscript-pdfs` (nowy katalog). Przed udostępnieniem sprawdzić treść, metadane, prawa i SHA. Integracja z katalogiem: #70; eksport nie wdraża Pages.
+Decyzja właściciela 2026-12-01: także szkice z PDF. Eksport kandydatów: `python scripts/compile_arc_ai_manuscripts.py --pdf-dir build/manuscript-pdfs` (nowy katalog). Przed udostępnieniem sprawdzić treść, metadane, prawa i SHA. Po przeglądzie przenieść PDF do site/pdf/MSC-*.pdf, dodać do public_files i approved_pdf_sha256, wygenerować katalog. Eksport nie wdraża Pages.
 
 Dopuszczalne są zatwierdzone schematy, ilustracje objaśniające metody, syntetyczne przykłady i wykresy, dla których można zweryfikować źródło, jednostki, skale, metodę obliczeń oraz status wyników. Dane rzeczywiste publikuj dopiero po ocenie zgody, reidentyfikacji, praw i polityki udostępniania. Nie publikuj surowych EEG, okulometrii, wideo, psychometrii, plików uczestników, materiałów wrażliwych ani identyfikowalnych logów.
 

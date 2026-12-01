@@ -2,6 +2,8 @@
 import importlib.util
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "compile_arc_ai_manuscripts.py"
@@ -76,6 +78,34 @@ class InventoryTests(unittest.TestCase):
         (self.package / "linked.tex").symlink_to(self.root / "outside.tex")
         with self.assertRaisesRegex(ValueError, "Symlinked"):
             module.copy_package(self.package, Path(self.temp.name) / "stage")
+
+    def test_candidate_export_after_success(self):
+        (self.package / "main.tex").write_text("Source")
+        staging = Path(self.temp.name) / "stage"
+        staging.mkdir()
+        export = Path(self.temp.name) / "build" / "pdfs"
+        def fake_latex(*args, **kwargs):
+            (kwargs["cwd"] / "main.pdf").write_bytes(b"%PDF-1.4" + b"x" * 1500)
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        with patch.object(module, "ROOT", self.root.parent), patch.object(module.subprocess, "run", side_effect=fake_latex):
+            self.assertEqual(module.compile_papers([self.paper], staging, export), 0)
+        self.assertTrue((export / "MSC-TEST-P01.pdf").is_file())
+        self.assertFalse((self.package / "main.pdf").exists())
+
+    def test_failed_compile_does_not_export(self):
+        (self.package / "main.tex").write_text("Source")
+        staging = Path(self.temp.name) / "stage"
+        staging.mkdir()
+        export = Path(self.temp.name) / "build" / "pdfs"
+        with patch.object(module, "ROOT", self.root.parent), patch.object(module.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="failure")):
+            self.assertEqual(module.compile_papers([self.paper], staging, export), 1)
+        self.assertFalse(export.exists())
+
+    def test_export_cannot_target_public_site(self):
+        with patch.object(module, "ROOT", self.root.parent):
+            with self.assertRaises(SystemExit) as result:
+                module.main(["--pdf-dir", str(self.root.parent / "build/site")])
+            self.assertEqual(result.exception.code, 2)
 
 
 if __name__ == "__main__":

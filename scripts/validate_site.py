@@ -12,7 +12,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 
-from validate_pages import BANNED
+from validate_pages import BANNED, reviewed_pdf, valid_pdf_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 INTERNAL = re.compile(
@@ -122,7 +122,8 @@ def read_policy(root: Path) -> tuple[dict, list[str]]:
                 or not isinstance(images, dict) or not isinstance(files, list)
                 or any(not isinstance(k, str) or not isinstance(v, str) or
                        not HASH_RE.fullmatch(v) for k, v in [*theme.items(), *images.items()])
-                or any(name not in files for name in images)):
+                or any(name not in files for name in images)
+                or not valid_pdf_registry(data)):
             return {}, ["SITE POLICY: invalid approved assets"]
         return data, []
     except (OSError, ValueError, TypeError, KeyError, UnicodeError, AttributeError):
@@ -169,6 +170,8 @@ def check_site(site: Path, *, strict: bool = False, root: Path = ROOT) -> list[s
             issues.append("SITE THEME HASH MISMATCH: " + name)
         if name in images and hashlib.sha256(file.read_bytes()).hexdigest() != images[name]:
             issues.append("SITE IMAGE HASH MISMATCH: " + name)
+        if file.suffix.lower() == ".pdf" and not reviewed_pdf(site, name, policy):
+            issues.append("SITE PDF HASH UNAPPROVED: " + name)
         if file.suffix.lower() == ".html":
             count += 1
             try:

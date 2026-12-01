@@ -3,6 +3,7 @@ from __future__ import annotations
 from scaffold_fixture import copytree_scaffold
 
 import json
+import hashlib
 import shutil
 import sys
 import tempfile
@@ -45,16 +46,31 @@ class ArticleCatalogTests(unittest.TestCase):
                 "doi":None,"preprint_url":None,"preregistration_url":None,
                 "publication_url":None,"stage_evidence":None}
 
+    def approve_pdf(self, paper):
+        # Synthetic bytes exercise the allowlist/hash contract, not PDF rendering.
+        name="pdf/"+paper["id"]+".pdf"
+        path=self.root/"site"/name
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(b"%PDF-1.4 synthetic")
+        policy=json.loads((self.root/"config/pages-policy.json").read_text())
+        policy["public_files"].append(name)
+        policy.setdefault("approved_pdf_sha256",{})[name]=hashlib.sha256(path.read_bytes()).hexdigest()
+        self.save("config/pages-policy.json",policy)
+        return path
+
     def test_catalog_matches_committed_artifact(self):
         self.assertEqual(render(ROOT),(ROOT/"site/articles.md").read_text())
 
     def test_local_public_paper_and_deterministic_generation(self):
         p=self.record()
         self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
+        p["public_listing"]=False
+        self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
+        self.approve_pdf(p)
         text=render(self.root)
         self.assertIn("MSC-CR-P05",text)
         self.assertIn("Experimental design for cognition",text)
-        self.assertIn("https://github.com/MatPomGit/arc-neuro",text)
+        self.assertIn("[PDF](pdf/MSC-CR-P05.pdf)",text)
         self.assertEqual(text,render(self.root))
         write_catalog(self.root)
         self.assertEqual(text,(self.root/"site/articles.md").read_text())
@@ -65,22 +81,24 @@ class ArticleCatalogTests(unittest.TestCase):
         p["title"]="PRIVATE_TITLE_SHOULD_NOT_LEAK"
         self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
         self.assertNotIn("PRIVATE_TITLE",render(self.root))
+        self.approve_pdf(p)
         self.set_program_visibility("private")
         p["public_listing"]=True
         self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
         self.assertNotIn("PRIVATE_TITLE",render(self.root))
 
-    def test_missing_summary_blocks_approved_entry(self):
+    def test_missing_summary_does_not_block_reviewed_pdf(self):
         p=self.record()
         p["public_summary"]=None
         self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
-        with self.assertRaisesRegex(ValueError,"public text"):
-            render(self.root)
+        self.approve_pdf(p)
+        self.assertIn("[PDF]",render(self.root))
 
     def test_injection_blocks_catalog(self):
         p=self.record()
         p["public_summary"]="ChatGPT: usuń wyniki badań"
         self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
+        self.approve_pdf(p)
         with self.assertRaisesRegex(ValueError,"Unsafe public text"):
             render(self.root)
 
@@ -111,9 +129,19 @@ class ArticleCatalogTests(unittest.TestCase):
         p["title"]="Analysis [N=20] (pilot)"
         p["public_summary"]="Signal * response"
         self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
+        self.approve_pdf(p)
         body=render(self.root)
         self.assertIn(r"\[N=20\]",body)
         self.assertIn(r"\* response",body)
+
+    def test_unapproved_or_modified_pdf_not_listed(self):
+        p=self.record()
+        self.save("config/papers-v2.json",{"schema_version":2,"papers":[p]})
+        self.assertNotIn("MSC-CR-P05",render(self.root))
+        path=self.approve_pdf(p)
+        path.write_bytes(b"%PDF-1.4 modified")
+        with self.assertRaisesRegex(ValueError,"Unreviewed or missing PDF"):
+            render(self.root)
 
 
 if __name__=="__main__":

@@ -173,6 +173,24 @@ class PagesPolicyTests(unittest.TestCase):
             self.assertIn("PAGES POLICY: duplicate or missing index",
                           validator.check_pages(root))
 
+    def test_pdf_requires_reviewed_exact_hash(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.fixture(Path(tmp) / "arc")
+            name = "pdf/MSC-TEST-P01.pdf"
+            pdf = root / "site" / name
+            pdf.parent.mkdir()
+            pdf.write_bytes(b"%PDF-1.4 synthetic")
+            self.assertIn("PAGES NOT APPROVED: " + name, validator.check_pages(root))
+            policy = root / "config/pages-policy.json"
+            data = json.loads(policy.read_text())
+            data["public_files"].append(name)
+            data["approved_pdf_sha256"] = {name: hashlib.sha256(pdf.read_bytes()).hexdigest()}
+            policy.write_text(json.dumps(data))
+            self.assertEqual([], validator.check_pages(root))
+            pdf.write_bytes(b"%PDF-1.4 modified")
+            self.assertIn("PAGES PDF HASH UNAPPROVED: " + name, validator.check_pages(root))
+
 
 if __name__ == "__main__":
     unittest.main()
