@@ -1,8 +1,8 @@
 # ROADMAP — MSC-AFFECT-P06
 
-Plan skonsolidowany z treści Issues (2026-11-30). [Protokół](study.md), [manuskrypt](main.tex). Issues pozostają źródłem bieżących statusów i dowodów; poniższe checklisty są migawką zakresu, nie niezależną kolejką. Przed wykonaniem sprawdzić aktualne komentarze, PR i dowody. Status wykonania: NOT_VERIFIED; nie zamykać etapów na podstawie samego planu. Ścieżki nowych raportów przy manuskrypcie w results/; kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Historyczne odnośniki zachowane wyłącznie jako proweniencja, nie polecenie pracy w starym repozytorium. Wymagania naukowe nie zostały zatwierdzone na nowo. Następne zadanie: pierwsze nieukończone M0–M6 po sprawdzeniu zależności i zgód.
+Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Niniejsza roadmapa jest jedynym rejestrem kolejności, statusów i dowodów M0–M6. Issues służą wyłącznie konkretnym usterkom, blokadom lub wspólnym zależnościom. Status początkowy: NOT_VERIFIED (brak potwierdzenia pełnego odbioru, nie cofa wcześniejszego postępu). Przed pracą sprawdzić aktualne dowody i wymagane zgody. Nowe raporty w results/, kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Wymagania naukowe pozostają bez zmian. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap M0–M6; aktualizować checklistę, status i odnośnik do dowodu na exact SHA w tym samym PR.
 
-## Zakres i bramki · [#26](https://github.com/MatPomGit/arc-ai/issues/26)
+## Zakres i bramki
 
 **Publication track P06.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P06-adaptive-game.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
 
@@ -18,12 +18,14 @@ Open game, quality-gated difficulty control, N=1 randomised cross-over; physiolo
 ### Acceptance / G0–G4 publication gates
 Compare fixed, performance-only, random and uncertainty-gated policies with learning/carryover controls; within-user effect only.
 
-**Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not close issue because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+**Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
 
-## M0 · [#32](https://github.com/MatPomGit/arc-ai/issues/32)
+## M0
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P06-M0 · Feasibility, novelty and evidence audit
-**Parent issue:** [Issue 26](https://github.com/MatPomGit/arc-ai/issues/26) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** uncertainty-gated game difficulty controller with N-of-1 randomized comparison. **Prospective local participants:** N=1 repeated randomized blocks, optional up to 3 staff.
 **Priority:** P0 critical foundation.
 
@@ -47,10 +49,12 @@ Common prerequisites: [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) 
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
 
-## M1 · [#38](https://github.com/MatPomGit/arc-ai/issues/38)
+## M1
+
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
 
 ### Paper milestone P06-M1 · Pre-registered experimental protocol
-**Parent issue:** [Issue 26](https://github.com/MatPomGit/arc-ai/issues/26) · **Protocol:** [study.md](study.md)
+**Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
 **Scope:** uncertainty-gated game difficulty controller with N-of-1 randomized comparison. **Prospective local participants:** N=1 repeated randomized blocks, optional up to 3 staff.
 **Priority:** P0 critical foundation.
 
@@ -69,14 +73,16 @@ Check-list completed, reviewable files and tests, frozen measurement definitions
 Random assignment and no leakage from evaluation outcome to control training.
 
 ### Dependencies
-Previous publication gate P06-M0 (tracked in this paper's epic). Common prerequisites: [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event pipeline, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) ethics, at least one reliable feature stream P03/P04/P05 (not a mandatory completed paper).
+Previous publication gate P06-M0 (tracked in this roadmap). Common prerequisites: [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event pipeline, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) ethics, at least one reliable feature stream P03/P04/P05 (not a mandatory completed paper).
 
 ### Evidence required to close
 Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
 
-## M2 · [#44](https://github.com/MatPomGit/arc-ai/issues/44)
+## M2
 
-**Publication:** [Issue 26](https://github.com/MatPomGit/arc-ai/issues/26). **Milestone:** P06-M2, reproducible data/instrument layer. **Depends on:** [Issue 38](https://github.com/MatPomGit/arc-ai/issues/38) (M1) and common [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) where relevant.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication:** niniejsza roadmapa. **Milestone:** P06-M2, reproducible data/instrument layer. **Depends on:** M1 (M1) and common [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) where relevant.
 
 ### Implementation (each checkbox a reviewable JRA)
 - [ ] Build an open locally runnable game with difficulty levels, errors, completion and reproducible task seeds
@@ -90,9 +96,11 @@ Versioned code and test fixtures in `src/`, `tests/`, `configs/` or `apps/` and 
 ### Acceptance / go-no-go
 Instrumented local app and independent fixed-policy mode tested before any subject study. Document provenance, measured (not assumed) sensor compatibility, time semantics and missingness. Only approved, licensed sources; N<=3 prospective staff; never commit sensitive raw signals. No paid dependencies. **Do not close with documentation alone where working software is required.**
 
-## M3 · [#50](https://github.com/MatPomGit/arc-ai/issues/50)
+## M3
 
-**Publication epic:** [Issue 26](https://github.com/MatPomGit/arc-ai/issues/26). **Milestone:** P06-M3 (frozen engineering baselines). **Prerequisite:** [Issue 44](https://github.com/MatPomGit/arc-ai/issues/44) (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/#3 audit.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P06-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) audit.
 
 ### Work units
 - [ ] Implement fixed difficulty, random equal-change and performance-only feedback controllers
@@ -104,9 +112,11 @@ Instrumented local app and independent fixed-policy mode tested before any subje
 
 **Acceptance / gate:** Controls fully instrumented and stable before the proposed affective policy. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
 
-## M4 · [#56](https://github.com/MatPomGit/arc-ai/issues/56)
+## M4
 
-**Publication epic:** [Issue 26](https://github.com/MatPomGit/arc-ai/issues/26). **Milestone:** P06-M4 (original technical contribution). **Depends on:** [Issue 50](https://github.com/MatPomGit/arc-ai/issues/50) (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P06-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
 
 ### Reviewable JRA sub-units
 - [ ] Implement uncertainty threshold, hysteresis and bounded control step
@@ -118,9 +128,11 @@ Instrumented local app and independent fixed-policy mode tested before any subje
 
 **Acceptance:** No uncontrolled oscillations; fixed baseline remains available. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
 
-## M5 · [#62](https://github.com/MatPomGit/arc-ai/issues/62)
+## M5
 
-**Publication epic:** [Issue 26](https://github.com/MatPomGit/arc-ai/issues/26). **Milestone:** P06-M5 (validation, ablations and research gates). **Depends on:** [Issue 56](https://github.com/MatPomGit/arc-ai/issues/56) (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/#2/#4 as applicable.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P06-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
 
 ### Validation sub-units (independently verifiable JRA)
 - [ ] Run approved randomized fixed/random/performance-only/gated conditions with washout tracking
@@ -133,9 +145,11 @@ Instrumented local app and independent fixed-policy mode tested before any subje
 
 **Go/no-go:** Measured within-person value over controls or negative result, no population superiority claim. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
 
-## M6 · [#68](https://github.com/MatPomGit/arc-ai/issues/68)
+## M6
 
-**Publication epic:** [Issue 26](https://github.com/MatPomGit/arc-ai/issues/26). **Milestone:** P06-M6 (submission-ready artifact, not a submission claim). **Depends on:** [Issue 62](https://github.com/MatPomGit/arc-ai/issues/62) (M5 evidence go) and unique contribution gate.
+Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+**Publication epic:** niniejsza roadmapa. **Milestone:** P06-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
 
 ### Deliverables (JRA units)
 - [ ] Describe formal bounded controller/policy conditions and randomized N-of-1 gameplay schedule
