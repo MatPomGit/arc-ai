@@ -4,6 +4,7 @@ The configured public ARC AI repository must never be reinitialized by lifecycle
 """
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
@@ -24,6 +25,19 @@ def restore_scaffold(root: Path) -> Path:
             raise ValueError("Untrusted test scaffold fixture: " + name)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(original.read_bytes())
+    # Synthetic empty registries must not inherit future live projects or dependencies.
+    for name, empty in (
+        ("projects.json", {"schema_version": 2, "projects": []}),
+        ("dependencies-v2.json", {"schema_version": 2, "tools": [], "equipment": [], "datasets": []}),
+    ):
+        target = root / "config" / name
+        if target.is_symlink():
+            raise ValueError("Unsafe test fixture registry")
+        target.write_text(json.dumps(empty) + "\n", encoding="utf-8")
+    gitmodules = root / ".gitmodules"
+    if gitmodules.is_symlink():
+        raise ValueError("Unsafe test fixture .gitmodules")
+    gitmodules.unlink(missing_ok=True)
     manuscript_root = root / "manuscripts"
     if manuscript_root.is_symlink():
         raise ValueError("Unsafe test fixture manuscript root")

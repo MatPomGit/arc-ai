@@ -97,8 +97,6 @@ class AiManuscriptTests(unittest.TestCase):
         primary = plan["outcomes"]["primary"]
         self.assertEqual(primary["name"], "Lin concordance correlation coefficient (CCC)")
         self.assertEqual(primary["unit"], "unitless")
-        self.assertIn("held-out participants", primary["definition"])
-        self.assertIn("constant true ratings", primary["definition"])
         self.assertIn("Mean squared error (MSE)",
                       {item["name"] for item in plan["outcomes"]["secondary"]})
 

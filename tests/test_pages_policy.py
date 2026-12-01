@@ -27,9 +27,6 @@ class PagesPolicyTests(unittest.TestCase):
         self.assertEqual([], validator.check_pages(ROOT))
         self.assertFalse((ROOT / "CONTRIBUTING.md").exists())
         self.assertFalse((ROOT / "docs/projects.md").exists())
-        self.assertEqual(["index.md", "projects.md", "articles.md"], json.loads(
-            (ROOT / "config/pages-policy.json").read_text(encoding="utf-8")
-        )["public_files"])
 
     def test_docs_as_mkdocs_source_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

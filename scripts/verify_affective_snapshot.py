@@ -15,6 +15,9 @@ MANIFEST = Path("research/affective/source_manifest.json")
 
 
 def inspect(root: Path = ROOT) -> dict:
+    if any((root / Path(*MANIFEST.parts[:i])).is_symlink()
+           for i in range(1, len(MANIFEST.parts) + 1)):
+        raise ValueError("Symlink in historical manifest path")
     data = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
     if (data.get("schema_version") != 1 or
             data.get("source_repository") != "MatPomGit/arc-affective" or
