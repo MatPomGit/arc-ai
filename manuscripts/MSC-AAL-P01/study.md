@@ -6,9 +6,9 @@
 
 **Przedmiot:** Prywatna i odporna na awarie architektura AAL z Google Home APIs, Matter i lokalnym AI.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
-- **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+- **Proponowany wynik główny:** odsetek kwalifikujących się zdarzeń bez poprawnego efektu logicznego do wspólnego terminu, włącznie ze zdarzeniami odrzuconymi. Estymand: ważona docelowymi prawdopodobieństwami warstw średnia sparowanych różnic local-first minus cloud-first.
+- **Zakres i odrębność:** nowość samej odporności, trwałości i deduplikacji nie jest deklarowana. Kandydat na wkład: porównanie AAL przy wspólnym kontrakcie funkcjonalnym i ograniczeniach ujawniania danych. Odrębność pozostaje niepotwierdzona.
+- **Metodologia:** syntetyczne sparowane scenariusze awarii, niezależny orakl, wspólne budżety zasobów, stratyfikowany bootstrap par i analiza cenzorowanego czasu odzyskania. Szczegóły i warunki aktywacji: [study.yaml](study.yaml) i [main.tex](main.tex). Protokół niezamrożony, brak wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze
