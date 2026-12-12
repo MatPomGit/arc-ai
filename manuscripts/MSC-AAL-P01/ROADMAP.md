@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.13, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.14, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -11,13 +11,13 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T02 | Uzgodnić definicję utraty zdarzeń i wspólny kontrakt architektur; zatwierdzony protokół. | T01 GO | PASS (PR) |
 | T03 | Przygotować orakl efektów i adapter awarii; test odrzucenia, duplikacji i restartu. | T02 | PASS (PR) |
 | T04 | Zweryfikować precyzję przy zerowej wariancji i niezależności scenariuszy; raport symulacji. | T03 | PASS (PR) |
-| T05 | Wykonać sparowane przebiegi awarii i zachować nieudane realizacje; manifest. | T04 GO i wymagane zgody | NOT_RUN |
+| T05 | Wykonać sparowane przebiegi awarii i zachować nieudane realizacje; manifest. | T04 GO i wymagane zgody | PARTIAL |
 | T06 | Zweryfikować wnioskowanie przy naruszeniach kontraktu i cenzorowaniu odzyskania; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
 Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Właściciel 2026-12-12 zaakceptował wkład porównawczy i wynik główny; GO dla T02, bez aktywacji.
 
-Następne: przygotowanie T05 (komparatory, niezależność, audyt ujawniania, wykonalność); wykonanie benchmarku po GO właściciela, zatwierdzeniu wag, n, SESOI, alokacji H2 i zamrożeniu protokołu.
+Następne: T05 E5, [raport przygotowania](analysis/T05-preparation.md), [kod](analysis/comparators.py), 11/11 testów; wykonalność nominalna, bez benchmarku. Przebiegi po GO i zamrożeniu protokołu.
 
 E6: T04 PASS (PR), [kod](analysis/precision.py), [CSV](analysis/precision.csv), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659526957), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49023568920), SHA d05faea4559889e191750a10ea35867f0c64970f. 9600 replikacji, 7/7 testów, 32/32 kontroli CSV. Rekomendacja 8200 par warunkowa, nie GO do badań.
 
