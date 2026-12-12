@@ -28,7 +28,7 @@ The manifest helpers retain one record per explicitly attempted arm with seed, s
 
 The stratum weights and workload/fault choices are illustrative engineering assumptions, not estimated AAL prevalence. Approve or revise them prospectively; if not proportional, recompute the weighted Hoeffding bound. The generator accepts family and rate arguments; a future schedule must sample them with a separate reproducible namespace, assign unique stage/index values, and retain every planned pair. Do not infer independence from different seeds alone. H2 sample size, probe scheduling/recovery censoring, full raw metric capture, retention/authentication model, actual budgets and allocation feasibility remain to be resolved before freezing the protocol.
 
-## Executed preparation checks
+## Executed preparation checks (initial revision)
 
 Python 3.13.5, x86_64; from repository root:
 
@@ -59,6 +59,14 @@ tracemalloc.stop()
 ```
 
 Use PYTHONPATH=manuscripts/MSC-AAL-P01/analysis. The linear no-fault extrapolation is 319.18 s (about 5.32 min) for primary pairs only, excluding trace generation, manifest serialization, fault retries, H2 and pilot. Not a runtime guarantee. With at most 729 generated events, horizon at most 660000 ms and one restart, a deliberately loose event-count upper bound is 2*8200*729*(1+ceil(660000/2000)+1)=3969259200 attempts. Thus the nominal case is computationally light, but worst-case feasibility is not established by this measurement. A bounded development workload/resource check is needed before authorizing the full run. No primary or held-out architecture experiments or development pilot were executed.
+
+## E4 correction of E5-T05-01 (2026-12-12)
+
+Gateway retry tokens now invalidate only gateway receipts/retries and local compute callbacks. Remote arrivals, remote inference and outbound responses continue independently; remote attempts are deduplicated by (event ID, attempt token) through the scenario horizon. All modeled transmissions are recorded, even if a stale receipt is ignored. The additional remote deduplication state is a model abstraction, not a measured storage budget. No inference placement, resource parameter, estimand or disclosure policy was changed.
+
+Exact local Python 3.13.5 execution of the same unit-test command: 15/15 PASS (0.028 s), including four regressions for gateway restart during cloud computation, delayed completion after timeout, remote arrival after timeout in both arms, and duplicate remote attempts. Code Git blob e1dbe9547864a5675dc073b21e85d3670d1e61de, tests 09b915f1d524cf6af0e94c359f2d32e4719e4ccf; oracle unchanged. For restart at 15 ms, cloud replies are emitted at 20 and 35 ms; exactly one effect at 45 ms. Stale traffic is not removed from the audit.
+
+Rechecked the existing 600-event development no-fault fixture: both arms 600 timely correct effects, zero misses/unreconciled, 600 attempts each, peak pending 1 and 1200 modeled transmissions each. Five repeated pair timings (s): 0.040912, 0.077698, 0.032094, 0.039861, 0.033570; median 0.039861 s, extrapolation 326.86 s for 8200 identical-cost pairs. Additional hand-defined stress fixture: same events, replace family with fixture_stress and fault plan with FaultPlan(outages=((0,300000),)); trace SHA-256 a28b74ecdae7bf2bc976fa0c39163f038f9e713f2b5c6629b7db0fd969abe15b. Both arms 18980 attempts, peak pending 128, 19108 modeled transmissions, 128 correct effects and no logical/disclosure violations. One pair wall time 0.483047 s, extrapolation 3960.98 s (~66.0 min). These are implementation checks, not independent samples or benchmark estimates, and timing is machine-dependent. The previous timing and memory measurements above concern the initial revision; peak memory not remeasured. Worst-case feasibility and the remaining T05 prerequisites are still unresolved.
 
 ## Decision
 
