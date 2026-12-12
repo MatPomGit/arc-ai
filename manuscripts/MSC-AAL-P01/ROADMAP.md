@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.12, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.13, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -10,14 +10,16 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T01 | Rozstrzygnąć odrębność od offline-first i uzgodnić niezintegrowaną rewizję metodologiczną z protokołem; sprawdzić [PR #16](https://github.com/MatPomGit/arc-ai/pull/16). | brak | GO |
 | T02 | Uzgodnić definicję utraty zdarzeń i wspólny kontrakt architektur; zatwierdzony protokół. | T01 GO | PASS (PR) |
 | T03 | Przygotować orakl efektów i adapter awarii; test odrzucenia, duplikacji i restartu. | T02 | PASS (PR) |
-| T04 | Zweryfikować precyzję przy zerowej wariancji i niezależności scenariuszy; raport symulacji. | T03 | PARTIAL |
-| T05 | Wykonać sparowane przebiegi awarii i zachować nieudane realizacje; manifest. | T04 GO i wymagane zgody | BLOCKED |
+| T04 | Zweryfikować precyzję przy zerowej wariancji i niezależności scenariuszy; raport symulacji. | T03 | PASS (PR) |
+| T05 | Wykonać sparowane przebiegi awarii i zachować nieudane realizacje; manifest. | T04 GO i wymagane zgody | NOT_RUN |
 | T06 | Zweryfikować wnioskowanie przy naruszeniach kontraktu i cenzorowaniu odzyskania; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
 Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Właściciel 2026-12-12 zaakceptował wkład porównawczy i wynik główny; GO dla T02, bez aktywacji.
 
-Następne: T04 E5. [Kod](analysis/precision.py), [CSV](analysis/precision.csv), 32 konfiguracje, 9600 replikacji, 7/7 testów. Rekomendacja 8200 niezależnych par warunkowa; bez aktywacji.
+Następne: przygotowanie T05 (komparatory, niezależność, audyt ujawniania, wykonalność); wykonanie benchmarku po GO właściciela, zatwierdzeniu wag, n, SESOI, alokacji H2 i zamrożeniu protokołu.
+
+E6: T04 PASS (PR), [kod](analysis/precision.py), [CSV](analysis/precision.csv), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659526957), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49023568920), SHA d05faea4559889e191750a10ea35867f0c64970f. 9600 replikacji, 7/7 testów, 32/32 kontroli CSV. Rekomendacja 8200 par warunkowa, nie GO do badań.
 
 E6: T03 PASS (PR), [kod](analysis/aal_p01.py), [testy](../../tests/test_aal_p01.py), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659351730), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49022664293), SHA 6a01f089159dfecff2a45df17c06df4ddaa49841. 22/22 testów, 324/324 kombinacji; E5-T03-01 zamknięta. Bez merge.
 
@@ -34,7 +36,7 @@ Zakres: ukierunkowany przegląd uzupełniający (nie systematyczny), zapytania �
 
 **Rozstrzygnięcie metodologiczne.** Obecny estymand obejmuje poprawność efektu do terminu po przywróceniu infrastruktury, a nie ciągłość działania w trakcie awarii. Kontrprzykład analityczny (nie wynik symulacji): dla dowolnej skończonej liczby kwalifikujących się zdarzeń, gdy oba bufory mieszczą całą kolejkę, oba ramiona zachowują poprawność, a zaległości zostaną wykonane przed wspólnym terminem, M_local = M_cloud = 0, więc D = 0. Lokalna inferencja może mimo to wykonać efekty podczas przerwy, a zdalna dopiero po przywróceniu łączności. W konsekwencji obecny wynik główny może nie odróżniać architektur nawet przy zasadniczo różnej dostępności usługi; różnica wymaga rzeczywistej presji zasobów lub niedotrzymania terminu. Nie wolno sztucznie osłabiać trwałego komparatora ani dobierać scenariuszy na podstawie kontrastu.
 
-**Historyczny kandydat na wkład:** porównanie odporności przy wspólnym kontrakcie funkcjonalnym i informacyjnym, z rozdzieleniem terminowości AAL od rekoncyliacji. Zaproponowano zmianę wyniku głównego przed zamrożeniem protokołu, po decyzji właściciela i uzasadnieniu semantyką usługi. Na tym etapie nie zmieniono estymandu, hipotez ani statusu badania.
+**Historyczny kandydat na wkład:** porównanie przy wspólnym kontrakcie, rozdzielenie terminowości AAL od rekoncyliacji; prospektywna zmiana wyniku głównego po decyzji właściciela.
 
 **Historyczna rekomendacja T01 (2026-12-08): HOLD.** Nakładanie się literatury; równoważność kontraktu nierozstrzygnięta, pełny tekst Ali i in. niedostępny. Wówczas oczekiwano decyzji właściciela.
 
