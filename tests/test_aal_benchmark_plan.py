@@ -49,6 +49,62 @@ class PlanTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 transition(path, replace(p, root=1), "cloud")
 
+    def test_terminal_validation_preserves_running_state(self):
+        p = next(schedule(development=1, network=0, gateway=0, heldout=0))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "runs.db"
+            register(path, p, "a"*40)
+            transition(path, p, "local")
+            plan = records(path)[1][3]
+            base = dict(stage=p.stage, index=p.index, arm="local", family=p.family,
+                        **{k: plan[k] for k in ("seed", "trace_sha256", "n", "source_sha", "budget")},
+                        status="ok", observation_complete=True, misses=0, unreconciled=0,
+                        violations=[], privacy_violations=[])
+            invalid = [dict(family="wrong"), dict(status="unknown"), dict(status=[]),
+                       dict(observation_complete=False), dict(observation_complete=1),
+                       dict(misses=-1), dict(misses=plan["n"]+1), dict(unreconciled=1),
+                       dict(misses=True), dict(misses=0.0), dict(unreconciled=-1),
+                       dict(violations=["duplicate:a"]), dict(privacy_violations=[0]),
+                       dict(violations="bad"), dict(privacy_violations=[True]),
+                       dict(status="contract_failure"),
+                       dict(status="incomplete_observation", observation_complete=False),
+                       dict(status="unclassified_failure", observation_complete=False)]
+            for change in invalid:
+                with self.subTest(change=change):
+                    with self.assertRaises(ValueError):
+                        transition(path, p, "local", result=dict(base, **change))
+                    self.assertEqual(records(path)[1][4:], ("running", None))
+            missing = dict(base)
+            del missing["misses"]
+            with self.assertRaises(ValueError):
+                transition(path, p, "local", result=missing)
+            self.assertEqual(records(path)[1][4:], ("running", None))
+            transition(path, p, "local", result=base)
+            self.assertEqual(records(path)[1][5], base)
+
+    def test_valid_terminal_statuses(self):
+        pairs = list(schedule(development=4, network=0, gateway=0, heldout=0))
+        outcomes = [dict(status="ok", observation_complete=True, misses=1, unreconciled=1,
+                         violations=[], privacy_violations=[]),
+                    dict(status="contract_failure", observation_complete=True, misses=0, unreconciled=0,
+                         violations=["duplicate:a"], privacy_violations=[]),
+                    dict(status="contract_failure", observation_complete=True, misses=0, unreconciled=0,
+                         violations=[], privacy_violations=[0]),
+                    dict(status="incomplete_observation", observation_complete=False,
+                         misses=None, unreconciled=None)]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "runs.db"
+            for p, outcome in zip(pairs, outcomes):
+                register(path, p, "a"*40)
+                transition(path, p, "cloud")
+                plan = next(r[3] for r in records(path) if r[:3] == (p.stage, p.index, "cloud"))
+                result = dict(stage=p.stage, index=p.index, arm="cloud", family=p.family,
+                              **{k: plan[k] for k in ("seed", "trace_sha256", "n", "source_sha", "budget")},
+                              **outcome)
+                transition(path, p, "cloud", result=result)
+                self.assertEqual(next(r[5] for r in records(path) if r[:3] ==
+                                      (p.stage, p.index, "cloud")), result)
+
     def test_recovery_inclusive_and_reset(self):
         work = (Expected("a",  "normal", 0, 1000),)
         probes = tuple(Expected(str(i), "alert", 1000*i, 1000*i+1000) for i in range(1, 21))
