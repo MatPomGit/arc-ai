@@ -19,11 +19,11 @@ class Event:
 
 
 def feature(event):
-    return event.raw[0]
+    return event.raw[0] // 10
 
 
 def infer(value):
-    return "alert" if value >= 50 else "normal"
+    return "alert" if value >= 5 else "normal"
 
 
 def expectations(events):
@@ -79,7 +79,7 @@ def generate(stage, index, family, *, root=20261212, rate=10, duration_ms=60000)
     if (stage not in {"development", "primary", "heldout"} or type(index) is not int or index < 0
             or rate not in {1, 10} or type(duration_ms) is not int or duration_ms <= 0):
         raise ValueError("invalid scenario configuration")
-    allowed = {"development": primary | {"none", "combined"}, "primary": primary,
+    allowed = {"development": primary | {"none"}, "primary": primary,
                "heldout": {"combined"}}
     if family not in allowed[stage]:
         raise ValueError("family outside stage")
@@ -121,7 +121,7 @@ POLICY = {"request": ("gateway", "cloud", {"id", "feature"}),
 
 
 def audit(traffic, events):
-    allowed = {e.id: e.raw[0] for e in events}
+    allowed = {e.id: e.raw[0] // 10 for e in events}
     violations = []
     for i, item in enumerate(traffic):
         fields = dict(item.fields)
