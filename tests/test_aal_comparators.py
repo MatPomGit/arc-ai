@@ -84,18 +84,20 @@ class ComparatorTests(unittest.TestCase):
                  generate("heldout", 3, "combined")]
         self.assertEqual(len({s.seed for s in [a, *other]}), 4)
         self.assertEqual(len({s.checksum for s in [a, *other]}), 4)
-        with self.assertRaises(ValueError):
-            generate("primary", 3, "combined")
+        for stage in ("development", "primary"):
+            with self.assertRaises(ValueError):
+                generate(stage, 3, "combined")
 
     def test_disclosure_audit(self):
         scenario = fixture()
-        good = Traffic(0, "gateway", "cloud", "request", (("id", "a"), ("feature", 49)))
+        good = Traffic(0, "gateway", "cloud", "request", (("id", "a"), ("feature", 4)))
         bad = [replace(good, destination="other"), replace(good, purpose="other"),
                replace(good, fields=good.fields + (("raw", 999),)),
                replace(good, fields=(("id", "a"), ("feature", 999))),
                replace(good, fields=good.fields + (("id", "a"),)),
-               replace(good, fields=(("id", "unknown"), ("feature", 49)))]
-        self.assertEqual(audit([good, *bad], scenario.events), tuple(range(1, 7)))
+               replace(good, fields=(("id", "unknown"), ("feature", 4))),
+               replace(good, fields=(("id", "a"), ("feature", 49)))]
+        self.assertEqual(audit([good, *bad], scenario.events), tuple(range(1, 8)))
 
     def test_manifest_keeps_failure_and_denominator(self):
         scenario = fixture()
