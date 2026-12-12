@@ -44,11 +44,13 @@ class Assessment:
         return self.observation_complete and not self.violations
 
 
-def assess(expected, commits, admitted, dispositions, horizon_ms, *, observation_complete):
+def assess(expected, commits, admitted, dispositions, horizon_ms, *, rejected, observation_complete):
     """Independent expectations and unfiltered commits; logical gate only.
 
-    Admissions/dispositions are independently observed at the horizon, not
-    transport ACKs. Egress auditing is a separate prerequisite to superiority.
+    Admissions, explicit rejections and dispositions are independently observed
+    through the horizon, not inferred from absence or transport ACKs.
+    Rejection denotes a terminal rejection of an eligible identifier, not a
+    failed transport attempt. Egress auditing remains a separate prerequisite.
     """
     _time(horizon_ms)
     expected = tuple(expected)
@@ -65,6 +67,21 @@ def assess(expected, commits, admitted, dispositions, horizon_ms, *, observation
     violations = set()
     first = {}
     counts = Counter()
+    admitted = set(admitted)
+    rejected = set(rejected)
+    for i in truth.keys() - (admitted | rejected):
+        violations.add(f"unaccounted_ingress:{i}")
+    for i in admitted - truth.keys():
+        violations.add(f"unknown_admission:{i}")
+    for i in rejected - truth.keys():
+        violations.add(f"unknown_rejection:{i}")
+    for i in admitted & rejected:
+        violations.add(f"conflicting_ingress:{i}")
+    for i in dispositions:
+        if i not in truth:
+            violations.add(f"unknown_disposition:{i}")
+        elif i not in admitted:
+            violations.add(f"disposition_without_admission:{i}")
     for effect in commits:
         _time(effect.time_ms)
         if effect.time_ms > horizon_ms:
@@ -73,19 +90,19 @@ def assess(expected, commits, admitted, dispositions, horizon_ms, *, observation
         counts[i] += 1
         if counts[i] > 1:
             violations.add(f"duplicate:{i}")
+        if i in truth and i not in admitted:
+            violations.add(f"commit_without_admission:{i}")
         if i not in truth:
             violations.add(f"unknown:{i}")
         elif effect.time_ms < truth[i].generated_ms or effect.payload != truth[i].payload:
             violations.add(f"incorrect:{i}")
         else:
             first[i] = min(first.get(i, inf), effect.time_ms)
-    admitted = set(admitted)
-    for i in admitted - truth.keys():
-        violations.add(f"unknown_admission:{i}")
+    for i, record in dispositions.items():
+        if record.status == "completed" and i not in first:
+            violations.add(f"false_completion:{i}")
     for i in admitted & truth.keys():
         record = dispositions.get(i)
-        if record is not None and record.status == "completed" and i not in first:
-            violations.add(f"false_completion:{i}")
         if i not in first and not (record and record.durable and (
             record.status == "failed" or (record.status == "pending" and record.recoverable)
         )):
