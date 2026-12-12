@@ -6,9 +6,9 @@
 
 **Przedmiot:** Prywatna i odporna na awarie architektura AAL z Google Home APIs, Matter i lokalnym AI.
 
-- **Proponowany wynik główny:** odsetek kwalifikujących się zdarzeń bez poprawnego efektu logicznego do wspólnego terminu, włącznie ze zdarzeniami odrzuconymi. Estymand: ważona docelowymi prawdopodobieństwami warstw średnia sparowanych różnic local-first minus cloud-first.
-- **Zakres i odrębność:** nowość samej odporności, trwałości i deduplikacji nie jest deklarowana. Kandydat na wkład: porównanie AAL przy wspólnym kontrakcie funkcjonalnym i ograniczeniach ujawniania danych. Odrębność pozostaje niepotwierdzona.
-- **Metodologia:** syntetyczne sparowane scenariusze awarii, niezależny orakl, wspólne budżety zasobów, stratyfikowany bootstrap par i analiza cenzorowanego czasu odzyskania. Szczegóły i warunki aktywacji: [study.yaml](study.yaml) i [main.tex](main.tex). Protokół niezamrożony, brak wyników.
+- **Proponowany wynik główny:** odsetek kwalifikujących się wygenerowanych zdarzeń bez poprawnego efektu logicznego zatwierdzonego we wspólnym lokalnym rejestrze efektów do terminu t_i + tau_k (włącznie z granicą), z odrzuceniami w mianowniku. Proponowany termin jednej syntetycznej klasy: 1 s, nie kliniczny próg. Wynik wtórny: odsetek bez poprawnego efektu do wspólnego końca rekoncyliacji, 300 s po późniejszym z końca generacji i przywrócenia infrastruktury. Wszystkie terminy usług muszą mieścić się w tym horyzoncie. Estymand: ważona docelowymi prawdopodobieństwami warstw średnia sparowanych różnic local-first minus cloud-first.
+- **Zakres i odrębność:** nowość samej odporności, trwałości i deduplikacji nie jest deklarowana. Zaakceptowany przez właściciela kierunek: wkład porównawczy AAL przy wspólnym kontrakcie funkcjonalnym i ograniczeniach ujawniania danych, bez deklaracji pierwszeństwa.
+- **Metodologia:** syntetyczne sparowane scenariusze awarii, niezależny orakl, wspólne budżety zasobów, identyczna funkcja inferencji i dozwolone pola, trwałe bufory, retry i deduplikacja w obu ramionach, niezależny od potwierdzeń transportowych pomiar efektu. Błędne/podwójne efekty, cicha utrata przyjętych zdarzeń i niedozwolone ujawnienie są odrębnymi naruszeniami kontraktu; samo spóźnienie i jawne odrzucenie są wynikami pomiaru. Stratyfikowany bootstrap par i analiza cenzorowanego czasu odzyskania. Szczegóły i warunki aktywacji: [study.yaml](study.yaml) i [main.tex](main.tex). Protokół niezamrożony, brak wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
 
 ## Stanowisko badawcze
