@@ -70,6 +70,41 @@ def register(path, pair, source_sha, budget=Budget()):
                        [(pair.stage, pair.index, arm, plan) for arm in ("local", "cloud")])
 
 
+def _validate_result(result, plan, pair, arm):
+    """Check result identity and outcome semantics before irreversible commit."""
+    keys = ("seed", "trace_sha256", "n", "source_sha", "budget")
+    if (any(result.get(k) != plan[k] for k in keys) or
+            (result.get("stage"), result.get("index"), result.get("arm"), result.get("family"))
+            != (pair.stage, pair.index, arm, pair.family)):
+        raise ValueError("result does not match registered plan")
+    if any(type(result.get(k)) is not int for k in ("seed", "n", "index")):
+        raise ValueError("invalid result identity types")
+    status = result.get("status")
+    if status not in ("ok", "contract_failure", "incomplete_observation", "unclassified_failure"):
+        raise ValueError("invalid result status")
+    complete = status in ("ok", "contract_failure")
+    if result.get("observation_complete") is not complete:
+        raise ValueError("inconsistent observation status")
+    if not all(k in result for k in ("misses", "unreconciled")):
+        raise ValueError("missing outcome counts")
+    misses, unreconciled = result["misses"], result["unreconciled"]
+    if complete:
+        if (type(misses) is not int or type(unreconciled) is not int or
+                not 0 <= unreconciled <= misses <= plan["n"]):
+            raise ValueError("invalid outcome counts")
+        logical = result.get("violations")
+        disclosure = result.get("privacy_violations")
+        if (not isinstance(logical, (list, tuple)) or
+                not all(isinstance(v, str) and v for v in logical) or
+                not isinstance(disclosure, (list, tuple)) or
+                not all(type(v) is int and v >= 0 for v in disclosure)):
+            raise ValueError("invalid violation records")
+        if bool(logical or disclosure) != (status == "contract_failure"):
+            raise ValueError("inconsistent contract status")
+    elif misses is not None or unreconciled is not None:
+        raise ValueError("incomplete observations require null counts")
+
+
 def transition(path, pair, arm, *, result=None):
     """Persist start, or terminal result. Interrupted attempts stay visible."""
     old, new, payload = "planned", "running", None
@@ -84,11 +119,7 @@ def transition(path, pair, arm, *, result=None):
         if plan["pair"] != asdict(pair):
             raise ValueError("pair does not match registered plan")
         if result is not None:
-            keys = ("seed", "trace_sha256", "n", "source_sha", "budget")
-            if (result.get("status") not in {"ok", "contract_failure", "incomplete_observation", "unclassified_failure"} or
-                    any(result.get(k) != plan[k] for k in keys) or
-                    (result.get("stage"), result.get("index"), result.get("arm")) != (pair.stage, pair.index, arm)):
-                raise ValueError("result does not match registered plan")
+            _validate_result(result, plan, pair, arm)
         cur = db.execute("UPDATE runs SET status=?, result=? WHERE stage=? AND idx=? AND arm=? AND status=?",
                          (new, payload, pair.stage, pair.index, arm, old))
         if cur.rowcount != 1:
