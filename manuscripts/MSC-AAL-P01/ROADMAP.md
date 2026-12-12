@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.7, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.8, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -8,8 +8,8 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
 | T01 | Rozstrzygnąć odrębność od offline-first i uzgodnić niezintegrowaną rewizję metodologiczną z protokołem; sprawdzić [PR #16](https://github.com/MatPomGit/arc-ai/pull/16). | brak | GO |
-| T02 | Uzgodnić definicję utraty zdarzeń i wspólny kontrakt architektur; zatwierdzony protokół. | T01 GO | PARTIAL |
-| T03 | Przygotować orakl efektów i adapter awarii; test odrzucenia, duplikacji i restartu. | T02 | BLOCKED |
+| T02 | Uzgodnić definicję utraty zdarzeń i wspólny kontrakt architektur; zatwierdzony protokół. | T01 GO | PASS (PR) |
+| T03 | Przygotować orakl efektów i adapter awarii; test odrzucenia, duplikacji i restartu. | T02 | NOT_RUN |
 | T04 | Zweryfikować precyzję przy zerowej wariancji i niezależności scenariuszy; raport symulacji. | T03 | BLOCKED |
 | T05 | Wykonać sparowane przebiegi awarii i zachować nieudane realizacje; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Zweryfikować wnioskowanie przy naruszeniach kontraktu i cenzorowaniu odzyskania; raport. | T05 | BLOCKED |
@@ -17,7 +17,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Właściciel 2026-12-12 zaakceptował wkład porównawczy i wynik główny; GO dla T02, bez aktywacji.
 
-Następne zadanie: T02, walidacja i odbiór rewizji protokołu w PR #87. Odbiór wymaga dowodu i exact SHA. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T03, implementacja i testy jednostkowe orakla i adaptera; bez aktywacji badań. T02 odebrano technicznie, nie scalono.
 
 ### T01: rozstrzygnięcie częściowe na podstawie literatury (2026-12-08)
 
@@ -34,7 +34,7 @@ Zakres: ukierunkowany przegląd uzupełniający (nie systematyczny), zapytania �
 
 **Najwęższy kandydat na wkład:** warunkowa odporność poprawnych efektów logicznych przy jednakowych funkcjonalnych i informacyjnych ograniczeniach, z rozdzieleniem poprawnego zakończenia przed terminem od terminowości usług AAL. W T02 należy rozważyć, wyłącznie po decyzji GO właściciela, czy istniejące wtórne miary dostępności i opóźnienia wystarczą do interpretacji, czy konieczna jest prospektywna zmiana wyniku głównego na odsetek poprawnych efektów do wspólnego terminu liczonego od wygenerowania zdarzenia. Wybór musi być uzasadniony rzeczywistą semantyką usługi i dokonany przed zamrożeniem protokołu. Nie zmieniono estymandu, hipotez, populacji scenariuszy ani statusu badania.
 
-**Historyczna rekomendacja T01 (2026-12-08): HOLD.** Uzupełniające dowody potwierdzają znaczne nakładanie się na wcześniejsze prace, lecz nie dowodzą równoważności całego kontraktu. Samo porównanie wydajności lub lokalności nie uzasadnia aktywacji. Do odbioru T01 pozostaje decyzja właściciela o wąskim wkładzie i adekwatności miernika oraz sprawdzenie pełnego tekstu Ali i in. w razie kontynuacji. T02–T07 pozostają zablokowane; żadnych pomiarów, symulacji ani aktywacji nie przeprowadzono.
+**Historyczna rekomendacja T01 (2026-12-08): HOLD.** Uzupełniające dowody potwierdzają znaczne nakładanie się na wcześniejsze prace, lecz nie dowodzą równoważności całego kontraktu. Samo porównanie wydajności lub lokalności nie uzasadnia aktywacji. Do odbioru T01 pozostaje decyzja właściciela o wąskim wkładzie i adekwatności miernika oraz sprawdzenie pełnego tekstu Ali i in. w razie kontynuacji. Wówczas T02–T07 oczekiwały decyzji; bez pomiarów i aktywacji.
 
 
 ### T01: rekomendacja po zmianie kryterium wkładu (2026-12-12)
@@ -47,4 +47,4 @@ Polityka AGENTS.md z 10 grudnia dopuszcza wkład porównawczy lub replikacyjny. 
 - L_reconciliation = count(c_ai > R)/N;
 - L_service - L_reconciliation = odsetek poprawnych efektów po terminie usługi, lecz do R. Stąd 0 <= L_reconciliation <= L_service <= 1.
 
-Obie miary obejmują odrzucenia bez poprawnego efektu; zachować parowanie i wagi warstw. Przykład analityczny (nie symulacja): zdarzenie w chwili 0, przerwa 60 s, termin 1 s, lokalny efekt po 0,1 s, zdalny po 60,1 s, R = 360 s. Kontrast local minus cloud wynosi -1 dla usługi, 0 dla rekoncyliacji. Naruszenia ujawnienia, błędne i podwójne efekty pozostają odrębnymi naruszeniami kontraktu. Terminy uzasadnić semantyką usługi przed zamrożeniem, nie obserwowanym kontrastem. Właściciel zaakceptował propozycję 2026-12-12 (T01 GO). T02: rewizja [main.tex](main.tex), [study.md](study.md), [study.yaml](study.yaml) w [PR #87](https://github.com/MatPomGit/arc-ai/pull/87); termin 1 s jest prospektywnym parametrem inżynierskim, nie klinicznym. E5-P01-01: poprawiono niefiltrowaną obserwację i rozliczalność przyjęć; odbiór T02 po E5 na exact HEAD. Status deferred, protokół niezamrożony.
+Obie miary obejmują odrzucenia bez poprawnego efektu; zachować parowanie i wagi warstw. Przykład analityczny (nie symulacja): zdarzenie w chwili 0, przerwa 60 s, termin 1 s, lokalny efekt po 0,1 s, zdalny po 60,1 s, R = 360 s. Kontrast local minus cloud wynosi -1 dla usługi, 0 dla rekoncyliacji. Naruszenia ujawnienia, błędne i podwójne efekty pozostają odrębnymi naruszeniami kontraktu. Terminy uzasadnić semantyką usługi przed zamrożeniem, nie obserwowanym kontrastem. Właściciel zaakceptował propozycję 2026-12-12 (T01 GO). T02: rewizja protokołu w [PR #87](https://github.com/MatPomGit/arc-ai/pull/87); termin 1 s jest inżynierski, nie kliniczny. E6: T02 PASS (PR), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659167161), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49021505192), SHA 001db36c6186af5d725b8dcd3bc1e69087fa6cb9. E5-P01-01 zamknięta. Bez merge i aktywacji; deferred, protokół niezamrożony.
