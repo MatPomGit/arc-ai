@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.6, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.7, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -17,7 +17,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Właściciel 2026-12-12 zaakceptował wkład porównawczy i wynik główny; GO dla T02, bez aktywacji.
 
-Następne zadanie: T02, walidacja i odbiór rewizji protokołu w PR #87. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T02, walidacja i odbiór rewizji protokołu w PR #87. Odbiór wymaga dowodu i exact SHA. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ### T01: rozstrzygnięcie częściowe na podstawie literatury (2026-12-08)
 
@@ -47,4 +47,4 @@ Polityka AGENTS.md z 10 grudnia dopuszcza wkład porównawczy lub replikacyjny. 
 - L_reconciliation = count(c_ai > R)/N;
 - L_service - L_reconciliation = odsetek poprawnych efektów po terminie usługi, lecz do R. Stąd 0 <= L_reconciliation <= L_service <= 1.
 
-Obie miary obejmują odrzucenia bez poprawnego efektu; zachować parowanie i wagi warstw. Przykład analityczny (nie symulacja): zdarzenie w chwili 0, przerwa 60 s, termin 1 s, lokalny efekt po 0,1 s, zdalny po 60,1 s, R = 360 s. Kontrast local minus cloud wynosi -1 dla usługi, 0 dla rekoncyliacji. Naruszenia ujawnienia, błędne i podwójne efekty pozostają odrębnymi naruszeniami kontraktu. Terminy uzasadnić semantyką usługi przed zamrożeniem, nie obserwowanym kontrastem. Właściciel zaakceptował propozycję 2026-12-12 (T01 GO). T02: rewizja [main.tex](main.tex), [study.md](study.md), [study.yaml](study.yaml) w [PR #87](https://github.com/MatPomGit/arc-ai/pull/87); termin 1 s jest prospektywnym parametrem inżynierskim, nie klinicznym. Odbiór T02 po sprawdzeniu spójności i testach na exact HEAD. Status deferred i niezamrożony protokół bez zmian.
+Obie miary obejmują odrzucenia bez poprawnego efektu; zachować parowanie i wagi warstw. Przykład analityczny (nie symulacja): zdarzenie w chwili 0, przerwa 60 s, termin 1 s, lokalny efekt po 0,1 s, zdalny po 60,1 s, R = 360 s. Kontrast local minus cloud wynosi -1 dla usługi, 0 dla rekoncyliacji. Naruszenia ujawnienia, błędne i podwójne efekty pozostają odrębnymi naruszeniami kontraktu. Terminy uzasadnić semantyką usługi przed zamrożeniem, nie obserwowanym kontrastem. Właściciel zaakceptował propozycję 2026-12-12 (T01 GO). T02: rewizja [main.tex](main.tex), [study.md](study.md), [study.yaml](study.yaml) w [PR #87](https://github.com/MatPomGit/arc-ai/pull/87); termin 1 s jest prospektywnym parametrem inżynierskim, nie klinicznym. E5-P01-01: poprawiono niefiltrowaną obserwację i rozliczalność przyjęć; odbiór T02 po E5 na exact HEAD. Status deferred, protokół niezamrożony.
