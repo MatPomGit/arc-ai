@@ -38,6 +38,8 @@ class Budget:
     compute_ms: int = 10  # one serial inference server in either arm
     link_ms: int = 10
     retry_ms: int = 2000
+    state_limit: int = 360000  # shared cap on modeled persistent records
+    queue_limit: int = 2000000  # common virtual callback safety limit
 
     def __post_init__(self):
         if any(type(x) is not int or x <= 0 for x in asdict(self).values()):
@@ -55,15 +57,29 @@ class Scenario:
     loss_ppm: int = 0
     duplicate_ppm: int = 0
     duration_ms: int = 60000
+    probes: bool = False  # prospective recovery workload, not primary eligibility
+
+    @property
+    def restoration(self):
+        ends = [end for _, end in self.faults.outages] + list(self.faults.restarts)
+        if self.loss_ppm or self.duplicate_ppm or self.faults.extra_delay_ms or not ends:
+            ends.append(self.duration_ms)
+        return max(ends)
 
     @property
     def horizon(self):
-        return max(self.duration_ms, *(end for _, end in self.faults.outages),
-                   *self.faults.restarts, max(e.time for e in self.events)) + 300000
+        return max(self.duration_ms, self.restoration, max(e.time for e in self.events)) + 300000
+
+    @property
+    def probe_events(self):
+        return tuple(Event(f"probe:{i}", t, (50, 0))
+                     for i, t in enumerate(range(max(self.duration_ms, self.restoration), self.horizon, 1000))) if self.probes else ()
 
     @property
     def checksum(self):
         data = asdict(self)
+        if not self.probes:
+            data.pop("probes")  # preserve legacy fixture checksums
         for field in ("drops", "duplicates"):
             data["faults"][field] = sorted(data["faults"][field])
         return sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -139,6 +155,43 @@ def audit(traffic, events):
 
 
 @dataclass(frozen=True)
+class Recovery:
+    elapsed_ms: int | None
+    censored: bool | None
+
+
+def recovery_measure(workload, probes, commits, restoration, horizon, *, complete=True):
+    """Ten timely probes generated after restoration and workload clearance."""
+    if not complete:
+        return Recovery(None, None)
+    truth = {e.event_id: e for e in (*workload, *probes)}
+    first = {}
+    for c in commits:
+        e = truth.get(c.event_id)
+        if e and e.payload == c.payload and e.generated_ms <= c.time_ms <= horizon:
+            first[c.event_id] = min(first.get(c.event_id, horizon), c.time_ms)
+    if any(e.event_id not in first for e in workload):
+        return Recovery(horizon - restoration, True)
+    cleared = max(restoration, *(first[e.event_id] for e in workload))
+    streak = []
+    for e in sorted(probes, key=lambda e: e.generated_ms):
+        if e.generated_ms < cleared:
+            continue
+        t = first.get(e.event_id)
+        if t is None or t > e.deadline_ms:
+            streak.clear()
+        else:
+            streak.append(t)
+            if len(streak) == 10:
+                return Recovery(max(streak) - restoration, False)
+    return Recovery(horizon - restoration, True)
+
+
+class ResourceLimit(RuntimeError):
+    """Shared model-state safety limit, not an architecture outcome."""
+
+
+@dataclass(frozen=True)
 class Run:
     assessment: Assessment
     commits: tuple[Commit, ...]
@@ -147,6 +200,9 @@ class Run:
     peak_pending: int
     attempts: int
     rejected: tuple[str, ...]
+    peak_state: int = 0
+    peak_queue: int = 0
+    recovery: Recovery | None = None
 
 
 def run_fixture(scenario, arm, budget=Budget()):
@@ -169,15 +225,24 @@ def run_fixture(scenario, arm, budget=Budget()):
                    or type(e.raw[1]) is not int for e in scenario.events)):
         raise ValueError("invalid scenario trace")
     horizon = scenario.horizon
-    events = {e.id: e for e in scenario.events}
+    restoration = scenario.restoration
+    probes = scenario.probe_events
+    probe_ids = {e.id for e in probes}
+    if probe_ids.intersection(e.id for e in scenario.events):
+        raise ValueError("reserved probe identity")
+    events = {e.id: e for e in (*scenario.events, *probes)}
     pending, done, admitted, rejected = {}, {}, set(), set()
     commits, traffic, heap = [], [], []
     serial = count()
-    cpu_free = peak = attempts = 0
+    cpu_free = peak = attempts = peak_state = peak_queue = 0
 
     def push(t, kind, i="", token=0, value=None):
+        nonlocal peak_queue
         if t <= horizon:
+            if len(heap) >= budget.queue_limit:
+                raise ResourceLimit("shared callback cap exceeded")
             heappush(heap, (t, 0 if kind == "restart" else 1, next(serial), kind, i, token, value))
+            peak_queue = max(peak_queue, len(heap))
 
     def wire(t, i, token, purpose, value=None):
         # Attempt decisions are stable across arms and independent of call order.
@@ -189,9 +254,12 @@ def run_fixture(scenario, arm, budget=Budget()):
         source, destination = (("gateway", "cloud") if direction == "out" else ("cloud", "gateway"))
         traffic.append(Traffic(t, source, destination, purpose, fields))
         plan = scenario.faults
-        if _seed(scenario.seed, key, "loss") % 1000000 < scenario.loss_ppm:
+        restored = scenario.probes and t >= restoration
+        if restored:
+            plan = replace(plan, extra_delay_ms=0)
+        if not restored and _seed(scenario.seed, key, "loss") % 1000000 < scenario.loss_ppm:
             plan = replace(plan, drops=plan.drops | {key})
-        if _seed(scenario.seed, key, "dup") % 1000000 < scenario.duplicate_ppm:
+        if not restored and _seed(scenario.seed, key, "dup") % 1000000 < scenario.duplicate_ppm:
             plan = replace(plan, duplicates=plan.duplicates | {key})
         return plan.deliveries(key, t, budget.link_ms)
 
@@ -217,7 +285,7 @@ def run_fixture(scenario, arm, budget=Budget()):
             value = done[i] if arm == "local" else feature(events[i])
             send(t, i, token, purpose, value)
 
-    for e in scenario.events:
+    for e in events.values():
         push(e.time, "ingress", e.id)
     for t in scenario.faults.restarts:
         push(t, "restart")
@@ -267,12 +335,25 @@ def run_fixture(scenario, arm, budget=Budget()):
             if arm == "cloud":
                 commit(t, i, value)
             del pending[i]
+        peak_state = max(peak_state, len(pending) + len(done) + len(seen))
+        if peak_state > budget.state_limit:
+            raise ResourceLimit("shared modeled state cap exceeded")
     dispositions = {i: Disposition("completed") for i in done}
     dispositions.update({i: Disposition("pending", recoverable=True) for i in pending if i not in done})
-    outcome = assess(expectations(scenario.events), commits, admitted, dispositions, horizon,
-                     rejected=rejected, observation_complete=True)
-    return Run(outcome, tuple(commits), tuple(traffic), audit(traffic, scenario.events), peak, attempts,
-               tuple(sorted(rejected)))
+    expected = expectations(scenario.events)
+    outcome = assess(expected, [c for c in commits if c.event_id not in probe_ids],
+                     admitted - probe_ids, {i: d for i, d in dispositions.items() if i not in probe_ids},
+                     horizon, rejected=rejected - probe_ids, observation_complete=True)
+    recovery = None
+    if probes:
+        expected_probes = expectations(probes)
+        probe_outcome = assess(expected_probes, [c for c in commits if c.event_id in probe_ids],
+                               admitted & probe_ids, {i: d for i, d in dispositions.items() if i in probe_ids},
+                               horizon, rejected=rejected & probe_ids, observation_complete=True)
+        outcome = replace(outcome, violations=outcome.violations + probe_outcome.violations)
+        recovery = recovery_measure(expected, expected_probes, commits, restoration, horizon)
+    return Run(outcome, tuple(commits), tuple(traffic), audit(traffic, events.values()), peak, attempts,
+               tuple(sorted(rejected - probe_ids)), peak_state, peak_queue, recovery)
 
 
 def run_record(scenario, arm, source_sha, budget=Budget(), *, runner=run_fixture):
@@ -298,7 +379,8 @@ def run_record(scenario, arm, source_sha, budget=Budget(), *, runner=run_fixture
     return dict(record, status=status, observation_complete=outcome.observation_complete,
                 misses=outcome.misses, unreconciled=outcome.unreconciled, violations=outcome.violations,
                 privacy_violations=result.privacy_violations, peak_pending=result.peak_pending,
-                attempts=result.attempts, external_bytes=sum(t.size for t in result.traffic))
+                attempts=result.attempts, external_bytes=sum(t.size for t in result.traffic),
+                peak_state=result.peak_state, peak_queue=result.peak_queue, recovery=asdict(result.recovery) if result.recovery else None)
 
 
 def append_record(path, record):
