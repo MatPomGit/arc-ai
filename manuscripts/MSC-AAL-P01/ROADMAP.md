@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.8, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.9, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -9,7 +9,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | --- | --- | --- | --- |
 | T01 | Rozstrzygnąć odrębność od offline-first i uzgodnić niezintegrowaną rewizję metodologiczną z protokołem; sprawdzić [PR #16](https://github.com/MatPomGit/arc-ai/pull/16). | brak | GO |
 | T02 | Uzgodnić definicję utraty zdarzeń i wspólny kontrakt architektur; zatwierdzony protokół. | T01 GO | PASS (PR) |
-| T03 | Przygotować orakl efektów i adapter awarii; test odrzucenia, duplikacji i restartu. | T02 | NOT_RUN |
+| T03 | Przygotować orakl efektów i adapter awarii; test odrzucenia, duplikacji i restartu. | T02 | PARTIAL |
 | T04 | Zweryfikować precyzję przy zerowej wariancji i niezależności scenariuszy; raport symulacji. | T03 | BLOCKED |
 | T05 | Wykonać sparowane przebiegi awarii i zachować nieudane realizacje; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Zweryfikować wnioskowanie przy naruszeniach kontraktu i cenzorowaniu odzyskania; raport. | T05 | BLOCKED |
@@ -17,7 +17,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Właściciel 2026-12-12 zaakceptował wkład porównawczy i wynik główny; GO dla T02, bez aktywacji.
 
-Następne zadanie: T03, implementacja i testy jednostkowe orakla i adaptera; bez aktywacji badań. T02 odebrano technicznie, nie scalono.
+Następne zadanie: T03, E5.0. [Kod](analysis/aal_p01.py), [testy](../../tests/test_aal_p01.py), 15/15 PASS lokalnie (Python 3.13.5, bloby ea2e91c/f7867ab). Bez benchmarku i aktywacji.
 
 ### T01: rozstrzygnięcie częściowe na podstawie literatury (2026-12-08)
 
