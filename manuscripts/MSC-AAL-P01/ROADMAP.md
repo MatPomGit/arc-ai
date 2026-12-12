@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.18, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.19, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -19,7 +19,9 @@ Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202
 
 E6: T05 PARTIAL, przygotowanie ACCEPT, [raport](analysis/T05-preparation.md), [recenzja](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659821848), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49025765072), SHA 03433a874fdca67cece651330bbca5781d1193cd. 15/15 testów, E5-T05-01 zamknięta; benchmark NOT_RUN.
 
-Następne: T05 E5, [plan](analysis/T05-plan.md), [kod](analysis/benchmark_plan.py), 23/23 testów, E5-T05-02; H2 8200 par warunkowo. Przebiegi po GO i zamrożeniu protokołu.
+E6: T05 przygotowanie końcowe ACCEPT, [plan](analysis/T05-plan.md), [E5.6](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7660019282), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49026917390), SHA 7e06660dae07ab8087ac24821ff88aebc33ac546. 23/23 testów, E5-T05-02 zamknięta. T05 PARTIAL, benchmark NOT_RUN.
+
+Następne: decyzja właściciela o parametrach, wykonalności i GO; zamrożenie protokołu przed pilotażem. 8200+8200+20 par to propozycja, nie zatwierdzona liczebność.
 
 E6: T04 PASS (PR), [kod](analysis/precision.py), [CSV](analysis/precision.csv), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659526957), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49023568920), SHA d05faea4559889e191750a10ea35867f0c64970f. 9600 replikacji, 7/7 testów, 32/32 kontroli CSV. Rekomendacja 8200 par warunkowa, nie GO do badań.
 
@@ -37,8 +39,6 @@ Zakres: ukierunkowany przegląd uzupełniający (nie systematyczny), zapytania �
 | [Ali i in., From AI Silos to Coordinated Intelligence](https://doi.org/10.1002/nem.70063), abstrakt wydawcy, online 23 listopada 2026, rocznik 2027 | Symulacja ns-3 porównująca koordynację lokalną i chmurową, ciągłość działania bez Internetu, odzyskanie po awarii wielu węzłów i restart kontrolera. | Istotne ryzyko nakładania się; pełna równoważność protokołu UNAVAILABLE (odczyt abstraktu). |
 
 **Historyczne rozstrzygnięcie metodologiczne.** Kontrprzykład analityczny: przy dostatecznych buforach i poprawnej rekoncyliacji przed wspólnym terminem M_local = M_cloud = 0, choć lokalne efekty mogą wystąpić podczas przerwy, a zdalne po niej. Poprzedni estymand nie mierzył ciągłości usług. Nie osłabiać komparatora ani dobierać scenariuszy według kontrastu.
-
-**Historyczny kandydat na wkład:** porównanie przy wspólnym kontrakcie, rozdzielenie terminowości AAL od rekoncyliacji; prospektywna zmiana wyniku głównego po decyzji właściciela.
 
 **Historyczna rekomendacja T01 (2026-12-08): HOLD.** Nakładanie się literatury; równoważność kontraktu nierozstrzygnięta, pełny tekst Ali i in. niedostępny. Wówczas oczekiwano decyzji właściciela.
 
