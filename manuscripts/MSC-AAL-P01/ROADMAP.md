@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.4, 2026-12-08. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.5, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -17,7 +17,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Odrębność w AAL i decyzja GO nadal otwarte; brak aktywacji.
 
-Następne zadanie: T01, decyzja właściciela po uzupełniającym przeglądzie i rozstrzygnięciu adekwatności wyniku głównego. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T01, decyzja właściciela o wkładzie i mierniku (rekomendacja 2026-12-12 poniżej). Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ### T01: rozstrzygnięcie częściowe na podstawie literatury (2026-12-08)
 
@@ -35,3 +35,16 @@ Zakres: ukierunkowany przegląd uzupełniający (nie systematyczny), zapytania �
 **Najwęższy kandydat na wkład:** warunkowa odporność poprawnych efektów logicznych przy jednakowych funkcjonalnych i informacyjnych ograniczeniach, z rozdzieleniem poprawnego zakończenia przed terminem od terminowości usług AAL. W T02 należy rozważyć, wyłącznie po decyzji GO właściciela, czy istniejące wtórne miary dostępności i opóźnienia wystarczą do interpretacji, czy konieczna jest prospektywna zmiana wyniku głównego na odsetek poprawnych efektów do wspólnego terminu liczonego od wygenerowania zdarzenia. Wybór musi być uzasadniony rzeczywistą semantyką usługi i dokonany przed zamrożeniem protokołu. Nie zmieniono estymandu, hipotez, populacji scenariuszy ani statusu badania.
 
 **Rekomendacja T01: HOLD.** Uzupełniające dowody potwierdzają znaczne nakładanie się na wcześniejsze prace, lecz nie dowodzą równoważności całego kontraktu. Samo porównanie wydajności lub lokalności nie uzasadnia aktywacji. Do odbioru T01 pozostaje decyzja właściciela o wąskim wkładzie i adekwatności miernika oraz sprawdzenie pełnego tekstu Ali i in. w razie kontynuacji. T02–T07 pozostają zablokowane; żadnych pomiarów, symulacji ani aktywacji nie przeprowadzono.
+
+
+### T01: rekomendacja po zmianie kryterium wkładu (2026-12-12)
+
+Polityka AGENTS.md z 10 grudnia dopuszcza wkład porównawczy lub replikacyjny. Rekomendacja: **GO warunkowe dla opracowania protokołu T02**, nie dla aktywacji badań. Samo pokrycie z literaturą nie uzasadnia HOLD. Wkład: porównanie przy równoważnym kontrakcie efektów i ujawniania danych, bez deklaracji pierwszeństwa. Ponowny odczyt abstraktu Ali i in. (doi:10.1002/nem.70063) potwierdza porównanie ciągłości usług z architekturą chmurową w ns-3; pełny tekst UNAVAILABLE. Równoważność pozostaje nierozstrzygnięta.
+
+**Propozycja do akceptacji:** w T02 przyjąć niedotrzymanie terminu usługi AAL jako wynik główny, zachowując obecną miarę rekoncyliacji jako wtórną. Niech c_ai oznacza czas pierwszego poprawnego efektu według orakla (nieskończoność przy braku), t_i czas generacji zdarzenia, tau_k wspólny względny termin klasy usługi, R koniec rekoncyliacji. Przy t_i + tau_k <= R i wspólnym zbiorze N zdarzeń:
+
+- L_service = count(c_ai > t_i + tau_k)/N;
+- L_reconciliation = count(c_ai > R)/N;
+- L_service - L_reconciliation = odsetek poprawnych efektów po terminie usługi, lecz do R. Stąd 0 <= L_reconciliation <= L_service <= 1.
+
+Obie miary obejmują odrzucenia bez poprawnego efektu; zachować parowanie i wagi warstw. Przykład analityczny (nie symulacja): zdarzenie w chwili 0, przerwa 60 s, termin 1 s, lokalny efekt po 0,1 s, zdalny po 60,1 s, R = 360 s. Kontrast local minus cloud wynosi -1 dla usługi, 0 dla rekoncyliacji. Naruszenia ujawnienia, błędne i podwójne efekty pozostają odrębnymi naruszeniami kontraktu. Terminy uzasadnić semantyką usługi przed zamrożeniem, nie obserwowanym kontrastem. T01 PARTIAL do decyzji właściciela o wkładzie i mierniku; study.yaml/main.tex oraz status deferred bez zmian. Brak pomiarów i aktywacji.
