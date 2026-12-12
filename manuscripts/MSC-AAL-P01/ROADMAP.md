@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P01: Odporność Edge AI
 
-Wersja 0.1.15, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.16, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -17,7 +17,9 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Właściciel 2026-12-12 zaakceptował wkład porównawczy i wynik główny; GO dla T02, bez aktywacji.
 
-Następne: T05 E5, [raport przygotowania](analysis/T05-preparation.md), [kod](analysis/comparators.py), 15/15 testów, E5-T05-01; bez benchmarku. Przebiegi po GO i zamrożeniu protokołu.
+E6: T05 PARTIAL, przygotowanie ACCEPT, [raport](analysis/T05-preparation.md), [recenzja](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659821848), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49025765072), SHA 03433a874fdca67cece651330bbca5781d1193cd. 15/15 testów, E5-T05-01 zamknięta; benchmark NOT_RUN.
+
+Następne: T05 harmonogram niezależnych par, rejestr planu i awarii, sondy odzyskania, domknięcie budżetów i parametrów H2; przebiegi dopiero po GO i zamrożeniu protokołu.
 
 E6: T04 PASS (PR), [kod](analysis/precision.py), [CSV](analysis/precision.csv), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659526957), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49023568920), SHA d05faea4559889e191750a10ea35867f0c64970f. 9600 replikacji, 7/7 testów, 32/32 kontroli CSV. Rekomendacja 8200 par warunkowa, nie GO do badań.
 
@@ -34,7 +36,7 @@ Zakres: ukierunkowany przegląd uzupełniający (nie systematyczny), zapytania �
 | [Real-Time Distributed Architecture for Remote Acoustic Elderly Monitoring in Residential-Scale Ambient Assisted Living Scenarios (2018), Sensors, 18, 2492](https://doi.org/10.3390/s18082492), pełny tekst, sekcja 6 | Lokalna detekcja zdarzeń AAL, ograniczenie eksportu surowych danych akustycznych i analiza awarii warstw sieci. | AAL oraz prywatność nie stanowią samodzielnej nowości; pozostaje sprawdzić, czy równoważny kontrakt i sparowane porównanie mają wartość niezależną od zastosowania. |
 | [Ali i in., From AI Silos to Coordinated Intelligence](https://doi.org/10.1002/nem.70063), abstrakt wydawcy, online 23 listopada 2026, rocznik 2027 | Symulacja ns-3 porównująca koordynację lokalną i chmurową, ciągłość działania bez Internetu, odzyskanie po awarii wielu węzłów i restart kontrolera. | Istotne ryzyko nakładania się; pełna równoważność protokołu UNAVAILABLE (odczyt abstraktu). |
 
-**Rozstrzygnięcie metodologiczne.** Obecny estymand obejmuje poprawność efektu do terminu po przywróceniu infrastruktury, a nie ciągłość działania w trakcie awarii. Kontrprzykład analityczny (nie wynik symulacji): dla dowolnej skończonej liczby kwalifikujących się zdarzeń, gdy oba bufory mieszczą całą kolejkę, oba ramiona zachowują poprawność, a zaległości zostaną wykonane przed wspólnym terminem, M_local = M_cloud = 0, więc D = 0. Lokalna inferencja może mimo to wykonać efekty podczas przerwy, a zdalna dopiero po przywróceniu łączności. W konsekwencji obecny wynik główny może nie odróżniać architektur nawet przy zasadniczo różnej dostępności usługi; różnica wymaga rzeczywistej presji zasobów lub niedotrzymania terminu. Nie wolno sztucznie osłabiać trwałego komparatora ani dobierać scenariuszy na podstawie kontrastu.
+**Historyczne rozstrzygnięcie metodologiczne.** Kontrprzykład analityczny: przy dostatecznych buforach i poprawnej rekoncyliacji przed wspólnym terminem M_local = M_cloud = 0, choć lokalne efekty mogą wystąpić podczas przerwy, a zdalne po niej. Poprzedni estymand nie mierzył ciągłości usług. Nie osłabiać komparatora ani dobierać scenariuszy według kontrastu.
 
 **Historyczny kandydat na wkład:** porównanie przy wspólnym kontrakcie, rozdzielenie terminowości AAL od rekoncyliacji; prospektywna zmiana wyniku głównego po decyzji właściciela.
 
