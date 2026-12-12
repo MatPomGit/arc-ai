@@ -62,6 +62,47 @@ class ComparatorTests(unittest.TestCase):
                     self.assertEqual(result.assessment.unreconciled, 0)
                     self.assertTrue(result.assessment.contract_ok)
 
+    def test_remote_inference_survives_gateway_restart(self):
+        scenario = fixture(FaultPlan(restarts=(15,)), events=(Event("a", 0, (49, 0)),))
+        result = run_fixture(scenario, "cloud")
+        self.assertEqual([(t.time, t.purpose) for t in result.traffic],
+                         [(0, "request"), (15, "request"), (20, "reply"), (35, "reply")])
+        self.assertEqual([c.time_ms for c in result.commits], [45])
+        self.assertTrue(result.assessment.contract_ok)
+        self.assertFalse(result.privacy_violations)
+
+    def test_remote_late_reply_after_timeout(self):
+        scenario = fixture(events=tuple(Event(i, 0, (49, 0)) for i in "abcd"))
+        result = run_fixture(scenario, "cloud", Budget(retry_ms=45))
+        self.assertEqual([(t.time, dict(t.fields)["id"]) for t in result.traffic if t.purpose == "reply"],
+                         [(20, "a"), (30, "b"), (40, "c"), (50, "d"), (65, "c"), (75, "d")])
+        self.assertEqual([(c.event_id, c.time_ms) for c in result.commits],
+                         [("a", 30), ("b", 40), ("c", 75), ("d", 85)])
+        self.assertTrue(result.assessment.contract_ok)
+        self.assertFalse(result.privacy_violations)
+
+    def test_remote_arrival_after_gateway_timeout(self):
+        scenario = fixture(events=(Event("a", 0, (49, 0)),))
+        budget = Budget(link_ms=120000, retry_ms=100000)
+        for arm, purpose in (("local", "ack"), ("cloud", "reply")):
+            with self.subTest(arm=arm):
+                result = run_fixture(scenario, arm, budget)
+                self.assertEqual([t.time for t in result.traffic if t.purpose == purpose],
+                                 [120010, 220000] if arm == "local" else [120010, 220010])
+                self.assertEqual(len(result.commits), int(arm == "local"))
+                self.assertTrue(result.assessment.contract_ok)
+                self.assertFalse(result.privacy_violations)
+
+    def test_remote_duplicate_attempt_after_restart(self):
+        # Duplicate requests must not produce duplicate remote computation.
+        scenario = fixture(FaultPlan(restarts=(15,)), events=(Event("a", 0, (49, 0)),))
+        # Use the cloud-side deduplication path with a duplicated old request.
+        plan = replace(scenario.faults, duplicates=frozenset({"a/1/out", "a/2/out"}))
+        result = run_fixture(replace(scenario, faults=plan), "cloud")
+        self.assertEqual([t.time for t in result.traffic if t.purpose == "reply"], [20, 35])
+        self.assertEqual(len(result.commits), 1)
+        self.assertTrue(result.assessment.contract_ok)
+
     def test_capacity_rejection(self):
         scenario = fixture(events=(Event("a", 0, (0, 1)), Event("b", 0, (99, 2))))
         for arm in ("local", "cloud"):
