@@ -35,6 +35,12 @@ Python 3.13.5, local exact-source unit tests:
 
 21/21 PASS (0.152 s; 15 existing comparator tests + 6 new planning tests in the local fixture checkout). Checks: small 12-descriptor schedule and seed namespaces, transactional pair registration/reopen and refusal of mismatched/duplicate records, retained interruption and exception, inclusive probe deadline/reset/censor/incomplete observation, separate probe denominator and restored loss, both arms' state/queue guards. Exact Git blobs: comparators 07e6ad03a7083eeb292f3f88825001f2512d4512; plan 6c7a72aae709b8ae5e8cbea0753ed9dee5153d4c; tests 39e0c833b01634d8f6ba29391e8c0afe50798d1d. T03 oracle unchanged. No full repository local checkout, no new timing extrapolation or physical durability test.
 
+## E4 correction of E5-T05-02
+
+Before a terminal SQLite transition, validate the planned family and identity, strict observation/status consistency, integer outcome counts with 0 <= unreconciled <= misses <= n, null counts for incomplete/unclassified observations, and consistency of logical/disclosure violations with complete contract status. Invalid records are rejected transactionally; the running record remains unchanged. This validates record semantics, not independent proof of the recorded observations.
+
+Actual local Python 3.13.5 execution in the partial fixture checkout: `python -B -m unittest discover -s tests -p 'test_aal*.py' -v`, 23/23 PASS in 0.207 s. Two new test methods cover 19 invalid variants (including missing count) with preserved running state, valid success and logical/disclosure contract failures, incomplete observation, and existing unclassified exception handling. Exact Git blobs: plan e666e99f2ef54d1d09b8024b58dca9d9961043ca, tests 2c4f420f13e6a848d59e002bc8bc4d5e0ecc1757. Comparator and oracle unchanged. Prior 21-test evidence retained as historical. No benchmark or pilot execution.
+
 ## Decision
 
 T05 remains PARTIAL. Technical review, prospective owner approval of this proposal and protocol freeze/activation are separate. Do not launch primary, held-out or pilot runs, publish or merge on this receipt. The previous preparation evidence remains historical; the probe-enabled design is the candidate for future approval.
