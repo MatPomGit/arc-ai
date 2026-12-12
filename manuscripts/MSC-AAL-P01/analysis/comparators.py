@@ -152,8 +152,9 @@ class Run:
 def run_fixture(scenario, arm, budget=Budget()):
     """One arm on one virtual trace. In-memory atomic commit/persistence model.
 
-    No cryptographic or physical durability claim. Timeout tokens discard stale
-    responses, restart invalidates in-flight work, dedup is at the effect sink.
+    No cryptographic or physical durability claim. Gateway tokens discard stale
+    receipts and local work, not remote requests or inference. Gateway restart
+    invalidates local work; remote work continues. Dedup is at the effect sink.
     """
     if arm not in {"local", "cloud"}:
         raise ValueError("unknown arm")
@@ -220,7 +221,7 @@ def run_fixture(scenario, arm, budget=Budget()):
         push(e.time, "ingress", e.id)
     for t in scenario.faults.restarts:
         push(t, "restart")
-    seen = {}
+    seen = set()  # remote attempt identities, independent of gateway state
     while heap:
         t, _, _, kind, i, token, value = heappop(heap)
         if kind == "restart":
@@ -237,14 +238,15 @@ def run_fixture(scenario, arm, budget=Budget()):
                 pending[i] = 0
                 peak = max(peak, len(pending))
                 start(t, i)
-        elif pending.get(i) != token:
-            continue  # stale callback or an already acknowledged attempt
+        elif (kind in ("retry", "receipt") or
+              (arm == "local" and kind in ("compute", "finish"))) and pending.get(i) != token:
+            continue  # stale gateway callback, never cancel remote work
         elif kind == "retry":
             start(t, i)
         elif kind == "remote":
-            if seen.get(i) == token:
-                continue  # repeated transport request, not repeated logical effect
-            seen[i] = token
+            if (i, token) in seen:
+                continue  # deduplicate remote attempt, even after gateway acknowledgement
+            seen.add((i, token))
             if arm == "local":
                 for arrival in wire(t, i, token, "ack"):
                     push(arrival, "receipt", i, token)
@@ -265,7 +267,6 @@ def run_fixture(scenario, arm, budget=Budget()):
             if arm == "cloud":
                 commit(t, i, value)
             del pending[i]
-            seen.pop(i, None)
     dispositions = {i: Disposition("completed") for i in done}
     dispositions.update({i: Disposition("pending", recoverable=True) for i in pending if i not in done})
     outcome = assess(expectations(scenario.events), commits, admitted, dispositions, horizon,
