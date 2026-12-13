@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Temporal Markov model minus duration/time-of-day rule baseline, with one-to-one predeclared event matching and false alerts per monitored day.",
+      "statement": "Conditional on eligible event-level annotations and comparable false-alert burden, the temporal model has higher household-mean event recall than the simple rule baseline.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report performance under prespecified missing-sensor scenarios descriptively.",
       "status": "proposed"
     }
   ],

@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Does drift-triggered recalibration reduce chronological workload-proxy prediction error under the same label budget as periodic recalibration. Primary comparison: Drift-triggered minus periodic ridge recalibration on identical chronological labeled test blocks at equal maximum label budget.",
+      "statement": "Chronological participant-mean MAE is lower for drift-triggered than periodic recalibration at the same allowed label budget.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess robustness in prespecified independent held-out conditions; descriptive unless separately frozen.",
+      "statement": "Report robustness to prespecified day and task shifts and label availability delays.",
       "status": "proposed"
     }
   ],

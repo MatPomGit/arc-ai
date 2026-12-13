@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Maximum prespecified attack balanced-accuracy advantage over a training-prior baseline at coarsening levels meeting frozen recall and false-alert constraints; compare raw versus coarsened traces.",
+      "statement": "At feasible coarsening levels, measured reconstruction advantage over the prior baseline is lower than for raw traces while anomaly utility meets frozen constraints.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report the entire prespecified privacy-utility frontier and attack sensitivity; no anonymity claim.",
       "status": "proposed"
     }
   ],

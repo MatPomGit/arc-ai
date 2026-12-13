@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Does reliability-gated late fusion reduce prediction loss under sensor faults compared with matched ungated late fusion. Primary comparison: Gated minus ungated late fusion, all eligible attempted trials, same predefined fault mixture; use training-mean fallback on abstention.",
+      "statement": "The participant-weighted all-trial MSE is lower for reliability-gated than ungated late fusion under the frozen sensor-fault mixture.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess robustness in prespecified independent held-out conditions; descriptive unless separately frozen.",
+      "statement": "Report clean and held-out fault performance, coverage and calibration descriptively.",
       "status": "proposed"
     }
   ],

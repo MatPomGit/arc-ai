@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Lower paired scenario target deviation with uncertainty gating.",
+      "statement": "The gated controller has lower mean absolute challenge-target deviation than its matched ungated counterpart in independent synthetic scenarios.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Prespecified held-out sensor faults assess robustness descriptively.",
+      "statement": "Report performance under prespecified held-out sensor faults; no human benefit hypothesis.",
       "status": "proposed"
     }
   ],

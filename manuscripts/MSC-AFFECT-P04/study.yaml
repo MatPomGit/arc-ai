@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "What is the utility cost of ephemeral facial landmarks relative to ephemeral compact image inference under the same non-persistence contract. Primary comparison: Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labeled frames with failed detections counted as misses.",
+      "statement": "Landmark-only inference is expected to have lower or comparable held-out action-unit macro-F1 than compact image inference; estimate the signed utility contrast without a noninferiority claim unless a margin is frozen.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess robustness in prespecified independent held-out conditions; descriptive unless separately frozen.",
+      "statement": "Report retention audit and latency as distinct outcomes; no anonymity hypothesis.",
       "status": "proposed"
     }
   ],

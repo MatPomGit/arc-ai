@@ -15,7 +15,7 @@ Does calibrated reliability-gated fusion degrade more safely than naive concaten
 \section{Introduction and related methodological problem}
 Does calibrated reliability-gated fusion degrade more safely than naive concatenation on synchronized multimodal corpora? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
 \section{Research objectives and hypotheses}
-Reliability-masked late fusion that detects absent, delayed or corrupted sensor modalities and abstains under untrusted inference. Hypothesis H1 predicts better pre-specified robustness or accuracy than an appropriate baseline under independently held-out evaluation; hypothesis H2 requires that the measured gain remains interpretable after accounting for uncertainty and deployment constraints. Both hypotheses are proposals, not tested findings.
+Reliability-masked late fusion that detects absent, delayed or corrupted sensor modalities and abstains under untrusted inference. H1: The participant-weighted all-trial MSE is lower for reliability-gated than ungated late fusion under the frozen sensor-fault mixture. H2: Report clean and held-out fault performance, coverage and calibration descriptively. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
 AMIGOS facial video+EEG only if actually accessible and synchronized; alternative auditable multimodal corpus. N=0 local. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
 \section{Methods and experimental design}

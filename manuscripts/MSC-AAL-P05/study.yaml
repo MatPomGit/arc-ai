@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Drift-triggered incremental classifier minus periodic update, equal allowed label budgets over a fixed post-drift horizon; class-balanced error with predefined supported classes.",
+      "statement": "Drift-triggered updates reduce post-shift balanced error compared with periodic updates at equal label budget, conditional on the frozen forgetting limit.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Assess separate observation failures and routine shifts in held-out trajectories.",
       "status": "proposed"
     }
   ],

@@ -15,7 +15,7 @@ What performance and system costs remain when facial pixels are never persisted?
 \section{Introduction and related methodological problem}
 What performance and system costs remain when facial pixels are never persisted? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
 \section{Research objectives and hypotheses}
-Compare ephemeral landmarks-only pipelines with on-device image inference for privacy/utility/latency trade-offs. Hypothesis H1 predicts better pre-specified robustness or accuracy than an appropriate baseline under independently held-out evaluation; hypothesis H2 requires that the measured gain remains interpretable after accounting for uncertainty and deployment constraints. Both hypotheses are proposals, not tested findings.
+Compare ephemeral landmarks-only pipelines with on-device image inference for privacy/utility/latency trade-offs. H1: Landmark-only inference is expected to have lower or comparable held-out action-unit macro-F1 than compact image inference; estimate the signed utility contrast without a noninferiority claim unless a margin is frozen. H2: Report retention audit and latency as distinct outcomes; no anonymity hypothesis. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
 Licensed Aff-Wild2 or AFEW-VA annotations after access; optional local non-recorded webcam N=1 for deployment timing. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
 \section{Methods and experimental design}
