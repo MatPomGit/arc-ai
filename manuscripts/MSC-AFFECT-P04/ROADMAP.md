@@ -178,3 +178,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 **Location:** `main.tex` (or manuscript source directory), `results/P04-reproducibility.md`, `results/P04-evidence.md`.
 
 **Acceptance:** Explicitly state residual privacy risk of landmarks/embeddings. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+Baza: 7bf885bed1d119144d2267c223d0ecb37ba0890b. Wybrano obserwowalne jednostki działania twarzy (AU), nie emocje. Główna miara: różnica macro-F1 dla z góry wskazanych AU, przy identycznej retencji i rozłącznych tożsamościach. Landmarki + regresja logistyczna wobec kompaktowego modelu obrazu. Audyt braku utrwalania pikseli nie oznacza anonimizacji. Wdrożono spójne rozstrzygnięcie w study.md, study.yaml i main.tex. Nie potwierdzono kompletności literatury, danych, licencji, mocy ani wykonania benchmarku. Następne: M0, kwalifikacja źródeł i odbiór decyzji; M1 po spełnieniu zależności. Nie zmieniono statusów etapów.

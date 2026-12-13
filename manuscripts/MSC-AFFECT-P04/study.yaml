@@ -1,10 +1,48 @@
-# Proposed study; no preregistration or results.
-schema_version: 1
-paper_id: "MSC-AFFECT-P04"
-study_type: "methods"
-research_question: "What performance and system costs remain when facial pixels are never persisted?"
-hypotheses: [{"id":"H1","statement":"Compare ephemeral landmarks-only pipelines with on-device image inference for privacy/utility/latency trade-offs. The candidate method is expected to improve the specified primary metric over a well-matched baseline.","status":"proposed"},{"id":"H2","statement":"Any improvement remains reproducible under independently held-out evaluation and explicit uncertainty estimates.","status":"proposed"}]
-design: {"type":"prospective reproducible methodological comparison","unit_of_analysis":"held-out participant, scenario or device","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Pre-specified primary comparison","unit":null,"definition":"CCC valence/arousal where labels valid, AU F1, p95 latency, RAM, energy when measurable, retention audit, privacy design verification."},"secondary":[]}
-analysis: {"methods":["Grouped or chronological held-out evaluation","Baseline and ablation comparison","Uncertainty intervals and negative controls"],"validation":"Require independent validation, source rights and no participant leakage."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AFFECT-P04",
+  "study_type": "methods",
+  "research_question": "What is the utility cost of ephemeral facial landmarks relative to ephemeral compact image inference under the same non-persistence contract?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "What is the utility cost of ephemeral facial landmarks relative to ephemeral compact image inference under the same non-persistence contract. Primary comparison: Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labeled frames with failed detections counted as misses.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Assess robustness in prespecified independent held-out conditions; descriptive unless separately frozen.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; unfrozen",
+    "unit_of_analysis": "held-out source identity (clips nested within identity)",
+    "population": "licensed facial action unit annotations with identity metadata",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired macro-F1 difference for predefined action units",
+      "unit": "proportion",
+      "definition": "Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labeled frames with failed detections counted as misses."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Per-AU F1, valid output fraction, p95 latency, peak RSS, retention audit"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Choose observable facial action units rather than inferred emotion as primary labels. Use normalized ephemeral landmarks and regularized one-vs-rest logistic models; compare a compact legally usable image model and training-prevalence baseline, with identical annotation and identity-disjoint folds. Fix action units and decision thresholds from development labels; count failed detections as absent predictions (positive labels therefore contribute false negatives); report failures separately and never treat unlabeled frames as negatives. Macro-F1 is computed on pooled held-out labels for the prespecified AUs; use identity-block paired bootstrap on a fixed test cohort, with undefined AU cases disclosed. Both pipelines prohibit pixel persistence and egress; test logs, caches and temporary outputs using synthetic images before any permitted data. No claim of anonymity or actual privacy guarantee from landmarks. If no eligible action-unit corpus or permitted image model exists, stop empirical comparison; hardware timing may be performed separately without human acquisition."
+    ],
+    "validation": "Eligible licensed sources only; frozen disjoint splits, paired comparisons, source and configuration manifest. No new human measurements."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
