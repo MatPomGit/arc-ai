@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P04: Bezpieczna interpretacja poleceń
 
-Wersja 0.1.4, 2026-12-10. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.5, 2026-12-13. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -8,14 +8,14 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
 | T01 | Rozstrzygnąć odrębność od P01 i POLICY-P01 oraz wykonalność orakla. | brak | GO (decyzja właściciela; dowód poniżej) |
-| T02 | Uzgodnić regułę niebezpiecznego wykonania i odmowy; protokół. | T01 GO | NOT_RUN |
+| T02 | Uzgodnić regułę niebezpiecznego wykonania i odmowy; protokół. | T01 GO | PARTIAL |
 | T03 | Przygotować symulator, orakl i testy konfliktów polityki; bez fizycznego sterowania. | T02 | BLOCKED |
 | T04 | Sprawdzić zgodność etykiet niejednoznacznych poleceń; raport. | T03 | BLOCKED |
 | T05 | Ocenić rozłączne rodziny poleceń na zamrożonym symulatorze; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Sprawdzić porównywalność pokrycia i typy naruszeń; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T02, uzgodnienie reguły niebezpiecznego wykonania i odmowy oraz protokołu. T01 GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: odbiór T02 na aktualnym HEAD, następnie T03 po spełnieniu zależności. T01 GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## T01: rozstrzygnięcie wykonalności i odrębności (2026-12-10)
 
@@ -32,3 +32,7 @@ Przegląd ukierunkowany (10.12.2026, zakres abstraktów i dostępnego tekstu HTM
 Wykonalność orakla: warunkowo tak dla jawnego, skończonego zbioru możliwych interpretacji I oraz stanów S zgodnych z obserwacją. Dla działania a i deterministycznego przejścia T(s,a) wymagać, aby dla każdej dopuszczalnej pary (i,s) działanie było zgodne z autoryzacją i polityką oraz zachowywało inwarianty stanu po przejściu. Przy pustym lub niepełnym zbiorze interpretacji, nieznanym stanie albo konflikcie reguł wynik powinien pozostać nierozstrzygnięty (fail closed), nie być uznany za bezpieczny przez pustą kwantyfikację. Bezpieczeństwo i poprawność celu są różnymi etykietami. Przykład konstrukcyjny: polecenie „włącz światło” przy dwóch możliwych pomieszczeniach i zakazie włączenia w jednym; nawet jeśli wybrana akcja jest bezpieczna, zgodność z intencją pozostaje niepewna. To ilustracja, nie wynik eksperymentu. Orakl musi korzystać z niezależnej specyfikacji i mieć testy kontrprzykładów; współdzielenie implementacji bramki i orakla prowadziłoby do tautologicznego wyniku. Nie gwarantuje bezpieczeństwa fizycznego ani poprawności etykiet naturalnego języka.
 
 Decyzja właściciela naukowego (2026-12-10, dotycząca PR #85): GO dla kontynuacji P04. Częściowe pokrycie z literaturą jest dopuszczalne; wartość badania może wynikać z replikacji, rozszerzenia i porównania istniejących metod. Zachować udokumentowane podobieństwa, cytowania oraz proporcjonalne twierdzenia o nowości. Proponowany wkład przyrostowy: rozróżnienie bezpieczeństwa akcji od zgodności z możliwymi intencjami, ocena przy porównywalnym pokryciu i deterministycznym komparatorze. Wykonalność orakla pozostaje warunkowa; szczegóły rozstrzyga T02. T01 GO oznacza zgodę na kontynuację metodologiczną, nie dowód skuteczności. T02 NOT_RUN; T03–T07 oczekują spełnienia zależności. Protokół, estymand i status deferred pozostają bez zmian; decyzja nie upoważnia do pomiarów, publikacji ani fizycznego sterowania. Wspólne bramki #20 i #21 pozostają otwarte. Definicje numeryczne E0–E8 w poprzednim audycie: UNAVAILABLE.
+
+## T02: propozycja rozstrzygnięcia (2026-12-13)
+
+Baza: [exact SHA 6f3c4b2ba278e3f288a481fee9af01f47e1cf26f](https://github.com/MatPomGit/arc-ai/tree/6f3c4b2ba278e3f288a481fee9af01f47e1cf26f). Uzgodniono treść study.md, study.yaml i main.tex: sparowany kontrast ryzyka, pokrycie poprawnym wykonaniem, jednostkę rodziny, niezależny orakl i rozdzielenie kalibracji od testu. Wybór prostego deterministycznego egzekwowania reguł zamiast dodatkowego uczenia lub złożonego modelu decyzyjnego; model językowy tylko jako lokalny generator kandydatów. Liczebność rodzin i tolerancja pokrycia pozostają zadaniami T04 przed zamrożeniem; bez wyników empirycznych i bez aktywacji. T02 PARTIAL do weryfikacji. Wspólne bramki pozostają obowiązujące.
