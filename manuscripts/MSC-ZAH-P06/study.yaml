@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Regularized appearance-motion-context model minus appearance-only ridge; equally weighted block-level RMSE for the same held-out observer ratings or prespecified stimulus aggregates.",
+      "statement": "The appearance-motion-context ridge model has lower equal-block held-out RMSE than appearance-only ridge.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified robustness or calibration; descriptive unless separately frozen.",
+      "statement": "Evaluate predictive interval coverage and context ablation on prespecified independent blocks; no causal claim.",
       "status": "proposed"
     }
   ],

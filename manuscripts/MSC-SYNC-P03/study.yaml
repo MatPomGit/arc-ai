@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Bounded-age policy minus latest-arrival baseline over all prespecified decision opportunities; require minimum useful correct-permit coverage.",
+      "statement": "The bounded-age policy has fewer incorrect permitted decisions than latest-arrival processing at the frozen minimum useful correct-permit coverage.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report robustness across prespecified state-change rates and transport disturbances.",
       "status": "proposed"
     }
   ],

@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-AAL-P10"
-study_type: "methods"
-research_question: "What minimum sensor configuration retains pre-specified activity identifiability after any single sensor failure?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Minimal sensor count at fixed sensitivity and false-alarm constraints, plus unidentifiable-state proportion.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Minimal sensor count at fixed sensitivity and false-alarm constraints, plus unidentifiable-state proportion."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Exhaustive small simulations and withheld household traces; single-sensor knockout."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P10",
+  "study_type": "methods",
+  "research_question": "What minimum subset of sensors guarantees class separation after one known sensor erasure in a finite admissible trace space?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The two-distinguishing-sensor condition is necessary and sufficient in the stated deterministic finite-trace known-erasure model; the greedy method is compared with exact minimum count.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Assess held-out layout robustness only after eligibility and protocol freeze.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective methods benchmark; conditional feasibility",
+    "unit_of_analysis": "independent finite trace-layout instance",
+    "population": "prespecified deterministic ADL trace classes and known single-sensor erasures",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Minimum feasible sensor count",
+      "unit": "sensor count",
+      "definition": "Smallest subset with at least two distinguishing sensors for every cross-label trace pair; report infeasible instances explicitly. Empirical sensitivity/false-alert constraints require a separate eligible-data validation."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Infeasible-instance fraction, greedy optimality gap versus exhaustive reference, unidentifiable trace classes"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Exhaustive enumeration on small instances establishes the exact reference optimum; compare greedy multicover, and use an exact larger solver only if needed. No neural network is needed for the finite-trace criterion. Known erasure differs from undetected corruption; do not extend the guarantee to incomplete trace spaces. Validate withheld layouts or legal labeled traces only after T01 GO and T02 freeze."
+    ],
+    "validation": "Independent finite analytical fixtures and disjoint development/test layouts; no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
