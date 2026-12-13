@@ -6,10 +6,14 @@
 
 **Przedmiot:** Wiek telemetrii ROS 2 a błędy aktualności decyzji bezpieczeństwa humanoida.
 
-- **Proponowany wynik główny:** Odsetek decyzji podejmowanych na nieaktualnych danych oraz rozkład data age
+- **Proponowany wynik główny:** Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i niezależny orakl stanu. Główny wynik: błędne dopuszczenia na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Oddzielono stare, lecz nadal poprawne dane od błędu. Brak sterowania robotem.
 - **Zakres i odrębność:** Wyłącznie HRI i strumienie sensorów humanoida; nie ogólny algorytm synchronizacji dla każdej modalności.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-SYNC-P04`, `MSC-SYNC-P01`, `MSC-SYNC-P02`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i niezależny orakl stanu. Główny wynik: błędne dopuszczenia na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Oddzielono stare, lecz nadal poprawne dane od błędu. Brak sterowania robotem. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

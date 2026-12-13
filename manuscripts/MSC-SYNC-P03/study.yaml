@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-SYNC-P03"
-study_type: "simulation"
-research_question: "What fraction of safety decisions uses stale ROS 2 observations at different pipeline delays?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Rate of stale observations that lead to incorrect simulated safety decisions.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Rate of stale observations that lead to incorrect simulated safety decisions."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Event age versus ground-truth state; compare latest-event, chronological buffering and versioned-state rules."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-SYNC-P03",
+  "study_type": "simulation",
+  "research_question": "How does telemetry age affect incorrect simulated humanoid decisions, and can a bounded-age policy reduce them at useful decision coverage?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Bounded-age policy minus latest-arrival baseline over all prespecified decision opportunities; require minimum useful correct-permit coverage.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Assess prespecified held-out robustness descriptively.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired synthetic benchmark; conditional feasibility",
+    "unit_of_analysis": "independent paired simulated HRI state trajectory",
+    "population": "synthetic timestamped state transitions and delayed/reordered telemetry",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired incorrect permitted-decision fraction difference",
+      "unit": "proportion",
+      "definition": "Bounded-age policy minus latest-arrival baseline over all prespecified decision opportunities; require minimum useful correct-permit coverage."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Age of information quantiles, stale-observation rate, correct permit coverage, unnecessary abstention"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Define age as decision reference time minus generation time of the newest usable observation, not arrival delay; common virtual time is required. Use an independent deterministic current-state oracle to define whether an action is permitted. Compare latest-arrival, latest-generation and a simple maximum-age gate with identical action logic. Distinguish old-but-still-correct observations from errors: count incorrect permitted decisions against true state on all scheduled opportunities, and report abstention and correct-permit coverage separately; require a frozen minimum useful coverage so rejecting everything cannot pass. Generate state transitions, transport delay, reordering and drops independently where applicable; vary state-change rates as well as delay. Select maximum age on development traces only, then evaluate held-out seed trajectories and report paired intervals. This is age-induced decision risk, not the general atomic premise validation studied in AGENT-P01. No physical actuation, real humanoid safety claims or sensor validation."
+    ],
+    "validation": "Disjoint development and evaluation traces; paired contrasts and frozen manifest; no human acquisition or physical actuation."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

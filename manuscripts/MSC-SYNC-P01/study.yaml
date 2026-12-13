@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-SYNC-P01"
-study_type: "simulation"
-research_question: "How much does device-clock drift bias recovery-time outcomes?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Absolute timestamp error and its propagated bias in recovery-time estimates.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Absolute timestamp error and its propagated bias in recovery-time estimates."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Independent session split; latency ground truth; compare synchronized and deliberately unsynchronized events."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-SYNC-P01",
+  "study_type": "simulation",
+  "research_question": "How much does affine clock offset and drift bias a synthetic cross-clock recovery-duration metric, and does calibration reduce this error?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Affine calibrated minus constant-offset correction, mean absolute error of a predefined recovery duration per independent session versus reference truth.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Assess prespecified held-out robustness descriptively.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired synthetic benchmark; conditional feasibility",
+    "unit_of_analysis": "independent synthetic session trace",
+    "population": "synthetic smartphone/EEG clock traces with known reference event times",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired absolute recovery-duration error difference",
+      "unit": "seconds",
+      "definition": "Affine calibrated minus constant-offset correction, mean absolute error of a predefined recovery duration per independent session versus reference truth."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Timestamp MAE, signed duration bias, missing anchors, extrapolation error"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use an affine clock model t_device = a + b t_reference as the minimal correction, compared with uncorrected and constant-offset alignment. Fit a,b using prespecified independent synchronization anchors only; at least two distinct valid anchors are required. Separate common reference time, acquisition timestamp and arrival delay; do not identify clock drift from arrival timestamps alone when latency varies. Define recovery duration by a fixed synthetic reference event onset and threshold crossing, not by an inferred clinical outcome. Within one affine clock the offset cancels in a duration but the scale error remains; across clocks neither cancellation is guaranteed. Python fixture: offset 2 s, drift 100 ppm and duration 60 s yield 6 ms same-clock duration bias; inverse affine correction recovered the true duration to numerical tolerance. This is a mathematical check, not EEG evidence. Test offset, drift, jitter and anchor loss independently in held-out seeds; use robust fitting or piecewise alignment only if development diagnostics justify them. Report paired independent-session errors and uncertainty conditional on simulated generator; no human recordings or clinical claims. Distinguish from SYNC-P02 camera acquisition latency and SYNC-P03 decision age; retain deferred status until contribution and feasibility are accepted."
+    ],
+    "validation": "Disjoint development and evaluation traces; paired contrasts and frozen manifest; no human acquisition or physical actuation."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

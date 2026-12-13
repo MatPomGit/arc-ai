@@ -6,10 +6,14 @@
 
 **Przedmiot:** Niepewność opóźnienia kamery Android w synchronizacji spojrzenia ze zdarzeniami gry 2D.
 
-- **Proponowany wynik główny:** Błąd wyrównania czasowego zdarzeń spojrzenia względem bodźców gry
+- **Proponowany wynik główny:** Wybrano kalibrację mediany opóźnienia i kwantyli reszt wobec stałego offsetu. Oddzielono ekspozycję, odczyt, callback, inferencję i wyświetlenie. Główny wynik: MAE wyrównania względem niezależnej referencji, pokrycie przedziału pomocniczo. Bez referencji optycznej tylko symulacja, bez twierdzeń o dokładności spojrzenia.
 - **Zakres i odrębność:** Mobilna kamera i rejestr zdarzeń gry; nie badanie zegarów EEG ani bezpieczeństwa robota.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-SYNC-P04`, `MSC-SYNC-P01`, `MSC-SYNC-P03`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano kalibrację mediany opóźnienia i kwantyli reszt wobec stałego offsetu. Oddzielono ekspozycję, odczyt, callback, inferencję i wyświetlenie. Główny wynik: MAE wyrównania względem niezależnej referencji, pokrycie przedziału pomocniczo. Bez referencji optycznej tylko symulacja, bez twierdzeń o dokładności spojrzenia. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 
