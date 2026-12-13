@@ -1,10 +1,48 @@
-# Proposed study; no preregistration or results.
-schema_version: 1
-paper_id: "MSC-AFFECT-P06"
-study_type: "simulation"
-research_question: "Does a confidence-gated controller improve a pre-specified game outcome compared with static and random difficulty policies for one player?"
-hypotheses: [{"id":"H1","statement":"Closed-loop difficulty control conditioned on uncertainty/quality and explicit abstention, evaluated against matched non-affective policies. The candidate method is expected to improve the specified primary metric over a well-matched baseline.","status":"proposed"},{"id":"H2","statement":"Any improvement remains reproducible under independently held-out evaluation and explicit uncertainty estimates.","status":"proposed"}]
-design: {"type":"prospective reproducible methodological comparison","unit_of_analysis":"held-out participant, scenario or device","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Pre-specified primary comparison","unit":null,"definition":"Task completion, error rate, challenge target deviation, control stability, intervention frequency, p95 feedback latency, self-report as secondary."},"secondary":[]}
-analysis: {"methods":["Grouped or chronological held-out evaluation","Baseline and ablation comparison","Uncertainty intervals and negative controls"],"validation":"Require independent validation, source rights and no participant leakage."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AFFECT-P06",
+  "study_type": "simulation",
+  "research_question": "Does uncertainty gating reduce synthetic player challenge-target deviation compared with an otherwise identical performance controller?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Lower paired scenario target deviation with uncertainty gating.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Prespecified held-out sensor faults assess robustness descriptively.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "paired synthetic benchmark; no human collection",
+    "unit_of_analysis": "independent synthetic player scenario seed",
+    "population": "prespecified synthetic response models",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired mean absolute challenge-target deviation difference",
+      "unit": "proportion",
+      "definition": "Mean absolute deviation of windowed success rate from frozen target across fixed horizon; gated minus matched ungated controller."
+    },
+    "secondary": [
+      {
+        "name": "Safety and control diagnostics",
+        "unit": null,
+        "definition": "Interventions, failures, recovery, limit violations and latency."
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use a bounded step controller with a fixed dead band, rate limit and hold-on-uncertainty rule; no reinforcement learning. Compare an otherwise identical performance-only controller without the uncertainty gate as primary, static and budget-matched random policies as secondary. Start with a synthetic player-response model and paired independent scenario seeds; predefine the target success rate, fixed evaluation horizon and windowed absolute deviation from target as the primary loss. Include failed or aborted trials in the defined success denominator, and report safety-limit violations, interventions and recovery separately. Use the same exogenous random streams and initial conditions across policies, without forcing identical realized trajectories. Fit no simulator parameters on test seeds. Simulated controller performance cannot establish a human or affective benefit. The historical N-of-1 plan remains an unactivated alternative; under the current prospective recruitment rule, any new human cohort would require an approved design with participant count rounded upward to a multiple of 20. Do not inflate a single participant into 20 observations. No human acquisition is authorized."
+    ],
+    "validation": "Disjoint development and evaluation seeds; paired scenario intervals; no human inference."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

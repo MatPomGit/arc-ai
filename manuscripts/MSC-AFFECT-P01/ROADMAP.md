@@ -179,3 +179,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 **Location:** `main.tex` (or manuscript source directory), `results/P01-reproducibility.md`, `results/P01-evidence.md`.
 
 **Acceptance:** No unsupported generalization to Muse montage or unexplained dataset shift. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+Baza 6aab329637b434071901177c39d11097e32f0da6. Zachowano dotychczasowe CCC, ridge, rozłączne osoby i warunkową zgodność montażu. Wybrano niezależny podział grupowy: development z wewnętrzną walidacją grupową i jednokrotny lockbox uczestników dla wnioskowania warunkowego względem zamrożonego modelu. LOSO pozostaje opisową analizą wrażliwości, nie niezależnymi replikami treningu. Pierwszy cel: FACED (tylko po kwalifikacji), cztery udokumentowane elektrody wybrane bez wyników testowych; jeśli cztery nie są kompatybilne, nie wybierać zamiennika na podstawie skuteczności. CCC undefined dla stałego celu pozostaje bez zmian. Brak kwalifikacji danych oznacza NOT_ESTIMABLE. Nie zmieniono istniejących dowodów, statusów etapów, historycznych źródeł ani zamrożenia. Następne: M0, kwalifikacja danych/sprzętu i odbiór decyzji; M1 po spełnieniu zależności.

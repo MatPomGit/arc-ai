@@ -8,8 +8,12 @@
 
 - **Proponowany wynik główny:** CCC Lina między predykcją a ciągłą oceną samoopisową walencji, liczony na poziomie pozostawionego poza treningiem uczestnika i jego prób. Roboczy kontrast: sparowany spadek CCC po redukcji elektrod względem pełnego montażu, przy identycznych próbach i kwalifikowalności. Dla stałych ocen walencji CCC raportuje się jako niezdefiniowany. Drugorzędowo MSE względem średniej treningowej. Decyzje nie są jeszcze zamrożone.
 - **Zakres i odrębność:** proponowany wkład dotyczy identyfikowalności efektu redukcji kanałów przy zmianie montażu, referencji i domeny. Sama klasyfikacja emocji z EEG lub adaptacja domenowa nie stanowi nowości. Konieczny przegląd porównawczy względem aktualnych prac oraz replikacja baseline.
-- **Metodologia:** ocena niezależna od uczestnika (zewnętrzne LOSO i wewnętrzna walidacja grupowa); pełny i z góry określony rzadki montaż; kontrola zgodności współrzędnych, referencji i semantyki ocen; modele średniej treningowej i ridge; permutacje etykiet wyłącznie w treningu oraz baseline bodźcowy. Oddzielne scenariusze nowych bodźców i nowych korpusów. Wnioskowanie populacyjne dopiero po wyborze metody uwzględniającej zależność nakładających się zbiorów treningowych.
+- **Metodologia:** ocena niezależna od uczestnika (niezależny lockbox uczestników i wewnętrzna walidacja grupowa; LOSO opisowo); pełny i z góry określony rzadki montaż; kontrola zgodności współrzędnych, referencji i semantyki ocen; modele średniej treningowej i ridge; permutacje etykiet wyłącznie w treningu oraz baseline bodźcowy. Oddzielne scenariusze nowych bodźców i nowych korpusów. Wnioskowanie populacyjne dopiero po wyborze metody uwzględniającej zależność nakładających się zbiorów treningowych.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Decyzja metodologiczna (2026-12-13)
+
+Zachowano dotychczasowe CCC, ridge, rozłączne osoby i warunkową zgodność montażu. Wybrano niezależny podział grupowy: development z wewnętrzną walidacją grupową i jednokrotny lockbox uczestników dla wnioskowania warunkowego względem zamrożonego modelu. LOSO pozostaje opisową analizą wrażliwości, nie niezależnymi replikami treningu. Pierwszy cel: FACED (tylko po kwalifikacji), cztery udokumentowane elektrody wybrane bez wyników testowych; jeśli cztery nie są kompatybilne, nie wybierać zamiennika na podstawie skuteczności. CCC undefined dla stałego celu pozostaje bez zmian. Brak kwalifikacji danych oznacza NOT_ESTIMABLE.
 
 ## Stanowisko badawcze
 

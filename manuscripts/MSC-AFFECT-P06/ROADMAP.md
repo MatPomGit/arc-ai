@@ -162,3 +162,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 **Location:** `main.tex` (or manuscript source directory), `results/P06-reproducibility.md`, `results/P06-evidence.md`.
 
 **Acceptance:** No population claim from one player and no unlicensed Tobii eye-data recording. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+Baza 6aab329637b434071901177c39d11097e32f0da6. Wybrano ograniczony regulator krokowy z martwą strefą i wstrzymaniem aktualizacji przy niepewności. Najpierw wyłącznie symulacja: główny wynik to średnie bezwzględne odchylenie okienkowej skuteczności od ustalonego celu, porównanie z identycznym regulatorem bez bramki. Historyczny projekt N-of-1 pozostaje nieaktywowaną alternatywą; nowe badanie ludzi wymaga odrębnego projektu z liczebnością zaokrągloną do wielokrotności 20. Wskazówki dotyczące odrębności projektów jednoosobowych: CENT 2015, https://www.bmj.com/content/350/bmj.h1793. Nie jest to GO ani zatwierdzenie zmiany zakresu empirycznego; pierwotny harmonogram N-of-1 zachowano historycznie. Następne M0: ocena wykonalności modelu reakcji i decyzja o zakresie przed M1.

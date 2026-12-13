@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Uncertainty-Gated Affective Adaptation for Single-User Digital Games}
 \author{}
-\date{}
+\date{Prospective methodological revision, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,11 +17,11 @@ Does a confidence-gated controller improve a pre-specified game outcome compared
 \section{Research objectives and hypotheses}
 Closed-loop difficulty control conditioned on uncertainty/quality and explicit abstention, evaluated against matched non-affective policies. Hypothesis H1 predicts better pre-specified robustness or accuracy than an appropriate baseline under independently held-out evaluation; hypothesis H2 requires that the measured gain remains interpretable after accounting for uncertainty and deployment constraints. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
-Unity or lightweight open game; N=1 cross-over blocks, N<=3 optional; webcam/Leap behavioral features, optional licensed Athena; Tobii 5 may only be used interactively within permitted use (no gaze logs). Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
+Unity or lightweight open game; historical N-of-1 cross-over concept (not authorized); current first phase is synthetic; webcam/Leap behavioral features, optional licensed Athena; Tobii 5 may only be used interactively within permitted use (no gaze logs). Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
 \section{Methods and experimental design}
 Offline policy replay on public data or synthetic events; randomized/counterbalanced fixed, performance-only, shuffled-input and uncertainty-gated conditions; predefined washout and safety limits. Do not claim emotion detection from game performance alone. Hyperparameters and calibration are selected only from training splits. Evaluation units and confidence intervals must correspond to independent subjects, sessions, devices or scenarios rather than artificially replicated samples.
 \section{Statistical analysis and primary outcomes}
-Task completion, error rate, challenge target deviation, control stability, intervention frequency, p95 feedback latency, self-report as secondary. Every primary comparison will report uncertainty intervals, failure cases, negative controls and the actual sample/split sizes. Planned sensitivity analyses vary missingness, corruption and acquisition conditions.
+Use a bounded step controller with a fixed dead band, rate limit and hold-on-uncertainty rule; no reinforcement learning. Compare an otherwise identical performance-only controller without the uncertainty gate as primary, static and budget-matched random policies as secondary. Start with a synthetic player-response model and paired independent scenario seeds; predefine the target success rate, fixed evaluation horizon and windowed absolute deviation from target as the primary loss. Include failed or aborted trials in the defined success denominator, and report safety-limit violations, interventions and recovery separately. Use the same exogenous random streams and initial conditions across policies, without forcing identical realized trajectories. Fit no simulator parameters on test seeds. Simulated controller performance cannot establish a human or affective benefit. The historical N-of-1 plan remains an unactivated alternative; under the current prospective recruitment rule, any new human cohort would require an approved design with participant count rounded upward to a multiple of 20. Do not inflate a single participant into 20 observations. No human acquisition is authorized. Report paired mean scenario differences and a paired scenario-level interval, with sample size chosen from development precision before evaluation.
 \section{Results}
 No empirical dataset analysis or confirmatory comparison has been completed for this manuscript. This section will report results only after authorised data collection or reproducible benchmark execution; planned metrics are not observed effects.
 \section{Discussion, limitations and continuation criteria}

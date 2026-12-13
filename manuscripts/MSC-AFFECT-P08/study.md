@@ -6,10 +6,14 @@
 
 **Przedmiot:** Niezawodne wnioskowanie multimodalne Edge przy selektywnym braku sensorów.
 
-- **Proponowany wynik główny:** Trafność/latencja przy dropout oraz koszt planowania zadań na węźle edge
+- **Proponowany wynik główny:** goodput, czyli odsetek wszystkich prób wejściowych zakończonych ważnym wynikiem przed terminem; sparowana różnica EDF minus bounded FIFO.
 - **Zakres i odrębność:** Odporność i sterowanie zmiennym obciążeniem, nie tylko pomiar stałego kosztu RGB/LWIR.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Decyzja metodologiczna (2026-12-13)
+
+Zachowano goodput na wszystkich zdarzeniach i pomiary rzeczywiste. Minimalna metoda: ograniczona kolejka, odrzucanie znanych nieważnych zdarzeń, usuwanie przeterminowanych i EDF wśród pozostałych (FIFO jako tie-break). Identyczna jakość wejścia i reguły ważności dla wszystkich ramion; nie przypisywać zysku EDF selekcji danych. Wspólny limit kolejki; porównanie główne z bounded FIFO na tym samym węźle i śladzie. Brak pomiaru sprzętowego oznacza wyłącznie dowód symulacyjny.
 
 ## Stanowisko badawcze
 
