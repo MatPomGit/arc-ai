@@ -11,6 +11,10 @@
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P03`, `MSC-AAL-P05`.
 
+## Warunkowa wykonalność T01
+
+Dla skończonych śladów deterministycznych po znanej pojedynczej awarii wymagane są co najmniej dwa sensory odróżniające każdą parę śladów różnych klas. Minimalizacja jest wariantem multicover; nie stanowi sama w sobie nowości. Preferowane: wyczerpujący orakl małych instancji oraz algorytm zachłanny, bez modelu neuronowego. Dowód, przykład kontrolny i źródła w main.tex oraz ROADMAP.md. Brak GO i danych rzeczywistych; protokół niezamrożony.
+
 ## Stanowisko badawcze
 
 **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
