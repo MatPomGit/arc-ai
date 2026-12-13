@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Root mean squared estimation error across independent log datasets for target versus no-adaptation policy, primary complete-log condition with known behavior propensities.",
+      "statement": "Under complete logs and identified policy values, cross-fitted doubly robust estimation is expected to have lower RMSE than inverse propensity weighting under the prespecified simulation distribution.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report bias, interval coverage and exogenous loss sensitivity; no identified point estimate without support.",
       "status": "proposed"
     }
   ],

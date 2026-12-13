@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Affine calibrated minus constant-offset correction, mean absolute error of a predefined recovery duration per independent session versus reference truth.",
+      "statement": "Affine anchor-based calibration reduces mean absolute synthetic recovery-duration error relative to constant-offset correction under the prespecified nonzero-drift conditions.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report jitter, anchor loss and extrapolation sensitivity; no clinical effect.",
       "status": "proposed"
     }
   ],

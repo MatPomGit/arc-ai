@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Cost-aware rule minus fixed threshold at the same prespecified domain costs; equal weight of the three named domains, with per-domain contrasts reported.",
+      "statement": "The source-calibrated cost-aware rule has lower normalized expected decision loss than a fixed threshold under prespecified held-out domain cost ratios.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified robustness or calibration; descriptive unless separately frozen.",
+      "statement": "Report each of the three named domains, coverage and oracle regret separately.",
       "status": "proposed"
     }
   ],

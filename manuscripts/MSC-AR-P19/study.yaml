@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Source-only ridge minus target-development ridge on identical independent target participants and harmonized valence scale; report each direction separately.",
+      "statement": "Source-only prediction is expected to incur a positive MSE transfer penalty relative to the within-target comparator; estimate each transfer direction separately, without causal attribution to culture.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report calibration and heterogeneity for each target domain; no pooled culture effect.",
       "status": "proposed"
     }
   ],

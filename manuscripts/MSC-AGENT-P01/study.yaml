@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Version-validated minus timestamp-only policy, all intended decision opportunities; stale means a relevant premise became invalid before commit per independent state oracle.",
+      "statement": "Atomic version validation reduces undetected stale-premise commits relative to timestamp-only checking at the prespecified minimum correct completion coverage.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report restart, reordering and irrelevant resource changes separately, with the transactional reference.",
       "status": "proposed"
     }
   ],

@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Calibrated latency correction minus constant-offset baseline, averaged per independent trace or session on identical externally referenced event times.",
+      "statement": "Condition-specific latency calibration reduces alignment MAE relative to a pooled constant offset when observable acquisition conditions have different latency distributions.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified held-out robustness descriptively.",
+      "statement": "Report interval coverage and width on independent held-out traces; physical calibration requires a verified reference.",
       "status": "proposed"
     }
   ],

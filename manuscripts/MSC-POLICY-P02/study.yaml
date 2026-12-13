@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Fraction of independent simulated datasets whose uncertainty-extended partial-identification interval contains known policy value under prespecified MNAR conditions.",
+      "statement": "Under the specified MNAR mechanisms, the uncertainty-extended bounded-reward identification region is expected to contain the true policy value at its nominal coverage; a tolerance based on Monte Carlo precision must be frozen before evaluation.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess prespecified robustness or calibration; descriptive unless separately frozen.",
+      "statement": "Report region width and the bias of point estimators; assess observation weighting only under identified MAR settings.",
       "status": "proposed"
     }
   ],
