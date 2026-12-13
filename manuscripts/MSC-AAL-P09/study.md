@@ -6,10 +6,14 @@
 
 **Przedmiot:** Granica prywatność–użyteczność przy agregacji czasowej zdarzeń Smart Home.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Wybrano front Pareto bez arbitralnej punktacji. Główna ocena: przewaga ataku rekonstrukcji nad priorem przy spełnionych ograniczeniach recall i fałszywych alarmów. Poziomy agregacji i model zagrożeń zamrozić przed testem; brak etykiet zdarzeń uniemożliwia rzeczywisty pomiar użyteczności.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P01`, `MSC-AAL-P03`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano front Pareto bez arbitralnej punktacji. Główna ocena: przewaga ataku rekonstrukcji nad priorem przy spełnionych ograniczeniach recall i fałszywych alarmów. Poziomy agregacji i model zagrożeń zamrozić przed testem; brak etykiet zdarzeń uniemożliwia rzeczywisty pomiar użyteczności. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

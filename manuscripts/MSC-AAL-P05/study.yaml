@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-AAL-P05"
-study_type: "methods"
-research_question: "Does constrained online adaptation preserve ADL inference under legitimate routine shifts without uncontrolled forgetting?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Post-drift performance recovery with matched label budget and forgetting score.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Post-drift performance recovery with matched label budget and forgetting score."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Simulated sensor gaps, routine changes, prospective train/validation windows and replay buffers."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P05",
+  "study_type": "methods",
+  "research_question": "Does drift-triggered adaptation improve post-shift ADL prediction under a matched label budget without excessive forgetting?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Drift-triggered incremental classifier minus periodic update, equal allowed label budgets over a fixed post-drift horizon; class-balanced error with predefined supported classes.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Assess prespecified held-out robustness descriptively.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent household or synthetic household trajectory",
+    "population": "chronological labeled ADL traces or explicit synthetic households",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired post-drift balanced error difference",
+      "unit": "proportion",
+      "definition": "Drift-triggered incremental classifier minus periodic update, equal allowed label budgets over a fixed post-drift horizon; class-balanced error with predefined supported classes."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Pre-drift forgetting on a frozen reference set, labels consumed, recovery delay, false drift alarms"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use a simple regularized multinomial logistic classifier with sliding-window updates and a fixed-size replay buffer. Compare frozen, periodic and drift-triggered versions with identical feature schema, label allowance and label-release times. A sensor outage is an observation shift, not automatically a routine change; inject them independently in synthetic trajectories with known change points. Use test-before-train chronological replay, never future labels or test-derived drift thresholds. Fix the horizon, class set, label budget and a maximum acceptable forgetting margin during development; if the margin is breached report the primary result without a successful adaptation claim. Hold out entire households, use paired household differences and resample independent homes or synthetic trajectories, not windows. Real routine-change conclusions require eligible independently labeled homes; synthetic results only establish behavior under the specified generator."
+    ],
+    "validation": "Disjoint development/calibration/test homes, paired contrasts, eligible source rights, no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

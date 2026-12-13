@@ -7,7 +7,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć odrębność od P03 i POLICY-P02. | brak | NOT_RUN |
+| T01 | Rozstrzygnąć odrębność od P03 i POLICY-P02. | brak | PARTIAL |
 | T02 | Uzgodnić rozdzielenie dryfu, awarii i zapominania; protokół. | T01 GO | BLOCKED |
 | T03 | Przygotować chronologiczny replay z kontrolą budżetu etykiet; testy. | T02 | BLOCKED |
 | T04 | Sprawdzić generator dryfu i brak dostępu do przyszłych etykiet; raport. | T03 | BLOCKED |
@@ -16,3 +16,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
 Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+Baza 03f1862a31e4dba9857a7e381e555a918085cb85. Wybrano chronologiczne test-before-train, regresję logistyczną i ograniczony bufor replay. Wynik główny: błąd zbalansowany po zmianie rutyny przy równym budżecie etykiet; zapominanie kontrolowane odrębnym progiem. Awarię czujnika i rzeczywisty dryf generować niezależnie. Punkt odniesienia: Gama et al. (2014), https://researchportal.ip-paris.fr/en/publications/a-survey-on-concept-drift-adaptation/ Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.

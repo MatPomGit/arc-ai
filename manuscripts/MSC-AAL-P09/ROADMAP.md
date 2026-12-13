@@ -7,7 +7,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć odrębność od P01/P03 i wiarygodność modelu zagrożeń. | brak | NOT_RUN |
+| T01 | Rozstrzygnąć odrębność od P01/P03 i wiarygodność modelu zagrożeń. | brak | PARTIAL |
 | T02 | Uzgodnić regułę oceny frontu kompromisu; protokół. | T01 GO | BLOCKED |
 | T03 | Przygotować adaptery agregacji i niezależny model rekonstrukcji; testy. | T02 | BLOCKED |
 | T04 | Sprawdzić siłę komparatora i rozłączność gospodarstw; raport. | T03 | BLOCKED |
@@ -16,3 +16,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
 Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+Baza 03f1862a31e4dba9857a7e381e555a918085cb85. Wybrano front Pareto bez arbitralnej punktacji. Główna ocena: przewaga ataku rekonstrukcji nad priorem przy spełnionych ograniczeniach recall i fałszywych alarmów. Poziomy agregacji i model zagrożeń zamrozić przed testem; brak etykiet zdarzeń uniemożliwia rzeczywisty pomiar użyteczności. Punkt odniesienia: Related AAL-P01 (disclosure contract) and AAL-P03 (event-label feasibility); full privacy literature review pending. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.

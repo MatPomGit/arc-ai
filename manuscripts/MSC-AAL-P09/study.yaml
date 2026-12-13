@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-AAL-P09"
-study_type: "methods"
-research_question: "How does temporal and location aggregation affect detection sensitivity and reconstruction of private routines?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Anomaly recall at fixed false alarm rate versus successful routine reconstruction.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Anomaly recall at fixed false alarm rate versus successful routine reconstruction."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Separate evaluation homes and chronological blocks; explicit attacker threat model."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P09",
+  "study_type": "methods",
+  "research_question": "Which prespecified event coarsening levels reduce routine reconstruction while retaining acceptable anomaly detection utility?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Maximum prespecified attack balanced-accuracy advantage over a training-prior baseline at coarsening levels meeting frozen recall and false-alert constraints; compare raw versus coarsened traces.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Assess prespecified held-out robustness descriptively.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent held-out household",
+    "population": "licensed traces with independently labeled anomalies and routine targets, or explicit synthetic homes",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Routine reconstruction advantage at constrained anomaly utility",
+      "unit": "proportion",
+      "definition": "Maximum prespecified attack balanced-accuracy advantage over a training-prior baseline at coarsening levels meeting frozen recall and false-alert constraints; compare raw versus coarsened traces."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Anomaly recall, false alerts per day, all privacy-utility Pareto points and attack-specific errors"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Prespecify raw, temporal bins and location coarsening as the only interventions; keep classifier family and training budget fixed. Threat model: a passive recipient sees only released aggregates and documented auxiliary timing information, not hidden raw traces or identities. Compare a training-prior attack and a regularized sequence/count-feature attack, trained independently with the same available release for each level; use the stronger attack as conservative measured reconstruction, not a proof of anonymity. Freeze the utility recall floor and false-alert budget on development homes, then select the coarsest feasible release on validation homes and evaluate once on held-out homes. Report paired household differences and Pareto points, no weighted composite. If the event-level anomaly labels required by P03 are absent, real-data utility is not estimable; a separate synthetic analysis can only characterize the generator. No personal data retrieval or linkage beyond approved labeled synthetic/eligible sources."
+    ],
+    "validation": "Disjoint development/calibration/test homes, paired contrasts, eligible source rights, no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
