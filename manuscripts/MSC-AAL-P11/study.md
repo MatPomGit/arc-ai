@@ -6,10 +6,14 @@
 
 **Przedmiot:** Przypisanie aktywności konkretnemu mieszkańcowi przy nierozstrzygalności sygnałów ADL.
 
-- **Proponowany wynik główny:** Ryzyko błędnego adresowania alertów przy selektywnej abstencji
+- **Proponowany wynik główny:** Błędne alerty personalizowane na wszystkie kwalifikowane zdarzenia, przy porównywalnym pokryciu wszystkimi alertami personalizowanymi (poprawnymi i błędnymi). Poprawne pokrycie i ryzyko warunkowe raportowane osobno.
 - **Zakres i odrębność:** Atrybucja osoby, a nie obserwowalność aktywności przez zestaw czujników.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P03`, `MSC-AAL-P05`, `MSC-POLICY-P01`, `MSC-AAL-P10`.
+
+## Warunkowa wykonalność T01
+
+Dwa równoprawdopodobne, nierozróżnialne dla metody stany z różnymi adresatami dają ryzyko błędnej atrybucji 1/2 wśród zaakceptowanych decyzji i c/2 na zdarzenie przy pokryciu c. Wstępny kierunek: wymuszona atrybucja, próg estymowanego posterioru i deterministyczna abstencja przy wielu zgodnych adresatach. Anonimowa trajektoria nie jest tożsamością; alert ogólny pozostaje odrębny. Dowód i kontrola konstrukcyjna w main.tex oraz ROADMAP.md. Brak GO i danych rzeczywistych; protokół niezamrożony.
 
 ## Stanowisko badawcze
 
@@ -31,3 +35,5 @@
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+Porównanie przy zamrożonym minimalnym pokryciu akceptacją, celu i tolerancji; przy niespełnieniu warunku brak wniosku o przewadze. Przy równych kosztach błędu próg prawdziwego posterioru jest optymalny przy ustalonym pokryciu; nie zakłada się uniwersalnej przewagi nad nim. Wymuszona atrybucja jest punktem odniesienia pełnego pokrycia.

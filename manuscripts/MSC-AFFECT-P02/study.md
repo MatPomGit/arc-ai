@@ -6,10 +6,14 @@
 
 **Przedmiot:** Fuzja afektu z kalibracją pewności przy awarii modalności.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Wybrano ridge jednomodalny i prostą późną fuzję z wagami wiarygodności. Wynik główny: sparowana różnica MSE na wszystkich próbach, z predykcją średniej treningowej po odmowie. Rozłączne osoby w treningu, kalibracji i teście; brak legalnych zsynchronizowanych danych oznacza brak estymowalności.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Rozstrzygnięcie metodologiczne (2026-12-13)
+
+Wybrano ridge jednomodalny i prostą późną fuzję z wagami wiarygodności. Wynik główny: sparowana różnica MSE na wszystkich próbach, z predykcją średniej treningowej po odmowie. Rozłączne osoby w treningu, kalibracji i teście; brak legalnych zsynchronizowanych danych oznacza brak estymowalności. Szczegóły estymandu i walidacji w main.tex oraz study.yaml. Wykonalność, prawa i zamrożenie protokołu pozostają do weryfikacji; brak wyników.
 
 ## Stanowisko badawcze
 

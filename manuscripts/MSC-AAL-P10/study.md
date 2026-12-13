@@ -6,10 +6,14 @@
 
 **Przedmiot:** Obserwowalność czynności ADL przy minimalnym zestawie czujników i ich awariach.
 
-- **Proponowany wynik główny:** Minimalna liczba sensorów przy gwarancji określonej identyfikowalności działań
+- **Proponowany wynik główny:** Minimalna liczba sensorów spełniająca warunek dwóch sensorów rozróżniających każdą parę śladów różnych klas w skończonym deterministycznym modelu znanej pojedynczej erasure. Niewykonalność raportowana osobno; empiryczna czułość i fałszywe alarmy tylko w odrębnej kwalifikowanej walidacji.
 - **Zakres i odrębność:** Dobór infrastruktury, nie klasyfikacja anomalii ani przypisanie osób.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P03`, `MSC-AAL-P05`.
+
+## Warunkowa wykonalność T01
+
+Dla skończonych śladów deterministycznych po znanej pojedynczej awarii wymagane są co najmniej dwa sensory odróżniające każdą parę śladów różnych klas. Minimalizacja jest wariantem multicover; nie stanowi sama w sobie nowości. Preferowane: wyczerpujący orakl małych instancji oraz algorytm zachłanny, bez modelu neuronowego. Dowód, przykład kontrolny i źródła w main.tex oraz ROADMAP.md. Brak GO i danych rzeczywistych; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

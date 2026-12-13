@@ -5,8 +5,8 @@
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
 \title{Calibrated Multimodal Affect Fusion Under Asynchrony and Missing Sensors}
-\author{}
-\date{}
+\author{Scientific owner: Mateusz Pomianek}
+\date{Prospective draft 0.1.1, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -15,13 +15,14 @@ Does calibrated reliability-gated fusion degrade more safely than naive concaten
 \section{Introduction and related methodological problem}
 Does calibrated reliability-gated fusion degrade more safely than naive concatenation on synchronized multimodal corpora? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
 \section{Research objectives and hypotheses}
-Reliability-masked late fusion that detects absent, delayed or corrupted sensor modalities and abstains under untrusted inference. Hypothesis H1 predicts better pre-specified robustness or accuracy than an appropriate baseline under independently held-out evaluation; hypothesis H2 requires that the measured gain remains interpretable after accounting for uncertainty and deployment constraints. Both hypotheses are proposals, not tested findings.
+Reliability-masked late fusion that detects absent, delayed or corrupted sensor modalities and abstains under untrusted inference. H1: The participant-weighted all-trial MSE is lower for reliability-gated than ungated late fusion under the frozen sensor-fault mixture. H2: Report clean and held-out fault performance, coverage and calibration descriptively. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
 AMIGOS facial video+EEG only if actually accessible and synchronized; alternative auditable multimodal corpus. N=0 local. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
 \section{Methods and experimental design}
 Verify time alignment and shared valence/arousal annotations; compare unimodal, concatenation, attention, reliability-gated late fusion. Simulate realistic dropouts, delay and degradation at evaluation time, with train-only calibrator. Hyperparameters and calibration are selected only from training splits. Evaluation units and confidence intervals must correspond to independent subjects, sessions, devices or scenarios rather than artificially replicated samples.
 \section{Statistical analysis and primary outcomes}
-CCC/RMSE for valence-arousal, AUROC if binarized a priori, coverage-risk AUC, Brier/ECE, p95 inference latency, corruption robustness. Every primary comparison will report uncertainty intervals, failure cases, negative controls and the actual sample/split sizes. Planned sensitivity analyses vary missingness, corruption and acquisition conditions.
+Use unimodal ridge predictors and a fixed reliability-weighted mean of their predictions, with nonnegative weights calibrated only on training participants. Compare ungated equal-weight late fusion as primary, unimodal and concatenated ridge as secondary. Abstention triggers the training-mean fallback for the all-trial MSE; never discard difficult cases. Inject missingness, delay and corruption at fixed trial-level rates independent of test labels; preserve shared trials and group splits. Use subject-disjoint training, calibration and test, one trial prediction per self-report. Report equal-participant paired MSE contrast and participant bootstrap on a fixed independent test cohort; risk-coverage curves and calibration are secondary. If paired synchronized self-report streams cannot be legally obtained, the empirical contrast is not estimable. No deep attention model is required.
+The proposed primary endpoint is Gated minus ungated late fusion, all eligible attempted trials, same predefined fault mixture; use training-mean fallback on abstention. Secondary endpoints: Selective risk and coverage, clean MSE, latency, calibration. No test threshold or sample size is selected from outcome-bearing test data.
 \section{Results}
 No empirical dataset analysis or confirmatory comparison has been completed for this manuscript. This section will report results only after authorised data collection or reproducible benchmark execution; planned metrics are not observed effects.
 \section{Discussion, limitations and continuation criteria}

@@ -5,27 +5,33 @@
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \title{Identifiability-Aware Minimal Sensor Sets for Reliable ADL Monitoring}
-\author{}
-\date{}
+\author{Scientific owner: Mateusz Pomianek}
+\date{Version 0.1.1, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-What minimum sensor configuration retains pre-specified activity identifiability after any single sensor failure? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy and explicit stopping criteria. Results are unavailable; theoretical assumptions and data eligibility must be audited before study activation.
+What minimum sensor configuration guarantees separation of distinct activity labels in a finite deterministic trace space after any single known sensor erasure? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy and explicit stopping criteria. Results are unavailable; theoretical assumptions and data eligibility must be audited before study activation.
 \end{abstract}
 \section{Research problem}
-What minimum sensor configuration retains pre-specified activity identifiability after any single sensor failure? The research is framed around a verifiable computational property rather than a change of application context alone. Its technical originality remains a hypothesis requiring a targeted literature review.
+What minimum sensor configuration guarantees separation of distinct activity labels in a finite deterministic trace space after any single known sensor erasure? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
 \section{Hypotheses and anticipated contribution}
-H1 proposes that the candidate approach will improve the pre-specified primary outcome relative to a matched, non-trivial baseline. H2 proposes that the improvement, if observed, remains reliable under independent domains, fault conditions or held-out units. Neither hypothesis has been tested.
+H1: The two-distinguishing-sensor condition is necessary and sufficient in the stated deterministic finite-trace known-erasure model; compare greedy multicover with the exact minimum count. H2: Assess held-out layout robustness only after eligibility and protocol freeze. The finite proof and fixture do not constitute an empirical benchmark.
 \section{Data, materials and eligibility}
-Exhaustive small simulations and withheld household traces; single-sensor knockout. Data licensing, annotations, task comparability and reproducible split definitions are preconditions. Where authentic data are unavailable, only clearly labelled synthetic experiments are appropriate; simulated outcomes must never be reported as human or clinical measurements.
+Exhaustive small finite instances and held-out layouts; single known sensor erasure. Household traces are a separate conditional validation. Data licensing, annotations, task comparability and reproducible split definitions are preconditions. Where authentic data are unavailable, only clearly labelled synthetic experiments are appropriate; simulated outcomes must never be reported as human or clinical measurements.
 \section{Methods}
-Compute distinguishing event traces across admissible activity sequences; compare greedy, random and optimization-based sensor subsets. All model selection and calibration must use training-only data; evaluation must avoid overlap between participants, sessions, households and temporal blocks as appropriate. Fixed seeds, environment manifests and source identifiers are required for repeatability.
+Compute distinguishing event traces across admissible activity sequences; compare greedy multicover with exhaustive enumeration on small instances; random subsets are optional descriptive diagnostics. All model selection and calibration must use training-only data; evaluation must avoid overlap between participants, sessions, households and temporal blocks as appropriate. Fixed seeds, environment manifests and source identifiers are required for repeatability.
+\subsection{Finite-trace feasibility}
+For a finite set of admissible deterministic traces with activity labels, let \(d_j(x,y)\) equal one when sensor \(j\) distinguishes traces \(x,y\) with different labels, and zero otherwise. For a selected subset \(S\), guaranteed separation under any single known sensor erasure is equivalent to
+\[
+\sum_{j\in S}d_j(x,y)\geq 2
+\]
+for every cross-label pair. Necessity follows by erasing the sole distinguishing sensor when the sum is one; sufficiency follows because at least one distinguishing sensor remains after any one erasure. This is a minimum multicover formulation, not a claim of a novel optimization problem. Compare exhaustive search on small instances with a greedy multicover heuristic; use a larger exact solver only if justified. Prior sensor selection work (\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3134372/}{Cook and Holder}) and the established \href{https://doi.org/10.1137/0906067}{minimum test set problem} constrain the contribution to ADL-specific identifiability and explicit infeasibility. The guarantee is conditional on complete deterministic traces and known erasure; it does not apply to undetected corruptions or unseen trace classes.
 \section{Evaluation protocol and statistics}
-The primary outcome is: Minimal sensor count at fixed sensitivity and false-alarm constraints, plus unidentifiable-state proportion.. Analyses must specify the estimand, comparator, independent unit, confidence interval procedure, failure criteria and sensitivity checks before running confirmatory evaluation. Report both average performance and challenging edge cases.
+The primary outcome is the minimum feasible sensor count: the smallest subset with at least two distinguishing sensors for every cross-label trace pair. Report infeasible instances explicitly; no finite minimum is assigned to them. Secondary outcomes are infeasible-instance fraction, greedy optimality gap on feasible instances and unidentifiable trace classes. Empirical sensitivity and false-alert constraints require a separate eligible-data validation. Analyses must specify the estimand, comparator, independent unit, confidence interval procedure, failure criteria and sensitivity checks before running confirmatory evaluation. Report both average performance and challenging edge cases.
 \section{Results}
-No empirical or simulated benchmark has yet been executed for this candidate publication. This section intentionally contains no numerical result, effect size, model comparison or inferred statistical significance.
+No empirical or simulated ADL benchmark has been executed. As a finite constructive check, the signatures 000, 011, 101 and 110 require all three sensors under any single known erasure. Exhaustive Python enumeration of eight subsets and six cross-label pairs agreed with the two-distinguishing-sensor condition for all eight subsets. This is an analytical fixture, not evidence about real ADL traces.
 \section{Discussion and validity limits}
-NEW\_CROSS\_PROGRAM\_IDEA\_HOLD: feature selection without identifiability analysis is not a distinct contribution. A separate manuscript requires a distinct estimand and independently defendable novelty, not just a renamed application, sensor set or population.
+NEW\_CROSS\_PROGRAM\_IDEA\_HOLD: feature selection without identifiability analysis is not a distinct contribution. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set or population.
 \section{Conclusions}
-This is a pre-experimental concept manuscript. Research activation requires an evidence-backed novelty decision, a frozen study protocol and an approved data or simulation pathway.
+This is a pre-experimental concept manuscript. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol and an approved data or simulation pathway.
 \end{document}

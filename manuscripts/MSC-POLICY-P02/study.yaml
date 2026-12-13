@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-POLICY-P02"
-study_type: "simulation"
-research_question: "How much can adaptive acquisition distort policy-value estimates when observation missingness depends on decisions?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Bias of estimated treatment-policy value and interval coverage against the simulation truth.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Bias of estimated treatment-policy value and interval coverage against the simulation truth."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Check positivity, treatment assignment and propensity estimation; report unidentifiable settings explicitly."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-POLICY-P02",
+  "study_type": "simulation",
+  "research_question": "How does decision-dependent missing outcome observation affect identification of the value of a fixed policy?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Under the specified MNAR mechanisms, the uncertainty-extended bounded-reward identification region is expected to contain the true policy value at its nominal coverage; a tolerance based on Monte Carlo precision must be frozen before evaluation.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report region width and the bias of point estimators; assess observation weighting only under identified MAR settings.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent synthetic dataset replicate",
+    "population": "bounded-outcome synthetic decision trajectories with known assignment",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Identification-region coverage of true policy value under MNAR",
+      "unit": "proportion",
+      "definition": "Fraction of independent simulated datasets whose uncertainty-extended partial-identification interval contains known policy value under prespecified MNAR conditions."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Region width, signed complete-case and IPW bias, MAR point-estimate coverage"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Start with a fixed one-decision policy and bounded reward in [0,1], randomized assignment or known positive logging propensity, and explicit observation indicator. Keep decision assignment and observation mechanisms separate. Under MAR with positivity use an observation-propensity weighted estimator and complete-case comparator; under MNAR do not assert point identification. For an observed policy-weighted outcome mean contribution L and missing policy-weighted mass M, population value lies in [L,L+M] if reward is bounded in [0,1] and treatment identification assumptions hold. Under known propensity the corresponding weighted sample endpoints need sampling intervals; estimate both endpoints and use simultaneous conservative uncertainty bounds, clipped to [0,1]. Simulate MCAR, observed-history MAR and latent-outcome-dependent MNAR separately, holding true policy value fixed across mechanisms where possible. Primary assessment is coverage and width under MNAR, not minimizing width at the expense of coverage; prespecify replicates from binomial precision. A Python enumeration of the four completions of observed rewards (1,0,missing,missing) under a fixed policy confirms sharp empirical endpoints 0.25 and 0.75. This is a finite construction, not a simulation result. Distinct from AR-P20, which evaluates policy-value estimation with complete logs."
+    ],
+    "validation": "Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

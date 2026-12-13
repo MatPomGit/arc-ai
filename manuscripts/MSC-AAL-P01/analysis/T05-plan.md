@@ -44,3 +44,7 @@ Actual local Python 3.13.5 execution in the partial fixture checkout: `python -B
 ## Decision
 
 T05 remains PARTIAL. Technical review, prospective owner approval of this proposal and protocol freeze/activation are separate. Do not launch primary, held-out or pilot runs, publish or merge on this receipt. The previous preparation evidence remains historical; the probe-enabled design is the candidate for future approval.
+
+## Ponowny audyt T05 (2026-12-13)
+
+Baza 6b8495fa34c0d9f9ac198176d711a94f3f6fad50. Zachowano warunkowo 8200 par głównych, 8200 H2 i 20 deweloperskich. Dla h=0,029995445 i ilustracyjnego SESOI=0,02 praktyczna przewaga wymaga kontrastu poniżej −0,049995445. Python potwierdził n_min=8198; nie jest to gwarancja mocy. Przed zamrożeniem po odrębnej zgodzie zmierzyć koszt i wykonalność na 20 parach; nie obniżać n po wynikach. Analizę ograniczonego czasu odzyskania cenzorować po 300 s od wspólnej referencji przywrócenia, niezależnie od dłuższego horyzontu rekoncyliacji. Zachowano poprzednią metodykę i dowody. Kontrola wykonana lokalnie w Pythonie, bez benchmarku: math.ceil(2*math.log(40)/0.03**2) = 8198; math.sqrt(2*math.log(40)/8200) = 0.029995445; -0.02 - h = -0.049995445. T05 PARTIAL. Formalna aktywacja, pełna wykonalność i CI na nowym HEAD niepotwierdzone.

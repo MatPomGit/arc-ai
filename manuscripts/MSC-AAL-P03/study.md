@@ -6,10 +6,14 @@
 
 **Przedmiot:** Nieinwazyjna detekcja anomalii ADL z czujników inteligentnego domu i lekkich modeli temporalnych.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Utrzymano warunkowe NO-GO dla pierwotnego protokołu, ponieważ nie potwierdzono etykiet anomalii na poziomie zdarzeń w rozłącznych domach. Jeżeli dane staną się kwalifikowane: HMM/Markov wobec reguł czasu i długości aktywności, dopasowanie alarmów 1:1, recall przy porównywalnym obciążeniu fałszywymi alarmami. Nie zastępować etykiet zdarzeń etykietami dnia.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Utrzymano warunkowe NO-GO dla pierwotnego protokołu, ponieważ nie potwierdzono etykiet anomalii na poziomie zdarzeń w rozłącznych domach. Jeżeli dane staną się kwalifikowane: HMM/Markov wobec reguł czasu i długości aktywności, dopasowanie alarmów 1:1, recall przy porównywalnym obciążeniu fałszywymi alarmami. Nie zastępować etykiet zdarzeń etykietami dnia. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

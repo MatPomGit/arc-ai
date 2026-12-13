@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-AAL-P11"
-study_type: "methods"
-research_question: "When should a model withhold identity attribution while retaining reliable activity classification?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Incorrectly addressed alerts per event at fixed minimum attribution coverage.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Incorrectly addressed alerts per event at fixed minimum attribution coverage."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Hold out households, perturb sensor availability and quantify selective risk."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P11",
+  "study_type": "methods",
+  "research_question": "When should named resident attribution be withheld when multiple residents generate observationally equivalent ADL histories?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "At comparable named acceptance coverage, estimate whether compatible-recipient abstention reduces incorrect named alerts relative to a simple estimated-posterior threshold; no universal superiority is predicted over a true-posterior oracle.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Assess held-out layout robustness only after eligibility and protocol freeze.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective methods benchmark; conditional feasibility",
+    "unit_of_analysis": "independent household or synthetic household-layout trajectory",
+    "population": "synthetic multi-resident histories and licensed identity-labeled household data only if eligible",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Incorrect named alerts per planned eligible event at matched named acceptance coverage",
+      "unit": "proportion",
+      "definition": "Wrong named alerts divided by all planned eligible events. Named acceptance coverage counts all named alerts divided by all eligible events, correct coverage counts correct named alerts divided by all eligible events, and conditional risk divides wrong named alerts by named alerts (undefined at zero coverage)."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Correct named coverage, selective conditional error, correct activity classification, ambiguity class frequency; generic alerts separately."
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Compare forced attribution, a calibrated posterior threshold and explicit compatible-recipient abstention. For two equiprobable latent states with identical full observations and different recipients, error per event equals half the named-attribution coverage. Use independent household splits, fixed development-only thresholds and paired household intervals where independent homes exist. Anonymous track IDs do not establish named identity. No physical deployment, real-data claim or activation. Freeze a minimum named acceptance coverage, target and tolerance on development households. Calibrate comparators without test labels; if achieved coverage is below the minimum or outside the matching tolerance, report the rates without a matched-coverage superiority claim. Forced attribution is a full-coverage reference only. For equal wrong-recipient losses, the true-posterior argmax with acceptance of the highest maximum posterior probabilities minimizes conditional error at fixed acceptance coverage (randomize ties independently of truth). The estimated-posterior threshold may be imperfect; compare empirically without asserting universal improvement. Restrict personalized outputs in the two-state fixture to A or B."
+    ],
+    "validation": "Independent finite analytical fixtures and disjoint development/test layouts; no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

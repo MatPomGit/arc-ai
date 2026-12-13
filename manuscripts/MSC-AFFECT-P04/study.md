@@ -6,10 +6,14 @@
 
 **Przedmiot:** Nieutrwalająca obrazu twarzy analiza zachowań na urządzeniu.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Wybrano obserwowalne jednostki działania twarzy (AU), nie emocje. Główna miara: różnica macro-F1 dla z góry wskazanych AU, przy identycznej retencji i rozłącznych tożsamościach. Landmarki + regresja logistyczna wobec kompaktowego modelu obrazu. Audyt braku utrwalania pikseli nie oznacza anonimizacji.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Rozstrzygnięcie metodologiczne (2026-12-13)
+
+Wybrano obserwowalne jednostki działania twarzy (AU), nie emocje. Główna miara: różnica macro-F1 dla z góry wskazanych AU, przy identycznej retencji i rozłącznych tożsamościach. Landmarki + regresja logistyczna wobec kompaktowego modelu obrazu. Audyt braku utrwalania pikseli nie oznacza anonimizacji. Szczegóły estymandu i walidacji w main.tex oraz study.yaml. Wykonalność, prawa i zamrożenie protokołu pozostają do weryfikacji; brak wyników.
 
 ## Stanowisko badawcze
 

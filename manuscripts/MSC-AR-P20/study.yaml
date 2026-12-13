@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-AR-P20"
-study_type: "simulation"
-research_question: "When can policies for XR intervention be compared using incompletely observed historical decisions?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Bias and confidence interval coverage of counterfactual policy-value differences.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Bias and confidence interval coverage of counterfactual policy-value differences."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Enforce overlap and logging support; compare against known simulator truth and no-adaptation baseline."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P20",
+  "study_type": "simulation",
+  "research_question": "How accurately can alternative XR intervention policies be evaluated with complete decision logs and controlled exogenous log loss?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Under complete logs and identified policy values, cross-fitted doubly robust estimation is expected to have lower RMSE than inverse propensity weighting under the prespecified simulation distribution.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report bias, interval coverage and exogenous loss sensitivity; no identified point estimate without support.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent simulated log dataset replicate",
+    "population": "finite-horizon synthetic XR decision trajectories with bounded rewards",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "RMSE of estimated policy-value difference against simulator truth",
+      "unit": "reward units",
+      "definition": "Root mean squared estimation error across independent log datasets for target versus no-adaptation policy, primary complete-log condition with known behavior propensities."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Signed bias, 95% interval coverage and width, effective sample size, exogenous missing-log sensitivity"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Resolve the source-scope discrepancy: the primary contrast uses complete decision logs with all confounders observed and known behavior propensities; incomplete logs are only exogenous-loss sensitivity, not decision-induced MNAR (POLICY-P02). Begin with a one-decision contextual bandit with bounded reward; extend to sequential decisions only if the question requires it and sequential support can be established. Compare direct regression, inverse propensity weighting and cross-fitted doubly robust estimation; use known propensities and identical trajectories. The reference value is exact enumeration where possible, otherwise independent high-precision simulator evaluation with its Monte Carlo error reported. Require consistency, conditional exchangeability and positive support for each target action. No clipping as primary; show clipping and effective sample size descriptively. For absent overlap or unlogged confounding report nonidentification or explicit bounds, not a causal estimate. Estimate RMSE across independent dataset replicates, with paired bootstrap of replicate-level squared errors and separate interval coverage. Freeze simulation design and precision before evaluation; no human or XR intervention."
+    ],
+    "validation": "Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

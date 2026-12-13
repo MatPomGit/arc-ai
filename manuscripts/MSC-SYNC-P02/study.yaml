@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-SYNC-P02"
-study_type: "simulation"
-research_question: "Can explicit camera-latency uncertainty improve temporal attribution of gaze to 2D game events?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Absolute timing error and coverage of uncertainty intervals for gaze-to-stimulus alignment.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Absolute timing error and coverage of uncertainty intervals for gaze-to-stimulus alignment."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Hold out devices and sessions; compare constant offset, linear drift and confidence-aware alignment."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-SYNC-P02",
+  "study_type": "simulation",
+  "research_question": "Can calibrated camera acquisition-latency intervals improve uncertainty-aware temporal alignment relative to a constant-offset baseline?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Condition-specific latency calibration reduces alignment MAE relative to a pooled constant offset when observable acquisition conditions have different latency distributions.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report interval coverage and width on independent held-out traces; physical calibration requires a verified reference.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired synthetic benchmark; conditional feasibility",
+    "unit_of_analysis": "independent device-session trace (sessions nested within device)",
+    "population": "synthetic camera latency traces; physical reference-marker sessions only after authorization",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired absolute reference-event alignment error difference",
+      "unit": "milliseconds",
+      "definition": "Calibrated latency correction minus constant-offset baseline, averaged per independent trace or session on identical externally referenced event times."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Empirical interval coverage and width, frame-drop fraction, gaze-event attribution ambiguity"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Separate sensor exposure timestamp, readout, callback arrival, inference completion and display presentation. Android Camera2 SENSOR_TIMESTAMP denotes first-row exposure start; timestamp-source compatibility must be established before comparing it with other clocks. A callback timestamp alone cannot identify acquisition latency. Use pooled calibration median offset as baseline and condition-specific calibration medians and residual quantiles for prespecified observable camera mode/buffering state as candidate. Pool sparse strata by development-only rule; no point improvement assumed if pooled. Affine clock mapping is ancillary only for distinct timebases. Hold out complete sessions and devices as available, no test recalibration. Use a known optical reference marker with documented independent timebase for physical validation; without it only synthetic alignment can be evaluated. Compare constant offset and calibrated latency correction on identical synthetic reference times; report paired session MAE, interval coverage and width, and ambiguous assignments when uncertainty overlaps adjacent game events. No raw gaze or human acquisition; a marker is not a measurement of gaze accuracy. Avoid duplicating SYNC-P01: this study concerns variable acquisition/processing delay, not affine clock skew."
+    ],
+    "validation": "Disjoint development and evaluation traces; paired contrasts and frozen manifest; no human acquisition or physical actuation."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

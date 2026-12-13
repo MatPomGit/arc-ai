@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-POLICY-P01"
-study_type: "simulation"
-research_question: "Can a transferable abstention policy reduce harmful simulated interventions under domain-specific error costs?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Expected weighted loss versus coverage under changing intervention costs.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Expected weighted loss versus coverage under changing intervention costs."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Compare fixed thresholds, calibrated selective classifiers and per-domain cost-optimal oracles."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-POLICY-P01",
+  "study_type": "simulation",
+  "research_question": "Does a cost-aware calibrated abstention rule transfer across prespecified XR, AAL and simulated HRI domains better than a fixed threshold?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The source-calibrated cost-aware rule has lower normalized expected decision loss than a fixed threshold under prespecified held-out domain cost ratios.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report each of the three named domains, coverage and oracle regret separately.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent paired scenario replicate within each fixed domain",
+    "population": "three prespecified synthetic domains and cost settings",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired normalized expected decision loss difference",
+      "unit": "normalized cost",
+      "definition": "Cost-aware rule minus fixed threshold at the same prespecified domain costs; equal weight of the three named domains, with per-domain contrasts reported."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Coverage, harmful action rate, calibration and regret versus domain-specific oracle"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use a calibrated probability of correct action and a deterministic Bayes decision rule. If correct action costs zero, incorrect action costs C_E and abstention costs C_R with 0 <= C_R <= C_E and C_E > 0, act only when p > 1-C_R/C_E; resolve ties by abstention. For asymmetric losses use the minimum posterior expected cost over admissible actions and abstention. Normalize by each scenario's prespecified positive maximum cost before aggregation; fix cost ratios and scenario weights before evaluation. Compare a fixed threshold tuned on development domains and a source-calibrated probability plus target cost ratio, with per-domain oracle as a ceiling. Hold out each of the three named domains in turn, with disjoint calibration/test seeds; no target labels tune the transferred rule. Report paired independent scenario differences within each fixed domain and equal domain-weighted summaries; do not treat three domains as a random population of environments. A four-point analytical Python fixture with C_E=1 and C_R=0.2 confirmed the threshold 0.8; this is a rule check, not a transfer result. Distinct from AAL-P04 policy safety and AAL-P11 identity nonidentifiability."
+    ],
+    "validation": "Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

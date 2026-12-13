@@ -4,7 +4,7 @@ Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](stu
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- | --- |
-| T01 | Audyt nowości, wykonalności i pokrewnych prac dla MSC-SYNC-P01 | Macierz źródeł, luka, decyzja GO/NO-GO | brak | NOT_RUN |
+| T01 | Audyt nowości, wykonalności i pokrewnych prac dla MSC-SYNC-P01 | Macierz źródeł, luka, decyzja GO/NO-GO | brak | PARTIAL |
 | T02 | Porównać modele offsetu i dryfu zegara; wygenerować replay ze znanym dryfem i zmierzyć błąd metryk regulacji względem referencji. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | BLOCKED |
 | T03 | Zweryfikować dostępność narzędzi, danych, licencji i wymaganych zgód z protokołu; przygotować minimalny reprodukowalny pipeline | Manifest wersji, test syntetyczny lub uzasadnienie braku potrzeby | T02 | BLOCKED |
 | T04 | Pilotaż lub symulacja kontrastu T02, ocena wykonalności i precyzji | Raport z kryteriami GO/NO-GO, bez traktowania symulacji jako danych empirycznych | T03 | BLOCKED |
@@ -13,3 +13,7 @@ Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](stu
 | T07 | Redakcja i audyt manuskryptu | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T06 | BLOCKED |
 
 Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues). Wszystkie stany początkowe są niezweryfikowane; nie oznaczają cofnięcia wcześniejszego postępu. Publikacja i pomiary wymagają odrębnych zgód.
+
+## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano korektę afiniczną zegara wobec stałego offsetu, główny wynik: bezwzględny błąd syntetycznego czasu recovery. Offset znika w różnicy tego samego zegara, ale dryf pozostaje. Python potwierdził 6 ms błędu przy 100 ppm i 60 s oraz poprawność korekty afinicznej. Brak danych EEG i pomiarów człowieka. Punkt odniesienia: Lamport (1978), logical versus physical ordering, https://doi.org/10.1145/359545.359563. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.

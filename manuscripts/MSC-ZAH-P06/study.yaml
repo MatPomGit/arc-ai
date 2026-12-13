@@ -1,33 +1,48 @@
-schema_version: 1
-paper_id: MSC-ZAH-P06
-study_type: methods
-research_question: "Czy appearance, motion i context poprawiają predykcję eeriness na nowych postaciach i sekwencjach?"
-hypotheses:
-  - id: H1
-    statement: "Model appearance–motion–context zmniejsza błąd prognozy względem modelu opartego tylko na wyglądzie."
-    status: proposed
-  - id: H2
-    statement: "Model probabilistyczny poprawia kalibrację niepewności w warunkach zmiany domeny."
-    status: proposed
-design:
-  type: "Prospective held-out benchmarking with identity, avatar and scenario isolation"
-  unit_of_analysis: "Independent source identity, avatar and scenario"
-  population: null
-  sample_size: null
-outcomes:
-  primary:
-    name: "Held-out eeriness prediction RMSE"
-    unit: "rating scale units"
-    definition: "Prediction error on disjoint source identities, avatars and scenarios, with blocked uncertainty estimates"
-  secondary:
-    - name: "Predictive uncertainty calibration"
-      unit: null
-      definition: "Coverage and calibration under new stimulus and source domains"
-analysis:
-  methods:
-    - "Compare appearance-only, movement-only, mismatch, interaction and probabilistic models"
-    - "Use blocked hold-out validation, paired uncertainty intervals and pre-specified ablations"
-  validation: "No leakage of clips or alternate renderings across train/test partitions"
-evidence:
-  empirical_results: not_available
-  protocol_frozen: false
+{
+  "schema_version": 1,
+  "paper_id": "MSC-ZAH-P06",
+  "study_type": "methods",
+  "research_question": "Do appearance-motion-context features reduce held-out eeriness RMSE beyond a strong appearance-only baseline on independent source and stimulus blocks?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The appearance-motion-context ridge model has lower equal-block held-out RMSE than appearance-only ridge.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Evaluate predictive interval coverage and context ablation on prespecified independent blocks; no causal claim.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent source-stimulus block; observers nested or crossed",
+    "population": "eligible approved ratings from ZAH-P02–P04, not new recruitment",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired held-out block RMSE difference",
+      "unit": "rating scale units",
+      "definition": "Regularized appearance-motion-context model minus appearance-only ridge; equally weighted block-level RMSE for the same held-out observer ratings or prespecified stimulus aggregates."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Prediction interval coverage, performance versus mismatch and interaction baselines, context ablation"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use ridge regression with standardized appearance, motion, absolute mismatch, their interaction and prespecified context indicators. Compare appearance-only ridge as primary, motion-only, mismatch and appearance-motion interaction as secondary; a mixed-effects baseline may model observer variability but integrate unseen observer effects rather than estimate them from test labels. If perceived realism or naturalness are observer ratings, use independent calibration ratings or training-only stimulus annotations, never the same held-out observer's ratings as predictive features unless prospectively available and explicitly part of the task. Hold out connected groups sharing source person, avatar identity, clip or scenario family; if the design yields one connected component, strict joint generalization is not estimable and use separately named held-out axes only after approval. Use paired equal-block RMSE and block bootstrap only for independent blocks; if observers cross blocks use multiway resampling or report descriptive intervals. Select one aggregation rule and minimum useful improvement before freeze. No new recordings or participant recruitment; obtain approved anonymized ratings from the canonical studies only."
+    ],
+    "validation": "Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

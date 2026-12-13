@@ -6,10 +6,14 @@
 
 **Przedmiot:** Dryf zegarów smartfonu i EEG a dokładność czasowych miar samoregulacji.
 
-- **Proponowany wynik główny:** Bezwzględny błąd czasu zdarzeń i jego wpływ na czas recovery
+- **Proponowany wynik główny:** Wybrano korektę afiniczną zegara wobec stałego offsetu, główny wynik: bezwzględny błąd syntetycznego czasu recovery. Offset znika w różnicy tego samego zegara, ale dryf pozostaje. Python potwierdził 6 ms błędu przy 100 ppm i 60 s oraz poprawność korekty afinicznej. Brak danych EEG i pomiarów człowieka.
 - **Zakres i odrębność:** Zadania regulacyjne dziecka, synchronizacja smartfon–EEG; odrębnie od mobilnej okulografii i ROS 2.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-SYNC-P04`, `MSC-SYNC-P02`, `MSC-SYNC-P03`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano korektę afiniczną zegara wobec stałego offsetu, główny wynik: bezwzględny błąd syntetycznego czasu recovery. Offset znika w różnicy tego samego zegara, ale dryf pozostaje. Python potwierdził 6 ms błędu przy 100 ppm i 60 s oraz poprawność korekty afinicznej. Brak danych EEG i pomiarów człowieka. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

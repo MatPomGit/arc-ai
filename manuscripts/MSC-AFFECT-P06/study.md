@@ -6,10 +6,14 @@
 
 **Przedmiot:** Zamkniętopętlowy kontroler adaptacyjnej gry z bramkowaniem niepewności.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Proponowany wynik główny:** Wybrano ograniczony regulator krokowy z martwą strefą i wstrzymaniem aktualizacji przy niepewności. Najpierw wyłącznie symulacja: główny wynik to średnie bezwzględne odchylenie okienkowej skuteczności od ustalonego celu, porównanie z identycznym regulatorem bez bramki. Historyczny projekt N-of-1 pozostaje nieaktywowaną alternatywą; nowe badanie ludzi wymaga odrębnego projektu z liczebnością zaokrągloną do wielokrotności 20.
+- **Zakres i odrębność:** Wymaga odrębnego przeglądu wkładu naukowego i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Decyzja metodologiczna (2026-12-13)
+
+Wybrano ograniczony regulator krokowy z martwą strefą i wstrzymaniem aktualizacji przy niepewności. Najpierw wyłącznie symulacja: główny wynik to średnie bezwzględne odchylenie okienkowej skuteczności od ustalonego celu, porównanie z identycznym regulatorem bez bramki. Historyczny projekt N-of-1 pozostaje nieaktywowaną alternatywą; nowe badanie ludzi wymaga odrębnego projektu z liczebnością zaokrągloną do wielokrotności 20. Protokół niezamrożony, brak wyników.
 
 ## Stanowisko badawcze
 

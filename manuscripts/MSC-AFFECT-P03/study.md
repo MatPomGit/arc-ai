@@ -6,10 +6,14 @@
 
 **Przedmiot:** Estymacja obciążenia osobniczego z kontrolą dryfu między sesjami.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Wybrano ridge i prosty detektor dryfu, porównanie z okresową aktualizacją przy identycznym budżecie etykiet. Wynik główny: MAE w predykcji chronologicznej, agregowane w osobie. Najpierw legalne dane wtórne; historyczne N=1–3 nie stanowi próby populacyjnej ani zgody na rekrutację. Nowa próba wymaga osobnego projektu z N zaokrąglonym do 20.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Rozstrzygnięcie metodologiczne (2026-12-13)
+
+Wybrano ridge i prosty detektor dryfu, porównanie z okresową aktualizacją przy identycznym budżecie etykiet. Wynik główny: MAE w predykcji chronologicznej, agregowane w osobie. Najpierw legalne dane wtórne; historyczne N=1–3 nie stanowi próby populacyjnej ani zgody na rekrutację. Nowa próba wymaga osobnego projektu z N zaokrąglonym do 20. Szczegóły estymandu i walidacji w main.tex oraz study.yaml. Wykonalność, prawa i zamrożenie protokołu pozostają do weryfikacji; brak wyników.
 
 ## Stanowisko badawcze
 

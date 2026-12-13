@@ -1,10 +1,48 @@
-# Proposed study; no preregistration or results.
-schema_version: 1
-paper_id: "MSC-AFFECT-P03"
-study_type: "methods"
-research_question: "Can within-person performance be maintained across sessions with fewer recalibration labels than periodic retraining?"
-hypotheses: [{"id":"H1","statement":"Evaluation of drift detection and bounded recalibration cost across days for a personalized, nonclinical workload proxy. The candidate method is expected to improve the specified primary metric over a well-matched baseline.","status":"proposed"},{"id":"H2","statement":"Any improvement remains reproducible under independently held-out evaluation and explicit uncertainty estimates.","status":"proposed"}]
-design: {"type":"prospective reproducible methodological comparison","unit_of_analysis":"independent session","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Pre-specified primary comparison","unit":null,"definition":"Within-person prediction error, latency to recover, labels consumed, drift false alarms, session-level confidence intervals."},"secondary":[]}
-analysis: {"methods":["Grouped or chronological held-out evaluation","Baseline and ablation comparison","Uncertainty intervals and negative controls"],"validation":"Require independent validation, source rights and no participant leakage."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AFFECT-P03",
+  "study_type": "methods",
+  "research_question": "Does drift-triggered recalibration reduce chronological workload-proxy prediction error under the same label budget as periodic recalibration?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Chronological participant-mean MAE is lower for drift-triggered than periodic recalibration at the same allowed label budget.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report robustness to prespecified day and task shifts and label availability delays.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; unfrozen",
+    "unit_of_analysis": "participant (sessions nested chronologically)",
+    "population": "eligible longitudinal workload-proxy records",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired participant-mean forward prediction MAE difference",
+      "unit": "predefined proxy scale units",
+      "definition": "Drift-triggered minus periodic ridge recalibration on identical chronological labeled test blocks at equal maximum label budget."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Labels consumed, recovery delay, drift false alarms, frozen baseline error"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use a ridge predictor and a simple feature-distribution drift threshold fitted on development sessions; compare frozen and periodic ridge recalibration with identical allowed label counts and availability delays. Predict each block before accessing its labels; use future labels only after their recorded availability. Set thresholds and the recalibration budget on development records, not test sessions. Use a single prespecified observed task-difficulty or workload rating as a proxy, not latent workload. Separate day, task and practice effects by chronological reporting; aggregate errors per participant and use paired participant intervals only for an independent cohort. For a single existing participant report a descriptive trajectory with dependent-block uncertainty if justified, not population inference. First seek legal secondary longitudinal records; no new recruitment or data collection is authorized. The historical one-to-three-person engineering plan cannot satisfy the current prospective participant-count rule: a separate human cohort design would require at least 20 participants, rounded upward after precision planning and approved before recruitment."
+    ],
+    "validation": "Eligible licensed sources only; frozen disjoint splits, paired comparisons, source and configuration manifest. No new human measurements."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

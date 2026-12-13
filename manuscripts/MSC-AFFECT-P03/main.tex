@@ -5,8 +5,8 @@
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
 \title{Longitudinal Drift-Aware Personal Workload Estimation With Label-Efficient Recalibration}
-\author{}
-\date{}
+\author{Scientific owner: Mateusz Pomianek}
+\date{Prospective draft 0.1.1, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -15,13 +15,14 @@ Can within-person performance be maintained across sessions with fewer recalibra
 \section{Introduction and related methodological problem}
 Can within-person performance be maintained across sessions with fewer recalibration labels than periodic retraining? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
 \section{Research objectives and hypotheses}
-Evaluation of drift detection and bounded recalibration cost across days for a personalized, nonclinical workload proxy. Hypothesis H1 predicts better pre-specified robustness or accuracy than an appropriate baseline under independently held-out evaluation; hypothesis H2 requires that the measured gain remains interpretable after accounting for uncertainty and deployment constraints. Both hypotheses are proposals, not tested findings.
+Evaluation of drift detection and bounded recalibration cost across days for a personalized, nonclinical workload proxy. H1: Chronological participant-mean MAE is lower for drift-triggered than periodic recalibration at the same allowed label budget. H2: Report robustness to prespecified day and task shifts and label availability delays. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
-Repeated webcam/Leap sessions N=1 default, up to 3 university staff; Muse EEG optional only after licence gate. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
+First seek eligible secondary longitudinal records. The historical one-to-three-person webcam/Leap engineering plan is not the current confirmatory cohort; any new recruitment requires a separately approved precision-based design. EEG is optional only after the licence gate. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
 \section{Methods and experimental design}
 Pre-register sessions on multiple days; randomized n-back/Stroop/visual search task difficulty, no clinical conclusions. Compare frozen, periodic-retrain and drift-triggered models; chronological forward-chaining tests; label budget matched. Hyperparameters and calibration are selected only from training splits. Evaluation units and confidence intervals must correspond to independent subjects, sessions, devices or scenarios rather than artificially replicated samples.
 \section{Statistical analysis and primary outcomes}
-Within-person prediction error, latency to recover, labels consumed, drift false alarms, session-level confidence intervals. Every primary comparison will report uncertainty intervals, failure cases, negative controls and the actual sample/split sizes. Planned sensitivity analyses vary missingness, corruption and acquisition conditions.
+Use a ridge predictor and a simple feature-distribution drift threshold fitted on development sessions; compare frozen and periodic ridge recalibration with identical allowed label counts and availability delays. Predict each block before accessing its labels; use future labels only after their recorded availability. Set thresholds and the recalibration budget on development records, not test sessions. Use a single prespecified observed task-difficulty or workload rating as a proxy, not latent workload. Separate day, task and practice effects by chronological reporting; aggregate errors per participant and use paired participant intervals only for an independent cohort. For a single existing participant report a descriptive trajectory with dependent-block uncertainty if justified, not population inference. First seek legal secondary longitudinal records; no new recruitment or data collection is authorized. The historical one-to-three-person engineering plan cannot satisfy the current prospective participant-count rule: a separate human cohort design would require at least 20 participants, rounded upward after precision planning and approved before recruitment.
+The proposed primary endpoint is Drift-triggered minus periodic ridge recalibration on identical chronological labeled test blocks at equal maximum label budget. Secondary endpoints: Labels consumed, recovery delay, drift false alarms, frozen baseline error. No test threshold or sample size is selected from outcome-bearing test data.
 \section{Results}
 No empirical dataset analysis or confirmatory comparison has been completed for this manuscript. This section will report results only after authorised data collection or reproducible benchmark execution; planned metrics are not observed effects.
 \section{Discussion, limitations and continuation criteria}

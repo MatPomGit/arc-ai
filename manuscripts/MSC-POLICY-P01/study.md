@@ -6,10 +6,14 @@
 
 **Przedmiot:** Kosztowo kalibrowana abstencja w systemach asystujących: XR, AAL i symulowane HRI.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Wybrano analityczną decyzję Bayesa zamiast dodatkowego uczenia polityki: próg 1−C_R/C_E. Główny wynik to różnica znormalizowanej straty wobec stałego progu, przy jawnych kosztach i rozłącznych domenach kalibracji. Kontrola Python: 4/4 przypadki dla progu 0,8; brak benchmarku transferu.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AFFECT-P06`, `MSC-AR-P17`, `MSC-AR-P25`, `MSC-AAL-P04`, `MSC-HRI-P07`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano analityczną decyzję Bayesa zamiast dodatkowego uczenia polityki: próg 1−C_R/C_E. Główny wynik to różnica znormalizowanej straty wobec stałego progu, przy jawnych kosztach i rozłącznych domenach kalibracji. Kontrola Python: 4/4 przypadki dla progu 0,8; brak benchmarku transferu. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

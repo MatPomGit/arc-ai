@@ -7,7 +7,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć odrębność od SYNC-P01/P02/P04 i AGENT-P01. | brak | NOT_RUN |
+| T01 | Rozstrzygnąć odrębność od SYNC-P01/P02/P04 i AGENT-P01. | brak | PARTIAL |
 | T02 | Uzgodnić definicję wieku, progi i orakl stanu; protokół. | T01 GO | BLOCKED |
 | T03 | Przygotować replay ROS 2 z testami opóźnień i kolejności zdarzeń. | T02 | BLOCKED |
 | T04 | Sprawdzić zegary, jednostki i kontrprzykłady; raport. | T03 | BLOCKED |
@@ -16,3 +16,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
 Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i niezależny orakl stanu. Główny wynik: błędne dopuszczenia na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Oddzielono stare, lecz nadal poprawne dane od błędu. Brak sterowania robotem. Punkt odniesienia: Related AGENT-P01 and SYNC-P01/P02; full AoI and HRI literature review pending.. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.

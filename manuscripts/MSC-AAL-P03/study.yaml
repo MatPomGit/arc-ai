@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-AAL-P03"
-study_type: "methods"
-research_question: "Do lightweight temporal models provide useful anomaly detection under missing sensors and household shift?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Event-level anomaly recall at a pre-specified false-alarm rate.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Event-level anomaly recall at a pre-specified false-alarm rate."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Chronological and home-disjoint splits; evaluate label contamination and false alert burden."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AAL-P03",
+  "study_type": "methods",
+  "research_question": "Do lightweight temporal models improve event-level anomaly recall at a prespecified false-alarm burden on new households?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Conditional on eligible event-level annotations and comparable false-alert burden, the temporal model has higher household-mean event recall than the simple rule baseline.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report performance under prespecified missing-sensor scenarios descriptively.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent held-out household",
+    "population": "households with licensed event-level anomaly onset and end labels",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired household event-level recall difference at comparable false-alert burden",
+      "unit": "proportion",
+      "definition": "Temporal Markov model minus duration/time-of-day rule baseline, with one-to-one predeclared event matching and false alerts per monitored day."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "False alerts per day, detection delay, missing-sensor robustness"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Retain the original event-level question and the existing T01 conditional no-go recommendation: the recorded candidate datasets do not yet demonstrate independent homes with valid event-level anomaly labels and rights. Day-level or synthetic labels cannot establish event-level recall. If an eligible corpus is identified, compare a first-order Markov or simple HMM score with a time-of-day/duration rule; no neural model unless baseline inadequacy is established on development data. Freeze alert merging, one-to-one matching tolerance, minimum household monitoring time and false-alert target on development homes. Calibrate threshold only on disjoint validation homes; evaluate new households without retuning. Use paired home-level recall and intervals resampling independent homes; report homes without anomalies separately, false alerts per monitored day for all. If achieved false-alert burden is not comparable, report both measures without a matched-burden superiority claim. A day-level synthetic benchmark would be a different estimand and requires separate approval before substitution."
+    ],
+    "validation": "Disjoint development/calibration/test homes, paired contrasts, eligible source rights, no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

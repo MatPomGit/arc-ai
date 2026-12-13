@@ -7,7 +7,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć identyfikowalność MNAR i odrębność od AR-P20. | brak | NOT_RUN |
+| T01 | Rozstrzygnąć identyfikowalność MNAR i odrębność od AR-P20. | brak | PARTIAL |
 | T02 | Uzgodnić graf zależności decyzji i braków; protokół. | T01 GO | BLOCKED |
 | T03 | Przygotować generator z latentną prawdą i testy mechanizmów braków. | T02 | BLOCKED |
 | T04 | Sprawdzić przypadki nieidentyfikowalne i positivity; raport. | T03 | BLOCKED |
@@ -16,3 +16,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
 Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+Baza 693cb961b3085732322d0394dde3b2e932b47f50. Wybrano częściową identyfikację przy MNAR: przedział [L,L+M] dla wyniku [0,1] przy spełnionych warunkach identyfikacji leczenia. IPW wyłącznie warunkowo przy MAR i positivity. Główny wynik: pokrycie prawdziwej wartości przedziałem z niepewnością próbkowania; szerokość pomocniczo. Python: cztery uzupełnienia dają granice 0,25 i 0,75. Punkt odniesienia: Manski, partial identification with missing data, https://www.sciencedirect.com/science/article/pii/S0888613X04001124. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.

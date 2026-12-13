@@ -1,10 +1,48 @@
-# Proposed study; no preregistration or results.
-schema_version: 1
-paper_id: "MSC-AFFECT-P02"
-study_type: "methods"
-research_question: "Does calibrated reliability-gated fusion degrade more safely than naive concatenation on synchronized multimodal corpora?"
-hypotheses: [{"id":"H1","statement":"Reliability-masked late fusion that detects absent, delayed or corrupted sensor modalities and abstains under untrusted inference. The candidate method is expected to improve the specified primary metric over a well-matched baseline.","status":"proposed"},{"id":"H2","statement":"Any improvement remains reproducible under independently held-out evaluation and explicit uncertainty estimates.","status":"proposed"}]
-design: {"type":"prospective reproducible methodological comparison","unit_of_analysis":"held-out participant, scenario or device","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Pre-specified primary comparison","unit":null,"definition":"CCC/RMSE for valence-arousal, AUROC if binarized a priori, coverage-risk AUC, Brier/ECE, p95 inference latency, corruption robustness."},"secondary":[]}
-analysis: {"methods":["Grouped or chronological held-out evaluation","Baseline and ablation comparison","Uncertainty intervals and negative controls"],"validation":"Require independent validation, source rights and no participant leakage."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AFFECT-P02",
+  "study_type": "methods",
+  "research_question": "Does reliability-gated late fusion reduce prediction loss under sensor faults compared with matched ungated late fusion?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The participant-weighted all-trial MSE is lower for reliability-gated than ungated late fusion under the frozen sensor-fault mixture.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report clean and held-out fault performance, coverage and calibration descriptively.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; unfrozen",
+    "unit_of_analysis": "held-out participant",
+    "population": "eligible paired EEG and facial-feature trials with continuous self-reported valence",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired participant-mean MSE difference under predefined faults",
+      "unit": "squared rating units",
+      "definition": "Gated minus ungated late fusion, all eligible attempted trials, same predefined fault mixture; use training-mean fallback on abstention."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Selective risk and coverage, clean MSE, latency, calibration"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use unimodal ridge predictors and a fixed reliability-weighted mean of their predictions, with nonnegative weights calibrated only on training participants. Compare ungated equal-weight late fusion as primary, unimodal and concatenated ridge as secondary. Abstention triggers the training-mean fallback for the all-trial MSE; never discard difficult cases. Inject missingness, delay and corruption at fixed trial-level rates independent of test labels; preserve shared trials and group splits. Use subject-disjoint training, calibration and test, one trial prediction per self-report. Report equal-participant paired MSE contrast and participant bootstrap on a fixed independent test cohort; risk-coverage curves and calibration are secondary. If paired synchronized self-report streams cannot be legally obtained, the empirical contrast is not estimable. No deep attention model is required."
+    ],
+    "validation": "Eligible licensed sources only; frozen disjoint splits, paired comparisons, source and configuration manifest. No new human measurements."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

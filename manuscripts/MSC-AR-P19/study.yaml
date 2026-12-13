@@ -1,10 +1,48 @@
-# Candidate concept only; not preregistered.
-schema_version: 1
-paper_id: "MSC-AR-P19"
-study_type: "methods"
-research_question: "Does an affective representation retain calibration across independently sourced cultural and language contexts?"
-hypotheses: [{"id":"H1","statement":"The proposed method improves the pre-specified primary outcome against an appropriate baseline: Change in calibration and predictive quality under held-out cultural-domain transfer.","status":"proposed"},{"id":"H2","statement":"The measured effect is robust under the predefined independent validation and failure scenarios.","status":"proposed"}]
-design: {"type":"prospective benchmark with explicit no-go gate","unit_of_analysis":"independent scenario, device, participant or household","population":null,"sample_size":null}
-outcomes: {"primary":{"name":"Methodological primary outcome","unit":null,"definition":"Change in calibration and predictive quality under held-out cultural-domain transfer."},"secondary":[]}
-analysis: {"methods":["Compare against a fixed baseline","Use independently held-out splits and sensitivity analyses","Compute confidence intervals matched to the independent unit"],"validation":"Separate individuals, settings and corpora; match labels and stimuli; report heterogeneity and uncertainty."}
-evidence: {"empirical_results":"not_available","protocol_frozen":false}
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AR-P19",
+  "study_type": "methods",
+  "research_question": "How much does continuous valence prediction degrade under bidirectional external transfer between eligible Polish and Sri Lankan domains?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Source-only prediction is expected to incur a positive MSE transfer penalty relative to the within-target comparator; estimate each transfer direction separately, without causal attribution to culture.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Report calibration and heterogeneity for each target domain; no pooled culture effect.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "prospective paired benchmark; conditional feasibility",
+    "unit_of_analysis": "independent held-out participant within each target domain",
+    "population": "licensed, harmonized self-report valence in both domains",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Paired target-domain MSE transfer penalty",
+      "unit": "squared common rating units",
+      "definition": "Source-only ridge minus target-development ridge on identical independent target participants and harmonized valence scale; report each direction separately."
+    },
+    "secondary": [
+      {
+        "name": "Secondary evaluation",
+        "unit": null,
+        "definition": "Calibration intercept and slope, absolute MSE versus mean predictor, domain-specific missingness"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Use a shared observable feature set, fixed scale harmonization and regularized linear regression, with identical training-size budget across source and target-development comparators if feasible. Separate all people and stimulus families across development and test where supported; otherwise restrict the inference to familiar stimuli. Document translation, response scale, elicitation protocol, devices and target construct before any model fit. For multi-item scales assess relevant measurement equivalence; for a single rating do not claim latent invariance from a rescaling. Evaluate Poland-to-Sri Lanka and reverse separately; one direction cannot rescue the other. Pair participant-level MSE on each fixed target test cohort; bootstrap participants conditional on trained models. Report transfer versus within-target and mean baseline; no causal claim about culture because country, site, language and stimulus may be confounded. No eligible data in both domains or incompatible constructs means not estimable. No new human recruitment; if later separately authorized, calculate sample size and round each planned independent cohort upward to a multiple of 20."
+    ],
+    "validation": "Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

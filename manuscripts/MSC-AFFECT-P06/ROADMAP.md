@@ -7,18 +7,24 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 **Publication track P06.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P06-adaptive-game.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
-Open game, quality-gated difficulty control, N=1 randomised cross-over; physiological inference optional, fallback to behavioral sensors.
+Current prospective first phase (2026-12-13): synthetic quality-gated control; the historical N-of-1 crossover tasks below are preserved as a conditional, unactivated human alternative, not current authorization. No human recruitment; any new cohort requires a separately approved precision design and participant count rounded to 20.
 
-### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
+### Historical human alternative (not current tasks; each checkbox = 1 JRA)
 - [ ] JRA-1: Build game baseline and pre-defined game performance metrics
 - [ ] JRA-2: Implement uncertainty gated controller and failsafe
 - [ ] JRA-3: Run pre-registered randomized within-person blocks
 - [ ] JRA-4: Analyze learning/washout and manuscript
 
-### Acceptance / G0–G4 publication gates
+### Historical human alternative acceptance (not current gates)
 Compare fixed, performance-only, random and uncertainty-gated policies with learning/carryover controls; within-user effect only.
 
 **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+
+## Current synthetic track M0–M6
+
+The historical milestones below are retained for provenance only; their human tasks and participant counts are not current criteria. Current track uses the same M0–M6 identifiers and unchanged NOT_VERIFIED status: M0 contribution and synthetic response-model feasibility; M1 freeze paired seed design, loss, coverage of faults, precision and safety limits; M2 implement deterministic simulator with independent exogenous streams; M3 implement matched ungated, static and budget-matched random baselines; M4 implement bounded gated controller and fault tests; M5 run frozen independent synthetic scenarios and report paired scenario-level loss/uncertainty and failures; M6 reproduce and edit manuscript without human claims. Each stage requires actual evidence and previous-stage acceptance; no human acquisition or protocol freeze is authorized here. Next: M0.
+
+## Historical human track (inactive, not executable)
 
 ## M0
 
@@ -162,3 +168,9 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 **Location:** `main.tex` (or manuscript source directory), `results/P06-reproducibility.md`, `results/P06-evidence.md`.
 
 **Acceptance:** No population claim from one player and no unlicensed Tobii eye-data recording. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+Baza 6aab329637b434071901177c39d11097e32f0da6. Wybrano ograniczony regulator krokowy z martwą strefą i wstrzymaniem aktualizacji przy niepewności. Najpierw wyłącznie symulacja: główny wynik to średnie bezwzględne odchylenie okienkowej skuteczności od ustalonego celu, porównanie z identycznym regulatorem bez bramki. Historyczny projekt N-of-1 pozostaje nieaktywowaną alternatywą; nowe badanie ludzi wymaga odrębnego projektu z liczebnością zaokrągloną do wielokrotności 20. Wskazówki dotyczące odrębności projektów jednoosobowych: CENT 2015, https://www.bmj.com/content/350/bmj.h1793. Nie jest to GO ani zatwierdzenie zmiany zakresu empirycznego; pierwotny harmonogram N-of-1 zachowano historycznie. Następne M0: ocena wykonalności modelu reakcji i decyzja o zakresie przed M1.
+
+E4.0 (PR #89, E3-89-04): usunięto niespójny zakres i język sugerujący wyniki, oddzielono aktualne kamienie milowe symulacji od historycznej ścieżki N-of-1. M0/M1 PARTIAL w zakresie audytu, bez zmiany statusów odbioru.

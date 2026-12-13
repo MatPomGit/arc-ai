@@ -6,10 +6,14 @@
 
 **Przedmiot:** Kontrfaktyczna wartość interwencji XR przy kontrolowanej dostępności logów.
 
-- **Proponowany wynik główny:** Błąd oceny wartości alternatywnej polityki w scenariuszach z pełną obserwacją
+- **Proponowany wynik główny:** Rozstrzygnięto rozbieżność study.md/main.tex: główny benchmark pełnych logów z kontrolowaną propensją, braki egzogeniczne tylko jako wrażliwość. MNAR wywołane interwencją należy do POLICY-P02. Wybrano DM, IPS i DR na prostym jednodecyzyjnym modelu, RMSE wartości polityki względem prawdy symulacyjnej; brak overlap oznacza brak identyfikacji.
 - **Zakres i odrębność:** Działanie polityk XR przy kompletnych logach; AI-IDEA-01 bada odrębnie braki pomiaru wywołane interwencją.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-POLICY-P02`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Rozstrzygnięto rozbieżność study.md/main.tex: główny benchmark pełnych logów z kontrolowaną propensją, braki egzogeniczne tylko jako wrażliwość. MNAR wywołane interwencją należy do POLICY-P02. Wybrano DM, IPS i DR na prostym jednodecyzyjnym modelu, RMSE wartości polityki względem prawdy symulacyjnej; brak overlap oznacza brak identyfikacji. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

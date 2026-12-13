@@ -6,10 +6,14 @@
 
 **Przedmiot:** Stronniczość oceny polityk adaptacyjnych przy brakach pomiaru zależnych od interwencji.
 
-- **Proponowany wynik główny:** Obciążenie estymatora wartości polityki i pokrycie przedziałów wobec prawdy symulacyjnej
+- **Proponowany wynik główny:** Wybrano częściową identyfikację przy MNAR: przedział [L,L+M] dla wyniku [0,1] przy spełnionych warunkach identyfikacji leczenia. IPW wyłącznie warunkowo przy MAR i positivity. Główny wynik: pokrycie prawdziwej wartości przedziałem z niepewnością próbkowania; szerokość pomocniczo. Python: cztery uzupełnienia dają granice 0,25 i 0,75.
 - **Zakres i odrębność:** Wkład metodologiczny dotyczy MNAR związanego z decyzją; nie ogólne kontrfaktyczne porównanie adaptacji XR.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AFFECT-P02`, `MSC-AFFECT-P06`, `MSC-AAL-P05`, `MSC-POLICY-P01`, `MSC-AR-P20`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano częściową identyfikację przy MNAR: przedział [L,L+M] dla wyniku [0,1] przy spełnionych warunkach identyfikacji leczenia. IPW wyłącznie warunkowo przy MAR i positivity. Główny wynik: pokrycie prawdziwej wartości przedziałem z niepewnością próbkowania; szerokość pomocniczo. Python: cztery uzupełnienia dają granice 0,25 i 0,75. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

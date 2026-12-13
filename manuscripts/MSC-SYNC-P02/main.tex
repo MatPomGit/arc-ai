@@ -5,27 +5,28 @@
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \title{Uncertain Android Camera Latency in Mobile Gaze-to-Game Alignment}
-\author{}
-\date{}
+\author{Scientific owner: Mateusz Pomianek}
+\date{Prospective draft 0.1.1, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Can explicit camera-latency uncertainty improve temporal attribution of gaze to 2D game events? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy and explicit stopping criteria. Results are unavailable; theoretical assumptions and data eligibility must be audited before study activation.
 \end{abstract}
 \section{Research problem}
-Can explicit camera-latency uncertainty improve temporal attribution of gaze to 2D game events? The research is framed around a verifiable computational property rather than a change of application context alone. Its technical originality remains a hypothesis requiring a targeted literature review.
+Can explicit camera-latency uncertainty improve temporal attribution of gaze to 2D game events? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
 \section{Hypotheses and anticipated contribution}
-H1 proposes that the candidate approach will improve the pre-specified primary outcome relative to a matched, non-trivial baseline. H2 proposes that the improvement, if observed, remains reliable under independent domains, fault conditions or held-out units. Neither hypothesis has been tested.
+H1: Condition-specific latency calibration reduces alignment MAE relative to a pooled constant offset when observable acquisition conditions have different latency distributions. H2: Report interval coverage and width on independent held-out traces; physical calibration requires a verified reference. Neither hypothesis has been tested.
 \section{Data, materials and eligibility}
 Hold out devices and sessions; compare constant offset, linear drift and confidence-aware alignment. Data licensing, annotations, task comparability and reproducible split definitions are preconditions. Where authentic data are unavailable, only clearly labelled synthetic experiments are appropriate; simulated outcomes must never be reported as human or clinical measurements.
 \section{Methods}
 Use reference LED/visual timing markers and controlled frame buffering to quantify exposure-to-timestamp latency. All model selection and calibration must use training-only data; evaluation must avoid overlap between participants, sessions, households and temporal blocks as appropriate. Fixed seeds, environment manifests and source identifiers are required for repeatability.
 \section{Evaluation protocol and statistics}
-The primary outcome is: Absolute timing error and coverage of uncertainty intervals for gaze-to-stimulus alignment.. Analyses must specify the estimand, comparator, independent unit, confidence interval procedure, failure criteria and sensitivity checks before running confirmatory evaluation. Report both average performance and challenging edge cases.
+Separate sensor exposure timestamp, readout, callback arrival, inference completion and display presentation. Android Camera2 SENSOR\_TIMESTAMP denotes first-row exposure start; timestamp-source compatibility must be established before comparing it with other clocks. A callback timestamp alone cannot identify acquisition latency. Use a pooled calibration median offset as the baseline; the candidate uses condition-specific calibration medians and empirical residual quantiles for prespecified observable camera mode and buffering state. If calibration strata are too sparse, pool them using a development-only rule. No point-prediction improvement is assumed if the correction reduces to the pooled median. Affine clock mapping is an ancillary prerequisite only when the timebase differs. Hold out complete sessions and devices as available, no test recalibration. Use a known optical reference marker with documented independent timebase for physical validation; without it only synthetic alignment can be evaluated. Compare constant offset and calibrated latency correction on identical synthetic reference times; report paired session MAE, interval coverage and width, and ambiguous assignments when uncertainty overlaps adjacent game events. No raw gaze or human acquisition; a marker is not a measurement of gaze accuracy. Avoid duplicating SYNC-P01: this study concerns variable acquisition/processing delay, not affine clock skew.
+The proposed primary endpoint is Calibrated latency correction minus constant-offset baseline, averaged per independent trace or session on identical externally referenced event times. Secondary endpoints: Empirical interval coverage and width, frame-drop fraction, gaze-event attribution ambiguity. The protocol is unfrozen and no evaluation is claimed.
 \section{Results}
 No empirical or simulated benchmark has yet been executed for this candidate publication. This section intentionally contains no numerical result, effect size, model comparison or inferred statistical significance.
 \section{Discussion and validity limits}
-IDEA\_HOLD: do not duplicate the same synchronization method proposed under MSC-SYNC-P01. A separate manuscript requires a distinct estimand and independently defendable novelty, not just a renamed application, sensor set or population.
+IDEA\_HOLD: do not duplicate the same synchronization method proposed under MSC-SYNC-P01. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set or population.
 \section{Conclusions}
-This is a pre-experimental concept manuscript. Research activation requires an evidence-backed novelty decision, a frozen study protocol and an approved data or simulation pathway.
+This is a pre-experimental concept manuscript. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol and an approved data or simulation pathway.
 \end{document}
