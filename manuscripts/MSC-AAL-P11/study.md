@@ -11,6 +11,10 @@
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P03`, `MSC-AAL-P05`, `MSC-POLICY-P01`, `MSC-AAL-P10`.
 
+## Warunkowa wykonalność T01
+
+Dwa równoprawdopodobne, nierozróżnialne dla metody stany z różnymi adresatami dają ryzyko błędnej atrybucji 1/2 wśród zaakceptowanych decyzji i c/2 na zdarzenie przy pokryciu c. Wstępny kierunek: wymuszona atrybucja, skalibrowany próg posterioru i deterministyczna abstencja przy wielu zgodnych adresatach. Anonimowa trajektoria nie jest tożsamością; alert ogólny pozostaje odrębny. Dowód i kontrola konstrukcyjna w main.tex oraz ROADMAP.md. Brak GO i danych rzeczywistych; protokół niezamrożony.
+
 ## Stanowisko badawcze
 
 **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
