@@ -21,7 +21,7 @@ E6: T05 PARTIAL, przygotowanie ACCEPT, [raport](analysis/T05-preparation.md), [r
 
 E6: T05 przygotowanie końcowe ACCEPT, [plan](analysis/T05-plan.md), [E5.6](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7660019282), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49026917390), SHA 7e06660dae07ab8087ac24821ff88aebc33ac546. 23/23 testów, E5-T05-02 zamknięta. T05 PARTIAL, benchmark NOT_RUN.
 
-Następne: decyzja właściciela o parametrach, wykonalności i GO; zamrożenie protokołu przed pilotażem. 8200+8200+20 par to propozycja, nie zatwierdzona liczebność.
+Następne: odbiór T05, zatwierdzenie wykonalności i GO; 8200+8200+20 par warunkowo, bez uruchomienia. Audyt 2026-12-13: [decyzja i kontrola](analysis/T05-plan.md).
 
 E6: T04 PASS (PR), [kod](analysis/precision.py), [CSV](analysis/precision.csv), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659526957), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49023568920), SHA d05faea4559889e191750a10ea35867f0c64970f. 9600 replikacji, 7/7 testów, 32/32 kontroli CSV. Rekomendacja 8200 par warunkowa, nie GO do badań.
 
