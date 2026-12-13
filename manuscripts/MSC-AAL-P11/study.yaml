@@ -6,7 +6,7 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Compatible-recipient abstention reduces incorrect named alerts at the prespecified coverage floor compared with forced attribution and calibrated threshold baselines.",
+      "statement": "At comparable named acceptance coverage, estimate whether compatible-recipient abstention reduces incorrect named alerts relative to a simple estimated-posterior threshold; no universal superiority is predicted over a true-posterior oracle.",
       "status": "proposed"
     },
     {
@@ -23,21 +23,21 @@
   },
   "outcomes": {
     "primary": {
-      "name": "Incorrect named alerts per planned event at constrained attribution coverage",
+      "name": "Incorrect named alerts per planned eligible event at matched named acceptance coverage",
       "unit": "proportion",
-      "definition": "Number of incorrectly personalized alerts divided by all planned eligible events; require a prespecified minimum correct named-attribution coverage. Report generic alerts separately."
+      "definition": "Wrong named alerts divided by all planned eligible events. Named acceptance coverage counts all named alerts divided by all eligible events, correct coverage counts correct named alerts divided by all eligible events, and conditional risk divides wrong named alerts by named alerts (undefined at zero coverage)."
     },
     "secondary": [
       {
         "name": "Secondary evaluation",
         "unit": null,
-        "definition": "Named coverage, selective conditional error, correct activity classification, ambiguity class frequency"
+        "definition": "Correct named coverage, selective conditional error, correct activity classification, ambiguity class frequency; generic alerts separately."
       }
     ]
   },
   "analysis": {
     "methods": [
-      "Compare forced attribution, a calibrated posterior threshold and explicit compatible-recipient abstention. For two equiprobable latent states with identical full observations and different recipients, error per event equals half the named-attribution coverage. Use independent household splits, fixed development-only thresholds and paired household intervals where independent homes exist. Anonymous track IDs do not establish named identity. No physical deployment, real-data claim or activation."
+      "Compare forced attribution, a calibrated posterior threshold and explicit compatible-recipient abstention. For two equiprobable latent states with identical full observations and different recipients, error per event equals half the named-attribution coverage. Use independent household splits, fixed development-only thresholds and paired household intervals where independent homes exist. Anonymous track IDs do not establish named identity. No physical deployment, real-data claim or activation. Freeze a minimum named acceptance coverage, target and tolerance on development households. Calibrate comparators without test labels; if achieved coverage is below the minimum or outside the matching tolerance, report the rates without a matched-coverage superiority claim. Forced attribution is a full-coverage reference only. For equal wrong-recipient losses, the true-posterior argmax with acceptance of the highest maximum posterior probabilities minimizes conditional error at fixed acceptance coverage (randomize ties independently of truth). The estimated-posterior threshold may be imperfect; compare empirically without asserting universal improvement. Restrict personalized outputs in the two-state fixture to A or B."
     ],
     "validation": "Independent finite analytical fixtures and disjoint development/test layouts; no human acquisition."
   },

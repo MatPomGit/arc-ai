@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P10: Minimalny zestaw sensorów
 
-Wersja 0.1.3, 2026-12-13. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.4, 2026-12-13. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -24,3 +24,5 @@ Baza: [exact SHA 6f3c4b2ba278e3f288a481fee9af01f47e1cf26f](https://github.com/Ma
 Dla skończonych deterministycznych śladów, znanej awarii typu erasure i każdej pary śladów różnych klas minimalny zestaw musi zawierać co najmniej dwa sensory rozróżniające tę parę. Jest to konieczne i wystarczające dla jednoznaczności po dowolnym pojedynczym usunięciu sensora. Przyjęty kierunek: wyczerpujące przeszukiwanie małych instancji jako orakl, prosty zachłanny multicover jako komparator; MILP dopiero jeśli rozmiar wymaga. Nie stosować głębokiego uczenia do dowodzenia identyfikowalności. Warunek nie obejmuje niewykrytego błędnego pomiaru ani niepełnej przestrzeni dopuszczalnych śladów.
 
 Kontrola konstrukcyjna wykonana w Pythonie (itertools, bez danych empirycznych): cztery sygnatury 000, 011, 101, 110; sześć par i osiem podzbiorów trzech sensorów. Porównano dla każdego podzbioru warunek co najmniej dwóch różnic z jawnym usunięciem każdego sensora oraz przypadkiem bez awarii; zgodność 8/8, jedyne rozwiązanie wykonalne to wszystkie trzy sensory. To kontrola przykładu matematycznego, nie benchmark ADL ani potwierdzenie generalizacji. Dla dowolnej pary z mniej niż dwiema różnicami w pełnym zestawie instancja jest niewykonalna. Brak danych i licencji oraz pełnego przeglądu pozostaje do weryfikacji. T01 PARTIAL; bez GO, aktywacji i zmian estymandu przed odbiorem.
+
+E4.0 (PR #89, E3-89-01): ujednolicono hipotezy, znaną pojedynczą erasure i minimalną wykonalną liczbę sensorów w main.tex oraz study.md z istniejącym study.yaml. Dowód i kontrola konstrukcyjna zachowane; T01 PARTIAL, brak aktywacji.
