@@ -7,7 +7,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 **Publication track P06.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P06-adaptive-game.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
-Open game, quality-gated difficulty control, N=1 randomised cross-over; physiological inference optional, fallback to behavioral sensors.
+Current prospective first phase (2026-12-13): synthetic quality-gated control; the historical N-of-1 crossover tasks below are preserved as a conditional, unactivated human alternative, not current authorization. No human recruitment; any new cohort requires a separately approved precision design and participant count rounded to 20.
 
 ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
 - [ ] JRA-1: Build game baseline and pre-defined game performance metrics
