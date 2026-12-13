@@ -6,10 +6,14 @@
 
 **Przedmiot:** Czasowo-przyczynowa proweniencja decyzji agentów przy asynchronicznych zdarzeniach AAL i HRI.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Wybrano atomowe sprawdzenie wersji zasobów wraz z wykonaniem, epokę restartu i niezależny orakl zmian stanu. Wynik główny: niewykryte zatwierdzenia nieaktualnych przesłanek na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Komparator transakcyjny obowiązkowy; odrębność od wieku telemetrii SYNC-P03.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-SYNC-P01`, `MSC-AAL-P04`, `MSC-HRI-P07`, `MSC-POLICY-P01`.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano atomowe sprawdzenie wersji zasobów wraz z wykonaniem, epokę restartu i niezależny orakl zmian stanu. Wynik główny: niewykryte zatwierdzenia nieaktualnych przesłanek na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Komparator transakcyjny obowiązkowy; odrębność od wieku telemetrii SYNC-P03. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

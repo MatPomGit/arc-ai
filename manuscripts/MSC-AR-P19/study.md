@@ -6,10 +6,14 @@
 
 **Przedmiot:** Międzykulturowy transfer modeli afektu Polska–Sri Lanka.
 
-- **Proponowany wynik główny:** Nie określono dotychczas w rejestrze. Należy zdefiniować estymand, miarę i jednostkę analizy przed akwizycją.
+- **Proponowany wynik główny:** Wybrano dwukierunkowy transfer ridge ze sparowaną różnicą MSE na tych samych uczestnikach domeny docelowej wobec modelu uczonego lokalnie. Brak równoważności konstruktu lub danych obu krajów oznacza NOT_ESTIMABLE; nie przypisywać różnic przyczynowo kulturze. Nowa rekrutacja wyłącznie po odrębnej zgodzie.
 - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Wybrano dwukierunkowy transfer ridge ze sparowaną różnicą MSE na tych samych uczestnikach domeny docelowej wobec modelu uczonego lokalnie. Brak równoważności konstruktu lub danych obu krajów oznacza NOT_ESTIMABLE; nie przypisywać różnic przyczynowo kulturze. Nowa rekrutacja wyłącznie po odrębnej zgodzie. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 

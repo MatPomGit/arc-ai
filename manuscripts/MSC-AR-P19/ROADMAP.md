@@ -7,7 +7,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć równoważność konstruktu i dostęp do danych obu domen. | brak | NOT_RUN |
+| T01 | Rozstrzygnąć równoważność konstruktu i dostęp do danych obu domen. | brak | PARTIAL |
 | T02 | Uzgodnić harmonizację etykiet i kierunki transferu; protokół. | T01 GO | BLOCKED |
 | T03 | Przygotować adapter danych i kontrolę rozłączności osób; testy. | T02 | BLOCKED |
 | T04 | Sprawdzić pokrycie klas i porównywalność bodźców; raport. | T03 | BLOCKED |
@@ -16,3 +16,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
 Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+Baza 75c158ba7ceb295286144bc74fb063cdcc350c5d. Wybrano dwukierunkowy transfer ridge ze sparowaną różnicą MSE na tych samych uczestnikach domeny docelowej wobec modelu uczonego lokalnie. Brak równoważności konstruktu lub danych obu krajów oznacza NOT_ESTIMABLE; nie przypisywać różnic przyczynowo kulturze. Nowa rekrutacja wyłącznie po odrębnej zgodzie. Punkt odniesienia: Putnick and Bornstein (2016), https://pubmed.ncbi.nlm.nih.gov/27942093/. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
