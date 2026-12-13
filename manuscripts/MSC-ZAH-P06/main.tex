@@ -9,7 +9,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Predicting Social Uncanniness from Appearance, Motion and Contextual Expectation}
 \author{Mateusz Pomianek}
-\date{Concept manuscript 0.1.0, 21 November 2026}
+\date{Concept manuscript 0.1.1, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -36,6 +36,9 @@ The candidate primary endpoint is held-out root mean squared error of observer e
 Model comparisons will use paired test predictions on the same independent blocks, with confidence intervals produced by resampling complete source-person or scenario units rather than individual frames. A hierarchical baseline will account for observer and stimulus variance. Report performance by avatar realism and social-context strata, including error concentration in rare combinations. A sensitivity analysis will assess whether results survive alternative definitions of naturalness and exclusion of low-quality retargeted sequences.
 \section{Ablations and falsification}
 Remove contextual features, movement descriptors and interaction terms separately. Compare against a correctly trained mixed-effects baseline to determine whether apparent gains are attributable simply to extra parameters. Evaluate generalization when no source individual, avatar appearance or contextual scenario from the test set was seen during model selection. If a more complex model does not outperform the strongest baseline with acceptable uncertainty, the hypothesis of incremental computational contribution is not supported.
+\subsection{Prospective model and inference decision}
+Use ridge regression with standardized appearance, motion, absolute mismatch, their interaction and prespecified context indicators. Compare appearance-only ridge as primary, motion-only, mismatch and appearance-motion interaction as secondary; a mixed-effects baseline may model observer variability but integrate unseen observer effects rather than estimate them from test labels. If perceived realism or naturalness are observer ratings, use independent calibration ratings or training-only stimulus annotations, never the same held-out observer's ratings as predictive features unless prospectively available and explicitly part of the task. Hold out connected groups sharing source person, avatar identity, clip or scenario family; if the design yields one connected component, strict joint generalization is not estimable and use separately named held-out axes only after approval. Use paired equal-block RMSE and block bootstrap only for independent blocks; if observers cross blocks use multiway resampling or report descriptive intervals. Select one aggregation rule and minimum useful improvement before freeze. No new recordings or participant recruitment; obtain approved anonymized ratings from the canonical studies only.
+Regularized appearance-motion-context model minus appearance-only ridge; equally weighted block-level RMSE for the same held-out observer ratings or prespecified stimulus aggregates.
 \section{Results}
 No empirical results are available for this concept manuscript. No measured accuracy, benchmark ranking, confidence interval or calibrated predictive uncertainty is claimed. Any future results will be linked to the verified data manifest, exact input partitions, code revision and formal analysis plan.
 \section{Limitations and ethics}

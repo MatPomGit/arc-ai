@@ -6,10 +6,14 @@
 
 **Przedmiot:** Model obliczeniowy niesamowitości z uwzględnieniem wyglądu ruchu i przewidywań społecznych.
 
-- **Proponowany wynik główny:** Trafność prognozy na niewidzianych osobach postaciach i scenariuszach
+- **Proponowany wynik główny:** Zachowano RMSE, wybrano ridge z jawnie zdefiniowanymi interakcjami i komparatorem appearance-only. Cechy percepcyjne nie mogą pochodzić z tych samych ocen testowego obserwatora bez jawnej dostępności predykcyjnej. Podział przez niezależne bloki źródło–awatar–klip–scenariusz; jedna składowa oznacza brak możliwości pełnej walidacji. Dane wyłącznie z zatwierdzonych ZAH-P02–P04.
 - **Zakres i odrębność:** Uogólnienie predykcyjne; nie powtarzać analiz opisowych P02–P04
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+Zachowano RMSE, wybrano ridge z jawnie zdefiniowanymi interakcjami i komparatorem appearance-only. Cechy percepcyjne nie mogą pochodzić z tych samych ocen testowego obserwatora bez jawnej dostępności predykcyjnej. Podział przez niezależne bloki źródło–awatar–klip–scenariusz; jedna składowa oznacza brak możliwości pełnej walidacji. Dane wyłącznie z zatwierdzonych ZAH-P02–P04. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
 
 ## Stanowisko badawcze
 
