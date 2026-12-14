@@ -13,7 +13,7 @@
 
 ## Warunkowa wykonalność T01
 
-Dla skończonych śladów deterministycznych po znanej pojedynczej awarii wymagane są co najmniej dwa sensory odróżniające każdą parę śladów różnych klas. Minimalizacja jest wariantem multicover; nie stanowi sama w sobie nowości. Preferowane: wyczerpujący orakl małych instancji oraz algorytm zachłanny, bez modelu neuronowego. Dowód, przykład kontrolny i źródła w main.tex oraz ROADMAP.md. Brak GO i danych rzeczywistych; protokół niezamrożony.
+Dla skończonych śladów deterministycznych po znanej pojedynczej awarii wymagane są co najmniej dwa sensory odróżniające każdą parę śladów różnych klas. Minimalizacja jest wariantem multicover; nie stanowi sama w sobie nowości. Preferowane: wyczerpujący orakl małych instancji oraz algorytm zachłanny, bez modelu neuronowego. Dowód, przykład kontrolny i źródła w main.tex oraz ROADMAP.md. Ocena T01 (14.12.2026): rekomendacja warunkowego GO dla odrębnej pracy metodologicznej na skończonych instancjach, bez aktywacji badań. Walidacja zewnętrzna pozostaje warunkowa; metadane CASAS v1 (DOI 10.5281/zenodo.16343844) wskazują licencję CC BY 4.0, 49 gospodarstw i oryginalne identyfikatory sensorów, ale nie potwierdzają kwalifikacji śladów ani zgód. Nie pobierano danych. Protokół niezamrożony. Szczegóły oceny w ROADMAP.md i main.tex.
 
 ## Stanowisko badawcze
 
