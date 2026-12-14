@@ -6,14 +6,25 @@
 
 **Przedmiot:** Czasowo-przyczynowa proweniencja decyzji agentów przy asynchronicznych zdarzeniach AAL i HRI.
 
-- **Proponowany wynik główny:** Wybrano atomowe sprawdzenie wersji zasobów wraz z wykonaniem, epokę restartu i niezależny orakl zmian stanu. Wynik główny: niewykryte zatwierdzenia nieaktualnych przesłanek na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Komparator transakcyjny obowiązkowy; odrębność od wieku telemetrii SYNC-P03.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Proponowany wynik główny:** interakcja polityki walidacji (z identyfikatorem inkarnacji lub bez) z restartem i utratą obserwacji, zgodnie z formalnym estymandem w [study.yaml](study.yaml).
+- **Zakres i odrębność:** replikacja koncepcyjna i rozszerzenie porównawcze zaakceptowane metodologicznie w T01; bez twierdzenia o nowym mechanizmie.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-SYNC-P01`, `MSC-AAL-P04`, `MSC-HRI-P07`, `MSC-POLICY-P01`.
 
 ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
 
 Wybrano atomowe sprawdzenie wersji zasobów wraz z wykonaniem, epokę restartu i niezależny orakl zmian stanu. Wynik główny: niewykryte zatwierdzenia nieaktualnych przesłanek na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Komparator transakcyjny obowiązkowy; odrębność od wieku telemetrii SYNC-P03. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+
+## Protokół T02 (projekt, 2026-12-14)
+
+Formalne definicje, estymand i status dowodów: [study.yaml](study.yaml), źródło kanoniczne parametrów. Jedna niezależna konfiguracja bazowa daje cztery sparowane komórki restart × utrata obserwacji oraz wszystkie polityki. Utrata dotyczy dostarczenia obserwacji, nie wykonania autorytatywnego zapisu. Restart producenta nie przywraca stanu świata i nie usuwa trwałego rejestru wykonanych operacji. Na etapie check przesłanka jest prawdziwa, a migawka spójna. Wspólny filtr otrzymanego jawnego unieważnienia, brak ponownego planowania i jeden zaplanowany moment efektu ograniczają dodatkowe czynniki.
+
+Nieaktualna przesłanka: pełny predykat decyzji jest fałszywy bezpośrednio przed linearyzacją rzeczywistego efektu. Sama utrata obserwacji, wiek, zmiana wersji i niepewność nie oznaczają fałszu. Orakl rekonstruuje stan z niezależnego harmonogramu zapisów i rejestru rzeczywistych efektów, bez użycia tokenów, kodów zwrotnych ani logów polityki. W głównej analizie brak efektu daje zero błędu nieaktualności, lecz nie daje poprawnego wykonania. Podwójne i niewłaściwe efekty są osobnymi błędami.
+
+Porównanie główne: atomowe V (numer lokalny) i E (inkarnacja oraz numer). Kontrola czasowa T, pełny predykat P i niezależna referencja szeregowalna S są komparatorami pomocniczymi. Wszystkie mają tę samą granicę efektu, rejestr ID operacji, wspólny filtr i horyzont. Niezależnie od dostarczenia obserwacji zapis zmienia numer autorytatywnego tokenu; restart może go użyć ponownie. Własności poprawności referencji będą sprawdzane, nie zakładane.
+
+Wynik główny to sparowana różnica różnic D11-D10-D01+D00, gdzie D jest różnicą ryzyka E-V. Ujemny wynik odpowiada hipotezie interakcji. Poprawne wykonanie liczymy wśród okazji kwalifikowalnych niezależnie od polityki (predykat prawdziwy przy zaplanowanym efekcie); projektowy próg 95% w każdej komórce dla obu głównych polityk jest kryterium inżynierskim, nie klinicznym. Brak kwalifikowalnych okazji nie daje PASS. Dla pełnej enumeracji raportować dokładne średnie w skończonym zbiorze, bez sztucznych p-value lub przedziałów ufności. Wagi rodzin i manifest ustalić przed oceną, po walidacji adaptera. T03 i T04 mogą dotyczyć wyłącznie przygotowania i testów technicznych; nie uruchamiać badania. Protokół pozostaje niezamrożony.
 
 ## Stanowisko badawcze
 
