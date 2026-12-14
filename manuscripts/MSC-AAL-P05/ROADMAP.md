@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P05: Uczenie rutyn ADL
 
-Wersja 0.1.2, 2026-12-01. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.3, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21); [dane #19](https://github.com/MatPomGit/arc-ai/issues/19) tylko w zakresie stosowalnych wspólnych mechanizmów, nie jako dowód dostępu do danych tej pracy. Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -15,8 +15,13 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T06 | Ocenić wrażliwość na błędną detekcję dryfu i zapominanie; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T01 (pozostała kwalifikacja ścieżki danych i właściwa decyzja o aktywacji). Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
 Baza 03f1862a31e4dba9857a7e381e555a918085cb85. Wybrano chronologiczne test-before-train, regresję logistyczną i ograniczony bufor replay. Wynik główny: błąd zbalansowany po zmianie rutyny przy równym budżecie etykiet; zapominanie kontrolowane odrębnym progiem. Awarię czujnika i rzeczywisty dryf generować niezależnie. Punkt odniesienia: Gama et al. (2014), https://researchportal.ip-paris.fr/en/publications/a-survey-on-concept-drift-adaptation/ Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+
+## Odbiór częściowy T01 (2026-12-14)
+
+Baza: 92ac0687fb837130c5a729d1232c115d4d6f265f. Kryterium odrębności od P03 i POLICY-P02 rozstrzygnięto pozytywnie dla ograniczonego wkładu porównawczego; porównano literaturę Gama (2014), Chua (2022), Hiremath i Plötz (2024). Dowód: [study.md](study.md), [main.tex](main.tex), [references.bib](references.bib) w tym samym zapisie. Wstępna kwalifikacja CASAS: DOI 10.5281/zenodo.15708568, CC BY 4.0 według NLM; kompletność i niezależność etykiet zmian/awarii niepotwierdzone. Nie pobierano danych. Preferowana jest ścieżka wyłącznie syntetyczna po właściwej zgodzie; nie wymaga ona empirycznej kwalifikacji CASAS, ale nie jest zatwierdzonym eksperymentem. T01 pozostaje PARTIAL ze względu na brak potwierdzonej ścieżki realizacji i GO dla aktywacji. T02 i dalsze zadania odroczone zgodnie z zależnościami; nie zmieniono concept/deferred.
