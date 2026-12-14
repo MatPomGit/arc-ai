@@ -37,3 +37,7 @@ Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytori�
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
 
 Porównanie przy zamrożonym minimalnym pokryciu akceptacją, celu i tolerancji; przy niespełnieniu warunku brak wniosku o przewadze. Przy równych kosztach błędu próg prawdziwego posterioru jest optymalny przy ustalonym pokryciu; nie zakłada się uniwersalnej przewagi nad nim. Wymuszona atrybucja jest punktem odniesienia pełnego pokrycia.
+
+## Kwalifikacja T01 (2026-12-14)
+
+Warunkowo rekomendowany syntetyczny benchmark rozłącznych układów z niezależnym wzorcem prawdy. Dane rzeczywiste nie są warunkiem wstępnej oceny metody, lecz są konieczne do wniosków o generalizacji empirycznej. Kwalifikację źródeł i ograniczenia licencji/etykiet zapisano w ROADMAP.md. Zdarzenia wspólne bez jednoznacznego adresata należy wyłączyć z głównego estymandu według zamrożonej reguły niezależnej od predykcji. Nie utożsamiać roli scenariuszowej ani anonimowej trajektorii z kotwicą tożsamości. Nie aktywowano badania.
