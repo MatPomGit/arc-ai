@@ -6,40 +6,37 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "The source-calibrated cost-aware rule has lower normalized expected decision loss than a fixed threshold under prespecified held-out domain cost ratios.",
-      "status": "proposed"
-    },
-    {
-      "id": "H2",
-      "statement": "Report each of the three named domains, coverage and oracle regret separately.",
+      "statement": "The cost-adaptive rule has lower normalized expected decision loss than a source-tuned fixed threshold, averaged equally across three fixed held-out domains, three cost ratios and three posterior shifts.",
       "status": "proposed"
     }
   ],
   "design": {
     "type": "prospective paired benchmark; conditional feasibility",
-    "unit_of_analysis": "independent paired scenario replicate within each fixed domain",
-    "population": "three prespecified synthetic domains and cost settings",
+    "unit_of_analysis": "independent target scenario family paired across policies and nine cost/shift cells within a fixed domain",
+    "population": "three authored synthetic score mechanisms (XR max, AAL binomial agreement, HRI product)",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
       "name": "Paired normalized expected decision loss difference",
       "unit": "normalized cost",
-      "definition": "Cost-aware rule minus fixed threshold at the same prespecified domain costs; equal weight of the three named domains, with per-domain contrasts reported."
+      "definition": "Mean adaptive minus fixed expected loss a(1-q)+(1-a)r, averaged over nine cells within family, families within each domain, then equally across three domains; negative is favorable."
     },
     "secondary": [
       {
         "name": "Secondary evaluation",
         "unit": null,
-        "definition": "Coverage, harmful action rate, calibration and regret versus domain-specific oracle"
+        "definition": "Per-domain and per-cell paired differences, action coverage, expected incorrect-action rate, posterior absolute error, oracle regret (descriptive)."
       }
     ]
   },
   "analysis": {
     "methods": [
-      "Use a calibrated probability of correct action and a deterministic Bayes decision rule. If correct action costs zero, incorrect action costs C_E and abstention costs C_R with 0 <= C_R <= C_E and C_E > 0, act only when p > 1-C_R/C_E; resolve ties by abstention. For asymmetric losses use the minimum posterior expected cost over admissible actions and abstention. Normalize by each scenario's prespecified positive maximum cost before aggregation; fix cost ratios and scenario weights before evaluation. Compare a fixed threshold tuned on development domains and a source-calibrated probability plus target cost ratio, with per-domain oracle as a ceiling. Hold out each of the three named domains in turn, with disjoint calibration/test seeds; no target labels tune the transferred rule. Report paired independent scenario differences within each fixed domain and equal domain-weighted summaries; do not treat three domains as a random population of environments. A four-point analytical Python fixture with C_E=1 and C_R=0.2 confirmed the threshold 0.8; this is a rule check, not a transfer result. Distinct from AAL-P04 policy safety and AAL-P11 identity nonidentifiability."
+      "Synthetic score s: XR 0.05+0.9*max(U1,U2); AAL (K+1)/6 with K|U~Binomial(4,U); HRI 0.05+0.9*U1*U2. Source Y|s~Bernoulli(s); target q=logistic(logit(s)+delta), delta=-ln(2),0,ln(2). U independent uniform(0,1).",
+      "Normalize by C_E>0; r=C_R/C_E in {0.1,0.3,0.5}; action iff p>threshold; ties abstain. Fit logistic calibration on logit(s) using two source domains equally weighted, mean logistic loss plus 0.0001 squared norm of both coefficients. Fixed threshold tuned on separate source split over 0:0.01:1, equal domain and cost weights, ties largest threshold. Adaptive threshold 1-r. Oracle uses q only for evaluation.",
+      "Regret bound E|p-q|. Paired expected loss uses q, no sampled target labels. For n independent target families per domain, conditional on frozen source rules, two-sided 95% Hoeffding half-width sqrt(2*ln(40)/(3*n)); evidence of benefit only when upper endpoint <0. T04 determines source and target counts, precision and manifest before test; conditional interval excludes source-training variability."
     ],
-    "validation": "Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition."
+    "validation": "Separate family IDs and random streams for source calibration, source threshold selection and target evaluation, also across folds. No target q/labels/shift for tuning. Invalid generator or calibration invalidates run; no outcome-based exclusions. No human acquisition; protocol unfrozen; T05 needs authorization."
   },
   "evidence": {
     "empirical_results": "not_available",
