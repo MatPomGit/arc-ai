@@ -22,7 +22,7 @@ Unimodal/naive vs quality-gated fusion, missingness/delay ablations, calibration
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: NOT_VERIFIED (częściowy postęp 2026-12-14). Dowody: [przegląd wkładu](results/P02-evidence.md), [audyt parowania](results/P02-pairing-audit.md), commit `41ebd94258a663a38ab03453168fb580c678187c`. AFFEC jest preferowanym kandydatem; licencja deklarowana w publicznym rekordzie, faktyczne zegary i kwalifikacja par pozostają niepotwierdzone. G0 niezaliczone. Następne: nieosobowy słownik zdarzeń i dokumentacja zegarów AFFEC; nie rozpoczynać M1 przed potwierdzeniem G0 i zależności #19/#20.
 
 ### Paper milestone P02-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
@@ -32,9 +32,9 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 **Objective:** Prove feasibility of synchronized, licensed multimodal labels.
 
 ### Concrete tasks (each checkbox is an independent JRA work unit)
-- [ ] Review 2022–2026 fusion/uncertainty/selective-prediction literature
+- [x] Review 2022–2026 fusion/uncertainty/selective-prediction literature
 - [ ] Verify accessible paired streams (EEG+video or equivalent), actual sample clocks and aligned target annotations
-- [ ] Assess alternatives if AMIGOS/MAHNOB-HCI modalities are unavailable
+- [x] Assess alternatives if AMIGOS/MAHNOB-HCI modalities are unavailable
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
 ### Deliverable
