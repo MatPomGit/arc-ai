@@ -1,0 +1,36 @@
+# P03-M0: dowody wykonalności i operacjonalizacja
+
+Data: 2026-12-14. Wersja 0.1.0. Właściciel naukowy: Mateusz Pomianek.
+Baza: 92ac0687fb837130c5a729d1232c115d4d6f265f. Zakres: wyłącznie MSC-AFFECT-P03. Przegląd ukierunkowany, nie systematyczny. Odczyt publicznych opisów i metadanych, bez pobierania danych uczestników i bez uruchamiania benchmarku. Decyzje z study.md i study.yaml z 13.12 zachowano.
+
+## Dowody literaturowe
+
+| Źródło (odnośnik) | Ustalenie | Implikacja dla P03 |
+| --- | --- | --- |
+| Gama i in. (2014), A survey on concept drift adaptation, https://doi.org/10.1145/2523813 | Przegląd adaptacji i ewaluacji zmian relacji wejście–cel w czasie. | Detektor przesunięcia rozkładu cech nie dowodzi zmiany warunkowego rozkładu etykiet. Rejestruj alarmy jako wskaźnik, nie diagnozę dryfu. |
+| Calamia, Markon i Tranel (2012), https://doi.org/10.1080/13854046.2012.680913 | Metaanaliza efektów praktyki w powtarzanych pomiarach neuropsychologicznych; zależność od odstępu i rodzaju testu. | Poprawa RT lub dokładności nie jest automatycznie spadkiem obciążenia. Raportuj numer sesji, kolejność i warunek. |
+| Hinss i in. (2023), https://doi.org/10.1038/s41597-022-01898-y | COG-BCI: 29 osób, trzy sesje w odstępach tygodniowych, cztery zadania. Autorzy opisują subiektywną skalę RSME, zachowanie i fizjologię. W n-back odnotowano zmiany RT i samooceny między sesjami. | Najlepszy z rozpoznanych kandydatów do ograniczonej analizy podłużnej bez EEG; konieczne potwierdzenie zgodności rekordów behawioralnych i RSME. |
+| Retrospective on the First Passive Brain-Computer Interface Competition on Cross-Session Workload Estimation, https://pmc.ncbi.nlm.nih.gov/articles/PMC10790860/ | Istnieją benchmarki adaptacji między sesjami w obrębie osoby, oparte na EEG i MATB-II. | Nie deklarować pierwszego podejścia do adaptacji międzysesyjnej. Wkład: kontrolowane porównanie regresji na obserwowalnym proxy przy jednakowym koszcie etykiet i bez EEG. |
+| Oppelt i in. (2023), ADABase, https://doi.org/10.3390/s23010340; dokumentacja ADABase/REVELIO https://adabase-dataset.github.io/docs/cognitive-load-dataset-documentation.html | Dane o obciążeniu obejmują samooceny NASA-TLX, wyniki zadań i sygnały; strona projektu deklaruje 96 sesji od 83 osób w obu kohortach. | Niewielka liczba powtórzeń względem liczby osób i zmiana domeny ograniczają porównanie wielodniowego dryfu; rezerwa, nie pierwszy benchmark. |
+
+Zakres wkładu: replikowalne porównanie prostych strategii aktualizacji na obserwowanej samoocenie obciążenia w kolejnych sesjach, z analizą kosztu etykiet. Nie ustalono bezwzględnej nowości ani przewagi proponowanej metody. Przegląd wymaga rozszerzenia o bezpośrednio porównywalne metody aktywnej rekalibracji.
+
+## Kwalifikacja danych
+
+- COG-BCI, rekord https://zenodo.org/records/7413650 (wersja do przypięcia po weryfikacji metadanych). Artykuł opisuje behawioralne tabele n-back oraz wyniki subiektywne. Kandydat priorytetowy. Licencja pełnego rekordu, pliki, klucze łączenia, rozdzielczość samooceny, chronologia bloków i rzeczywista kompletność: NOT_VERIFIED. Nie przenosić licencji z innego podzbioru lub publikacji na całe dane. Nie czytać surowego EEG ani danych identyfikowalnych. Weryfikować wyłącznie schematy, metadane i dozwolone niesensytywne pochodne.
+- Neuroergonomics 2021: https://zenodo.org/records/5055046. Benchmark EEG adaptacji MATB-II, nie jest dowodem dostępności odpowiednich cech behawioralnych ani ciągłej samooceny. Nie wybierać zamiast COG-BCI bez potwierdzenia tych pól.
+- ADABase/REVELIO: https://adabase-dataset.github.io/ oraz https://revelio-dataset.github.io/. Dokumentacja ogranicza użycie do badań akademickich niekomercyjnych zgodnie z licencją rekordu. Liczba powtarzanych dni tej samej osoby w jednej domenie i warunki dostępu do plików: NOT_VERIFIED. Nie mieszać domen ani traktować różnych osób jako powtórzeń.
+
+## Decyzja o operacjonalizacji
+
+Pierwszy wybór dla ścieżki wtórnej: n-back w COG-BCI, samoocena wysiłku RSME na poziomie odpowiadającego bloku (jeżeli potwierdzi się schemat), cechy z zachowania: mediana RT poprawnych odpowiedzi oraz odsetek poprawnych odpowiedzi. Jedna obserwacja na jednostkę, do której przypisano samoocenę; nie powielać etykiety na próby ani okna. Predykcja po zakończeniu bloku, przed ujawnieniem RSME; to estymacja retrospektywnego wysiłku bez korzystania z bieżącej etykiety, nie prognoza przed wykonaniem zadania. Warunek n-back jest zmienną eksperymentalną, a nie etykietą ani prawdą o stanie latentnym. RSME jest deklarowanym wysiłkiem, RT i poprawność są miarami wykonania. Numer sesji oraz kolejność/warunek służą raportowaniu efektu praktyki i analizie wrażliwości; nie interpretować związku przyczynowo. Zachować jedną skalę w MAE. Jeżeli RSME nie można jednoznacznie przypisać do zachowania, nie zastępować go arbitralnie trudnością zadania ani tworzyć etykiet syntetycznych.
+
+Minimalny wariant bez EEG dla historycznej ścieżki lokalnej: lokalny rejestr zdarzeń odpowiedzi klawiaturą/myszą z monotonicznym zegarem i deklaracja RSME po bloku; webcam/Leap tylko jako opcjonalna pochodna bez retencji obrazu, po weryfikacji praw i synchronizacji (#18, #20). Nie potrzebuje Muse ani Tobii. To decyzja projektowa, nie potwierdzenie gotowości sprzętu, zgoda na pomiar lub zastąpienie obecnego projektu próby. Ścieżka lokalna N=1–3 ma charakter historycznej koncepcji; obowiązuje odrębny zatwierdzony projekt dla nowego badania (study.yaml).
+
+## Minimalna walidacja do zamrożenia w M1
+
+Zachować ridge, prosty alarm przesunięcia rozkładu cech oraz baselines frozen i periodic. Identyczny budżet maksymalny i dostępność etykiet, porównanie także faktycznej liczby wykorzystanych etykiet. Każda predykcja musi poprzedzać dostęp do etykiety; aktualizacja dopiero po jej ujawnieniu. Testy rozdzielone sesjami, skalowanie wyłącznie na przeszłości, bez doboru hiperparametrów z sesji testowej. Różnica participant-mean MAE zgodna ze study.yaml; średnie po osobach, a nie po próbach. Trzy sesje wystarczają co najwyżej do ograniczonego porównania wczesnej adaptacji; nie uzasadniają szacowania długotrwałego odzyskiwania po wielu zmianach, optymalizacji progów na danych testowych ani rozstrzygania efektu praktyki niezależnie od czasu. Z góry sprawdzić, czy liczba chronologicznych bloków umożliwia realnie różne polityki aktualizacji i identyczny budżet; jeśli nie, zawęzić wniosek lub odrzucić korpus.
+
+## Stan zgód i dowodów
+
+Decyzja warunkowa: wykonalność bez EEG jest uzasadniona na poziomie projektu, COG-BCI jest kandydatem, nie kwalifikowanym korpusem. Brak zgody na nową akwizycję, rekrutację, zakup, publikację i wykonanie benchmarku. #18/#19/#20/#21 pozostają otwarte. Zgoda źródłowa uczestników COG-BCI na dystrybucję według publikacji nie zastępuje licencji rekordu ani instytucjonalnego rozstrzygnięcia dla wtórnego użycia. G0: częściowe dowody, prawa/schemat niepotwierdzone. G1: protokół niezamrożony. G2–G4: NOT_RUN (brak benchmarku, wyników, odbioru publikacyjnego). Nie zamykać M0 na podstawie tego raportu. Następny krok: odczyt publicznego dokumentu formatu i licencji dokładnej wersji, potwierdzenie liczby bloków RSME, sprawdzenie uprawnień, następnie minimalne testy kontraktu na jawnie syntetycznych rekordach.
