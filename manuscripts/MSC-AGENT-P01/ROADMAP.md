@@ -1,6 +1,6 @@
 # Roadmap: MSC-AGENT-P01: Proweniencja decyzji
 
-Wersja 0.1.3, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.4, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -8,7 +8,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
 | T01 | Rozstrzygnąć nowość względem TOCTOU, transakcji i SYNC-P03. | brak | GO |
-| T02 | Uzgodnić definicję nieaktualnej przesłanki i orakla; protokół. | T01 GO | PLANNED |
+| T02 | Uzgodnić definicję nieaktualnej przesłanki i orakla; protokół. | T01 GO | PARTIAL |
 | T03 | Przygotować adapter replay współbieżności i testy restartów; bez fizycznego wdrożenia. | T02 | BLOCKED |
 | T04 | Sprawdzić kontrprzykłady i równoważność semantyki komparatorów; raport. | T03 | BLOCKED |
 | T05 | Uruchomić zamrożone rodziny zdarzeń; manifest. | T04 GO i wymagane zgody | BLOCKED |
@@ -46,4 +46,8 @@ Decyzja T01: wykonalność techniczna proponowanej ścieżki syntetycznej warunk
 
 Dowód: [Related work i bibliografia, exact SHA](https://github.com/MatPomGit/arc-ai/tree/0acc7a36c2bba004b71585bc4685d8c38655cd68/manuscripts/MSC-AGENT-P01), PR [#104](https://github.com/MatPomGit/arc-ai/pull/104). Odczytano pełne teksty: ShiftGuard v3 (III–VI, VIII, dodatki A–C) obejmuje również timeout po commit; Atomix v2 (3, 4, dodatek D.1–D.3) testuje granice awarii i nie gwarantuje semantycznej walidacji bez hooka; Cordon v1 (3.3–3.5, 4.5–4.6, 6) obejmuje trwałą proweniencję i odzyskiwanie niepewnych efektów. Nie deklarować nowości mechanizmu ani braku identycznego badania w całej literaturze.
 
-GO metodologiczne dla replikacji koncepcyjnej i rozszerzenia: minimalny kontrast 2 × 2 (restart producenta obserwacji × utrata istotnej obserwacji), identyczne intencje, przejścia stanu, warunki efektu i kontrola wieku. Porównać token wersji runtime bez/z inkarnacją producenta, pełny predykat atomowy z trwałym rejestrem ID oraz równoważną referencję szeregową; bramka czasu to kontrola pozytywna. Powtórzenie i kolejność zdarzeń to warunki wtórne. T02 ma doprecyzować niezależny orakl, aliasowanie tokenów po restarcie, granice transakcji, minimalne pokrycie i kontrast interakcji. Nie zmieniono formalnego estymandu ani nie zamrożono protokołu. Materiał wyłącznie własny syntetyczny, brak gotowego korpusu; nie wykonano eksperymentu. Zachować deferred. GO dotyczy przygotowania protokołu, nie aktywacji, pomiarów, publikacji ani wdrożenia. 
+GO metodologiczne dla replikacji koncepcyjnej i rozszerzenia: minimalny kontrast 2 × 2 (restart producenta obserwacji × utrata istotnej obserwacji), identyczne intencje, przejścia stanu, warunki efektu i kontrola wieku. Porównać token wersji runtime bez/z inkarnacją producenta, pełny predykat atomowy z trwałym rejestrem ID oraz równoważną referencję szeregową; bramka czasu to kontrola pozytywna. Powtórzenie i kolejność zdarzeń to warunki wtórne. T02 ma doprecyzować niezależny orakl, aliasowanie tokenów po restarcie, granice transakcji, minimalne pokrycie i kontrast interakcji. Nie zmieniono formalnego estymandu ani nie zamrożono protokołu. Materiał wyłącznie własny syntetyczny, brak gotowego korpusu; nie wykonano eksperymentu. Zachować deferred. GO dotyczy przygotowania protokołu, nie aktywacji, pomiarów, publikacji ani wdrożenia.
+
+## T02, E2 (2026-12-14)
+
+Projekt protokołu: [study.yaml, study.md i main.tex, exact SHA](https://github.com/MatPomGit/arc-ai/tree/71213f96ded4dbf2974162bc1d2205e24fcfcaad/manuscripts/MSC-AGENT-P01). Ustalono estymand interakcji, niezależny orakl, wspólne granice efektu, próg pokrycia i plan skończonej enumeracji. T02 PARTIAL: E3–E5 weryfikacja spójności protokołu, kwalifikacja warunków i walidacja techniczna; bez zamrożenia, aktywacji i eksperymentu. T03 dopiero po odbiorze T02.
