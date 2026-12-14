@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 0.1.3 (2026-12-14)
 
 PR #96, T01/E4: bibliografia APA 7, koszt redundancji, przypadki brzegowe identyfikowalności i spójność planu. Bez zmian głównego estymandu, wyników empirycznych i statusu badań. Kompilacja: do weryfikacji na finalnym HEAD.
+
+## 0.1.4 (2026-12-14)
+
+PR #96, E5-96-01: dostosowano zależności środowiska CI do APA/Biber bez zmiany bramek. Uporządkowano akapity literaturowe i ustawiono niewielki margines elastyczności składu. Kompilacja nowego HEAD do potwierdzenia. Bez zmian wyników, estymandu i statusu badań.
