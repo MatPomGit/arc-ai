@@ -6,12 +6,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "The two-distinguishing-sensor condition is necessary and sufficient in the stated deterministic finite-trace known-erasure model; the greedy method is compared with exact minimum count.",
+      "statement": "Analytical proposition, not a statistical hypothesis: two distinguishing sensors per cross-label pair are necessary and sufficient for separation with zero or one known erasure in the finite deterministic trace model. Descriptively compare greedy multicover with the exact minimum count, without a directional superiority claim.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Assess held-out layout robustness only after eligibility and protocol freeze.",
+      "statement": "Prospective evaluation objective, not a directional hypothesis: assess held-out layout robustness only after eligibility and protocol freeze.",
       "status": "proposed"
     }
   ],
@@ -31,13 +31,13 @@
       {
         "name": "Secondary evaluation",
         "unit": null,
-        "definition": "Infeasible-instance fraction, greedy optimality gap versus exhaustive reference, unidentifiable trace classes"
+        "definition": "Infeasible-instance fraction, greedy optimality gap versus exhaustive reference, unidentifiable trace classes. Redundancy cost m2-m1 (sensors) only for r=2-feasible instances, where mr is the exact minimum at threshold r. Separately report number feasible at r=1 but infeasible at r=2 and fraction among r=1-feasible instances (undefined if denominator zero). No finite cost for infeasible instances."
       }
     ]
   },
   "analysis": {
     "methods": [
-      "Exhaustive enumeration on small instances establishes the exact reference optimum; compare greedy multicover, and use an exact larger solver only if needed. No neural network is needed for the finite-trace criterion. Known erasure differs from undetected corruption; do not extend the guarantee to incomplete trace spaces. Validate withheld layouts or legal labeled traces only after T01 GO and T02 freeze."
+      "Exhaustive enumeration on small instances establishes the exact reference optimum; compare greedy multicover, and use an exact larger solver only if needed. No neural network is needed for the finite-trace criterion. Known erasure differs from undetected corruption; do not extend the guarantee to incomplete trace spaces. Validate withheld layouts or legal labeled traces only after T01 GO and T02 freeze. With r=1 use no erasure; with r=2 include no erasure and any single known erasure. A zero-difference cross-label pair already collides without erasure; if no cross-label pairs exist the empty subset is optimal at both thresholds. Any pair with fewer than r full-set distinguishing sensors certifies infeasibility. Observations must use deterministic per-channel features and common windows defined without ground-truth label or erased-channel information at inference; silence is distinct from known erasure. CASAS eligibility remains conditional."
     ],
     "validation": "Independent finite analytical fixtures and disjoint development/test layouts; no human acquisition."
   },
