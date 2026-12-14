@@ -1,6 +1,6 @@
 # Roadmap: MSC-AR-P20: Kontrfaktyczna ocena XR
 
-Wersja 0.1.2, 2026-12-01. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.3, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -20,3 +20,7 @@ Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór w
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
 Baza 75c158ba7ceb295286144bc74fb063cdcc350c5d. Rozstrzygnięto rozbieżność study.md/main.tex: główny benchmark pełnych logów z kontrolowaną propensją, braki egzogeniczne tylko jako wrażliwość. MNAR wywołane interwencją należy do POLICY-P02. Wybrano DM, IPS i DR na prostym jednodecyzyjnym modelu, RMSE wartości polityki względem prawdy symulacyjnej; brak overlap oznacza brak identyfikacji. Punkt odniesienia: Dudik et al. (2011), https://www.microsoft.com/en-us/research/publication/doubly-robust-policy-evaluation-and-learning-2/. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+## Uzupełnienie T01 (2026-12-14, PARTIAL)
+
+Baza e4ef6b4528ab83d08100f9d5265f6a76259ed114. [Dowód: kwalifikacja wkładu i danych](study.md#uzupełnienie-t01-kwalifikacja-wkładu-i-danych-2026-12-14). Odrębność od POLICY-P02 potwierdzona; literatura OPE i najbliższa aplikacja FAIR-MR ograniczają deklarowany wkład do replikacji oraz diagnostyki granic stosowalności. Wybór ścieżki syntetycznej z egzogenicznym MCAR, niezależną prawdą i bez danych uczestników. Rzeczywiste logi niezakwalifikowane; OBD poza domeną XR. Brak zgody na aktywację badania, T02 odroczone do GO. Status concept/deferred pozostaje. Walidacja kompilacji i CI wymagana przed integracją, nie zadeklarowano jej wykonania.
