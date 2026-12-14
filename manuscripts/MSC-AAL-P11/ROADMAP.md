@@ -1,13 +1,13 @@
 # Roadmap: MSC-AAL-P11: Atrybucja mieszkańca
 
-Wersja 0.1.6, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.7, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć odrębność od P10 i POLICY-P01. | brak | PARTIAL |
+| T01 | Rozstrzygnąć odrębność od P10 i POLICY-P01. | brak | PARTIAL (odrębność rozstrzygnięta; decyzja GO właściciela odroczona) |
 | T02 | Uzgodnić rozdzielenie atrybucji od klasyfikacji czynności; protokół. | T01 GO | BLOCKED |
 | T03 | Przygotować wieloosobowe sceny z permutacjami tożsamości; testy orakla. | T02 | BLOCKED |
 | T04 | Sprawdzić przypadki nierozróżnialne i niezależność gospodarstw; raport. | T03 | BLOCKED |
@@ -15,7 +15,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T06 | Sprawdzić błędne adresowanie i odrębność alertu ogólnego; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T02 po decyzji GO właściciela i odbiorze integracji T01. Do tego czasu odroczone; nie powtarzać rozstrzygnięcia odrębności bez nowych przesłanek. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## T01: częściowy audyt atrybucji (2026-12-13)
 
@@ -36,3 +36,7 @@ Kwalifikacja wyłącznie na podstawie publicznych metadanych (bez pobrania zdarz
 Rekomendacja metodologiczna GO warunkowe dla autonomicznego benchmarku syntetycznego z rozłącznymi układami i niezależnym generatorem prawdy; NO-GO dla twierdzeń o generalizacji empirycznej bez dodatkowego kwalifikowanego materiału. Nie zmieniać statusu deferred ani uruchamiać badania. T01 pozostaje PARTIAL do przeglądu exact HEAD i rozstrzygnięcia warunków GO; przed zamrożeniem określić precyzję na poziomie niezależnego układu, pokrycie minimalne i tolerancję. Brak danych, benchmarku i zgód; pełny audit-live i kompilacja NOT_RUN.
 
 E4.0 (PR #97, E3-97-01–03; baza recenzji b6e5f19e410ac14594beef26a8f6b8e94374d981): formalizacja zbioru idealnego i estymowanego, wspólne wejścia i abstencja przy pustym/wieloelementowym zbiorze; sparowany makro-estymand po niezależnych układach, proponowana precyzja i procedura liczebności; bibliografia 7 pozycji i rozbieżność Kyoto/Chinook. Definicje w main.tex i study.yaml. Brak benchmarku, aktywacji i zamrożenia. T01 PARTIAL do walidacji E5.0; T02 pozostaje warunkowe.
+
+## E6.0: odbiór zakresu T01 (2026-12-14)
+
+Odrębność od P10 i POLICY-P01: PASS, rekomendacja metodologiczna GO wyłącznie dla przyszłego benchmarku syntetycznego, bez generalizacji empirycznej. Dowody: [PR #97](https://github.com/MatPomGit/arc-ai/pull/97), recenzje E3/E5/E6 (6335339334, 6335411468, 6335435249), [HEAD po naprawie regresji](https://github.com/MatPomGit/arc-ai/tree/a3e0c605c0b0204d2222dc9395fb377932335f60). Definicja estymandu w study.yaml i main.tex zgodna po poprawce. CI poprzedniego HEAD: 299/300 testów, błąd synchronizacji definicji, naprawiony bez modyfikacji testu. [CI naprawionego HEAD](https://github.com/MatPomGit/arc-ai/actions/runs/49342340842): w chwili odbioru struktura, metadane, budżety i granica Pages PASS; pełny wynik i kompilacja niepotwierdzone. Decyzja właściciela o aktywacji IDEA/HOLD nie została udokumentowana, zatem nie deklarować T01 GO ani nie zmieniać deferred. T02–T07 odroczone zgodnie z zależnościami; brak benchmarku i zamrożenia protokołu. Pozostaje integracja zakresu koncepcyjnego po pozytywnych bramkach exact HEAD; nie jest to ukończenie badań.
