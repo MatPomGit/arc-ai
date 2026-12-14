@@ -22,7 +22,7 @@ Demonstrate within-person adaptation vs equal-label retrain and fixed model, ses
 
 ## M0
 
-Status: NOT_VERIFIED (częściowe dowody 2026-12-14). [Raport P03-M0](results/P03-evidence.md), commit `ae4da74c082d9277ba47f4d6157ec8b50e09be72`: ukierunkowany przegląd, COG-BCI jako kandydat bez EEG, rozdzielenie RSME, trudności i zachowania. Licencja i schemat rekordów, testy kontraktu oraz zamrożenie definicji pozostają do weryfikacji; nie zamykać M0.
+Status: NOT_VERIFIED (częściowe dowody 2026-12-14). [Raport P03-M0](results/P03-evidence.md), commit `051d975342fa9089e2fd8bece6f29f2bb9616a85`: COG-BCI ma trzy sesje i najwyżej jedną rekalibrację między sesjami po inicjalizacji; nie kwalifikuje się do pełnego porównania wielokrotnej adaptacji. Kontrakt syntetyczny 7/7 PASS. Licencja źródłowa i klucze RSME niepotwierdzone. Następne: kwalifikacja alternatywnego korpusu o większej liczbie sesji; bez akwizycji i benchmarku.
 
 ### Paper milestone P03-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
