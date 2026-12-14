@@ -4,29 +4,48 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
+% Native LaTeX author-date citations; no external bibliography toolchain.
+\makeatletter
+\renewcommand{\@cite}[2]{(#1\if@tempswa, #2\fi)}
+\renewcommand{\@biblabel}[1]{}
+\makeatother
 \title{Privacy-Preserving Facial Behaviour Estimation on Commodity RGB Cameras}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.3, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 What performance and system costs remain when facial pixels are never persisted? The manuscript defines a reproducible research design that tests an explicit methodological contribution against appropriate non-adaptive or low-capacity baselines. All comparisons are prospective; no empirical improvement or validated model performance is claimed at this stage.
 \end{abstract}
 \section{Introduction and related methodological problem}
-What performance and system costs remain when facial pixels are never persisted? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
+Facial movements do not establish an individual's emotional state \cite{barrett2019}. Prior work has compared extracted action units and image-based federated learning for valence and arousal prediction \cite{mase2023}. The proposed contribution here is a paired comparison of observable action-unit detection in two local, non-persistent configurations, together with a separate retention audit. The comparison does not imply anonymity or priority over all previous privacy-oriented approaches.
 \section{Research objectives and hypotheses}
 Compare ephemeral landmarks-only pipelines with on-device image inference for privacy/utility/latency trade-offs. H1: Landmark-only inference is expected to have lower or comparable held-out action-unit macro-F1 than compact image inference; estimate the signed utility contrast without a noninferiority claim unless a margin is frozen. H2: Report retention audit and latency as distinct outcomes; no anonymity hypothesis. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
-Licensed Aff-Wild2 or AFEW-VA annotations after access; optional local non-recorded webcam N=1 for deployment timing. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
+Aff-Wild2 is the conditional primary candidate; DISFA is a conditional laboratory fallback. AFEW-VA is unsuitable for the primary endpoint because its reference annotations do not provide action units. No corpus has been qualified for use. A single legally accessible corpus with a locally labelled, identity-disjoint test partition is required. No test predictions or facial features may be sent to a remote evaluation service. Any evaluation on aligned face crops is limited to that input domain. Optional local camera timing with human acquisition would require separate authorization; synthetic inputs can support technical checks but not accuracy claims.
 \section{Methods and experimental design}
-Separate facial AU/landmark estimation from affect target inference; frame-private flow; compare landmarks-only, compact video model and no-video baseline; benchmark asynchrony, illumination and occlusion. Explicitly avoid face identity recognition. Hyperparameters and calibration are selected only from training splits. Evaluation units and confidence intervals must correspond to independent subjects, sessions, devices or scenarios rather than artificially replicated samples.
+The candidate landmark configuration uses MediaPipe FaceMesh V2 with normalized geometry and regularized one-vs-rest logistic regression. The RGB comparator is a MobileNetV3-Small multi-label classifier initialized without external weights. Both candidates require artifact-level qualification before use. A training-prevalence predictor provides a non-image reference. All three are evaluated on the same eligible labelled frames. The two visual configurations share the same prohibition on pixel and derived-feature persistence and egress during inference. Development data alone determine thresholds and hyperparameters. Identity is the independent statistical unit; the protocol remains unfrozen.
 \section{Statistical analysis and primary outcomes}
 Choose observable facial action units rather than inferred emotion as primary labels. Use normalized ephemeral landmarks and regularized one-vs-rest logistic models; compare a compact legally usable image model and training-prevalence baseline, with identical annotation and identity-disjoint folds. Fix action units and decision thresholds from development labels; count failed detections as absent predictions (positive labels therefore contribute false negatives); report failures separately and never treat unlabeled frames as negatives. Macro-F1 is computed on pooled held-out labels for the prespecified AUs; use identity-block paired bootstrap on a fixed test cohort, with undefined AU cases disclosed. Both pipelines prohibit pixel persistence and egress; test logs, caches and temporary outputs using synthetic images before any permitted data. No claim of anonymity or actual privacy guarantee from landmarks. If no eligible action-unit corpus or permitted image model exists, stop empirical comparison; hardware timing may be performed separately without human acquisition.
-The proposed primary endpoint is Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labeled frames with failed detections counted as misses. Secondary endpoints: Per-AU F1, valid output fraction, p95 latency, peak RSS, retention audit. No test threshold or sample size is selected from outcome-bearing test data.
+The proposed primary endpoint is Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labeled frames with failed detections represented by all-negative predictions and reported separately. Secondary endpoints: Per-AU F1, valid output fraction, p95 latency, peak RSS, retention audit. No test threshold or sample size is selected from outcome-bearing test data.
 \section{Results}
 No empirical dataset analysis or confirmatory comparison has been completed for this manuscript. This section will report results only after authorised data collection or reproducible benchmark execution; planned metrics are not observed effects.
 \section{Discussion, limitations and continuation criteria}
-Facial expressivity is not emotional ground truth; landmark streams can themselves be identifying; dataset use restrictions. Verify all frame persistence disabled in default path, scientifically meaningful baseline and explicit facial proxy limitations. A novel method cannot be asserted solely from a different application domain; comparison against current prior art and reproducibility on an independent setting are required.
+Landmarks may retain identifying information. Non-persistence in the intended application path does not guarantee erasure from physical memory, protection against privileged access, or anonymity. The pre-trained landmark extractor and randomly initialized RGB classifier differ in prior training and model capacity; the paired difference is a system-level contrast, not an isolated causal effect of representation. No benchmark or privacy test has yet been performed.
 \section{Reproducibility and provenance}
 The original research plan is preserved in \texttt{source\_plan.md}; repository and exact source commit are recorded in \texttt{provenance.json}. No sensitive recordings or private credentials are embedded.
+% Keep these two rendered APA-style entries consistent with references.bib.
+\begin{thebibliography}{1}
+\bibitem[Barrett et al., 2019]{barrett2019}
+Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M., \& Pollak, S. D. (2019).
+Emotional expressions reconsidered: Challenges to inferring emotion from human facial movements.
+\textit{Psychological Science in the Public Interest, 20}(1), 1--68.
+\url{https://doi.org/10.1177/1529100619832930}
+
+\bibitem[Mase et al., 2023]{mase2023}
+Mase, J. M., Leesakul, N., Figueredo, G. P., \& Torres Torres, M. (2023).
+Facial identity protection using deep learning technologies: An application in affective computing.
+\textit{AI and Ethics, 3}(3), 937--946.
+\url{https://doi.org/10.1007/s43681-022-00215-y}
+\end{thebibliography}
 \end{document}

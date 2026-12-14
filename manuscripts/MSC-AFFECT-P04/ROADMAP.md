@@ -7,7 +7,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 **Publication track P04.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P04-private-vision.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
-Aff-Wild2 or verified AFEW-VA licensed use; public dataset for accuracy; local webcam only for live performance; no stored facial video.
+Conditional Aff-Wild2 or qualified DISFA laboratory fallback for reference AU labels; AFEW-VA excluded for the primary endpoint. No eligible corpus yet. Local labelled test only; webcam timing separately authorised; no persisted facial video in the inference path.
 
 ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
 - [ ] JRA-1: Audit video datasets and privacy requirements
@@ -22,7 +22,7 @@ Accuracy/latency/retention trade-off and technical privacy tests, realistic ligh
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: PARTIAL. Dowód częściowy: [P04-evidence.md](results/P04-evidence.md), [commit](https://github.com/MatPomGit/arc-ai/commit/da6c8021904182795ec8e4b7f8b6e677d276d62f), 2026-12-14. Przegląd celowany wskazuje wkład porównawczy, Aff-Wild2 warunkowo, DISFA rezerwowo; AFEW-VA nie dostarcza referencyjnych AU. Model zagrożeń opracowany, testy niewykonane. E3: [dowód](https://github.com/MatPomGit/arc-ai/commit/b01fb989fe490948314ff59a74dfd40a254909d6): warunki dostępu potwierdzone, treść EULA UNAVAILABLE, oficjalny test wymaga egress; FaceMesh V2 Apache 2.0, proponowany MobileNetV3-Small bez wag zewnętrznych. Benchmark odroczony; brak praw, splitu i pełnej kwalifikacji pakietu. E4: ujednolicono manuskrypt, study.md, study.yaml i bibliografię z dowodem M0; bez zmiany estymandu. Następne: walidacja techniczna i CI dokładnego HEAD; M1 dopiero po odbiorze M0. Bez GO i pomiarów.
 
 ### Paper milestone P04-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
@@ -34,7 +34,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 ### Concrete tasks (each checkbox is an independent JRA work unit)
 - [ ] Review recent affect-in-the-wild and privacy-preserving computer vision baselines
 - [ ] Audit Aff-Wild2, AFEW-VA and alternatives for video/landmark/label permissions
-- [ ] Build threat model including re-identification from landmarks and leaked embeddings
+- [x] Build threat model including re-identification from landmarks and leaked embeddings
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
 ### Deliverable
