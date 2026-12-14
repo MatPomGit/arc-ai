@@ -3,19 +3,22 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs}
-\usepackage[backend=biber,style=apa]{biblatex}
-\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
+% Native LaTeX author-date citations; no external bibliography toolchain.
+\makeatletter
+\renewcommand{\@cite}[2]{(#1\if@tempswa, #2\fi)}
+\renewcommand{\@biblabel}[1]{}
+\makeatother
 \title{Privacy-Preserving Facial Behaviour Estimation on Commodity RGB Cameras}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.2, 14 December 2026}
+\date{Prospective draft 0.1.3, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 What performance and system costs remain when facial pixels are never persisted? The manuscript defines a reproducible research design that tests an explicit methodological contribution against appropriate non-adaptive or low-capacity baselines. All comparisons are prospective; no empirical improvement or validated model performance is claimed at this stage.
 \end{abstract}
 \section{Introduction and related methodological problem}
-Facial movements do not establish an individual's emotional state \parencite{barrett2019}. Prior work has compared extracted action units and image-based federated learning for valence and arousal prediction \parencite{mase2023}. The proposed contribution here is a paired comparison of observable action-unit detection in two local, non-persistent configurations, together with a separate retention audit. The comparison does not imply anonymity or priority over all previous privacy-oriented approaches.
+Facial movements do not establish an individual's emotional state \cite{barrett2019}. Prior work has compared extracted action units and image-based federated learning for valence and arousal prediction \cite{mase2023}. The proposed contribution here is a paired comparison of observable action-unit detection in two local, non-persistent configurations, together with a separate retention audit. The comparison does not imply anonymity or priority over all previous privacy-oriented approaches.
 \section{Research objectives and hypotheses}
 Compare ephemeral landmarks-only pipelines with on-device image inference for privacy/utility/latency trade-offs. H1: Landmark-only inference is expected to have lower or comparable held-out action-unit macro-F1 than compact image inference; estimate the signed utility contrast without a noninferiority claim unless a margin is frozen. H2: Report retention audit and latency as distinct outcomes; no anonymity hypothesis. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
@@ -31,5 +34,18 @@ No empirical dataset analysis or confirmatory comparison has been completed for 
 Landmarks may retain identifying information. Non-persistence in the intended application path does not guarantee erasure from physical memory, protection against privileged access, or anonymity. The pre-trained landmark extractor and randomly initialized RGB classifier differ in prior training and model capacity; the paired difference is a system-level contrast, not an isolated causal effect of representation. No benchmark or privacy test has yet been performed.
 \section{Reproducibility and provenance}
 The original research plan is preserved in \texttt{source\_plan.md}; repository and exact source commit are recorded in \texttt{provenance.json}. No sensitive recordings or private credentials are embedded.
-\printbibliography
+% Keep these two rendered APA-style entries consistent with references.bib.
+\begin{thebibliography}{1}
+\bibitem[Barrett et al., 2019]{barrett2019}
+Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M., \& Pollak, S. D. (2019).
+Emotional expressions reconsidered: Challenges to inferring emotion from human facial movements.
+\textit{Psychological Science in the Public Interest, 20}(1), 1--68.
+\url{https://doi.org/10.1177/1529100619832930}
+
+\bibitem[Mase et al., 2023]{mase2023}
+Mase, J. M., Leesakul, N., Figueredo, G. P., \& Torres Torres, M. (2023).
+Facial identity protection using deep learning technologies: An application in affective computing.
+\textit{AI and Ethics, 3}(3), 937--946.
+\url{https://doi.org/10.1007/s43681-022-00215-y}
+\end{thebibliography}
 \end{document}
