@@ -22,7 +22,7 @@ Unimodal/naive vs quality-gated fusion, missingness/delay ablations, calibration
 
 ## M0
 
-Status: NOT_VERIFIED (częściowy postęp 2026-12-14). Dowody: [przegląd wkładu](results/P02-evidence.md), [audyt parowania](results/P02-pairing-audit.md), commit `41ebd94258a663a38ab03453168fb580c678187c`. AFFEC jest preferowanym kandydatem; licencja deklarowana w publicznym rekordzie, faktyczne zegary i kwalifikacja par pozostają niepotwierdzone. G0 niezaliczone. Następne: nieosobowy słownik zdarzeń i dokumentacja zegarów AFFEC; nie rozpoczynać M1 przed potwierdzeniem G0 i zależności #19/#20.
+Status: NOT_VERIFIED (częściowy postęp 2026-12-14). Dowody: [przegląd wkładu](results/P02-evidence.md), [audyt parowania](results/P02-pairing-audit.md), commity `41ebd94258a663a38ab03453168fb580c678187c` i `ffb1f45ebe4b9b7e0382623d307be2e658cc099d`. AFFEC v2: manifest, etykieta f_emotion_v (ocena 1–9) i ryzyka parowania potwierdzone dokumentacyjnie; rozbieżność CC0/CC BY 4.0, słowniki UNAVAILABLE, faktyczne zegary i kwalifikacja par niepotwierdzone. G0 niezaliczone. Pozostałe: autoryzowane zbiorcze QA, potwierdzenie praw i dostępnych słowników; nie rozpoczynać M1 przed G0 i zależnościami #19/#20.
 
 ### Paper milestone P02-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
