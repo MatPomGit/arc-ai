@@ -11,3 +11,7 @@ T01: porównanie odrębności, zweryfikowane odwołania literaturowe, wstępna k
 ## 2026-12-14: manuskrypt 0.1.3
 
 T01: ujednolicenie warunkowej ścieżki syntetycznej w planie formalnym i opisie, analityczne uzasadnienie rozdzielności mechanizmów dryfu i braków. Bez generatora, danych, wyników, zmiany statusu i decyzji GO.
+
+## 2026-12-14: decyzja T01 GO
+
+Zarejestrowano zgodę właściciela na kontynuację metodologiczną ścieżki syntetycznej. Bez zmiany źródła LaTeX, wersji manuskryptu 0.1.3, statusu concept/deferred, wyników ani aktywacji benchmarku.
