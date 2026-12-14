@@ -37,6 +37,53 @@ Proponowany wynik: średnie bezwzględne odchylenie okienkowej skuteczności od 
 
 Sprawdzono algebraicznie znak pochodnej, równowagę, ograniczenie projekcji i kontrprzykłady. Znak efektu jest poprawny przy stałej sprawności w rozpatrywanym kroku. W przypadku losowych zmian sprawności nie można przypisać całej zmiany odchylenia działaniu regulatora. W M1 należy precyzyjnie zdefiniować okna, czas dostępności obserwacji i q, brak wycieku stanu latentnego, fałszywe akceptacje/odrzucenia jakości oraz scenariusze bez awarii. Jakość q nie jest zwalidowaną niepewnością predykcyjną ani pomiarem afektu; tytuł docelowy i wnioski w M6 muszą odpowiadać rzeczywiście użytym sygnałom, w razie braku walidacji afektu preferować termin quality-gated difficulty control. Nie wykonywano badań, numerycznej symulacji ani testów implementacji. Własny przegląd techniczny, nie niezależna recenzja.
 
+## Walidacja E4 (14.12.2026)
+
+Na podstawie wzoru z wersji `1e9cf846c37f869f01670c9f3546bfa6895a2270` wykonano lokalny deterministyczny test tożsamości matematycznych w Pythonie 3.13.5. To test referencyjny równania M0, nie test produkcyjnego kodu M2–M4 ani eksperyment M5. Nie użyto losowań, danych, strojenia ani parametrów protokołu; wartości poniżej są wyłącznie przypadkami testowymi.
+
+```python
+from fractions import Fraction as F
+from itertools import product
+import math
+
+def step(d, e, delta, h, g):
+    sign = (e > 0) - (e < 0)
+    return min(F(1), max(F(0), d + h*g*sign*(abs(e) > delta)))
+
+def p(a, d, b):
+    return 1/(1+math.exp(-b*(a-d)))
+
+n = 0
+for d, e, delta, h, g in product(
+    [F(i,10) for i in range(11)],
+    [F(i,10) for i in range(-10,11)],
+    [F(0),F(1,10),F(1,5)],
+    [F(1,100),F(1,10),F(1,2),F(1),F(2)], [0,1]
+):
+    new = step(d,e,delta,h,g)
+    assert 0 <= new <= 1 and abs(new-d) <= h
+    if not g or abs(e) <= delta:
+        assert new == d
+    elif e > 0:
+        assert new >= d
+    else:
+        assert new <= d
+    n += 1
+m = 0
+for a,b,r in product([-.2,.2,.5,.8,1.2],[.5,2,8],[.2,.5,.8]):
+    d = a-math.log(r/(1-r))/b
+    assert math.isclose(p(a,d,b),r,abs_tol=1e-12)
+    m += 1
+d,h,delta,r = F(1,2),F(1,10),F(1,20),.5
+for a,benefit in [(0.4,True),(0.7,False)]:
+    hold = abs(p(a,float(step(d,F(1,5),delta,h,0)),8)-r)
+    act = abs(p(a,float(step(d,F(1,5),delta,h,1)),8)-r)
+    assert (hold < act if benefit else hold > act)
+print(n,m,2)
+```
+
+Wynik wykonania: PASS, 6930 kombinacji przejścia (arytmetyka wymierna, w tym saturacja, granice martwej strefy i hold), 45 tożsamości równowagi (tolerancja bezwzględna 1e-12) oraz 2 przeciwstawne świadki analityczne. Równowaga algebraiczna poza [0,1] nie jest osiągalną nastawą. Test nie dowodzi stabilności dynamicznej ani przewagi średniej. Zakres M0: model i wkład koncepcyjny spełniają kryterium merytoryczne, integracja i obowiązkowe CI pozostają oddzielnymi bramkami. Nie uruchomiono pełnych walidatorów repozytorium lokalnie; ich status NOT_RUN lokalnie, CI dla odczytanego HEAD in_progress (run 49352553950). Po zmianie dokumentu wymagany jest CI nowego HEAD.
+
 ## Decyzja i warunki
 
-Wykonalność koncepcyjna: GO dla dalszego przygotowania syntetycznego protokołu (bez autoryzacji jego zamrożenia lub wykonania). Wkład porównawczy jest uzasadniony; model ma jawny mechanizm i kontrprzykłady. Nie wymaga ukończenia P03/P04/P05. Nieaktywny N-of-1, sprzęt i dane ludzi pozostają poza zakresem. Status M0: merytoryczny przegląd E3 PASS dla wykonalności koncepcyjnej i wkładu porównawczego; formalny odbiór pozostaje do następnej bramki; nie deklaruje się PASS CI, testów implementacji ani wyników. G0–G4: formalne definicje i dowody nie ustalone w odczytanym bieżącym zakresie, UNAVAILABLE; nie interpretować jako zgody. Zero-spend. Następny merytoryczny krok: M1, projekt specyfikacji przed osobną zgodą na freeze.
+Wykonalność koncepcyjna: GO dla dalszego przygotowania syntetycznego protokołu (bez autoryzacji jego zamrożenia lub wykonania). Wkład porównawczy jest uzasadniony; model ma jawny mechanizm i kontrprzykłady. Nie wymaga ukończenia P03/P04/P05. Nieaktywny N-of-1, sprzęt i dane ludzi pozostają poza zakresem. Status M0: merytoryczny przegląd E3 PASS dla wykonalności koncepcyjnej i wkładu porównawczego; E4 PASS dla testu referencyjnego równania; integracja pozostaje do następnych bramek; nie deklaruje się PASS CI, testów implementacji ani wyników. G0–G4: formalne definicje i dowody nie ustalone w odczytanym bieżącym zakresie, UNAVAILABLE; nie interpretować jako zgody. Zero-spend. Następny merytoryczny krok: M1, projekt specyfikacji przed osobną zgodą na freeze.
