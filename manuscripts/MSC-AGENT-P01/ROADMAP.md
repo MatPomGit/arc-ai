@@ -1,21 +1,21 @@
 # Roadmap: MSC-AGENT-P01: Proweniencja decyzji
 
-Wersja 0.1.2, 2026-12-01. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.3, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć nowość względem TOCTOU, transakcji i SYNC-P03. | brak | PARTIAL |
-| T02 | Uzgodnić definicję nieaktualnej przesłanki i orakla; protokół. | T01 GO | BLOCKED |
+| T01 | Rozstrzygnąć nowość względem TOCTOU, transakcji i SYNC-P03. | brak | GO |
+| T02 | Uzgodnić definicję nieaktualnej przesłanki i orakla; protokół. | T01 GO | PLANNED |
 | T03 | Przygotować adapter replay współbieżności i testy restartów; bez fizycznego wdrożenia. | T02 | BLOCKED |
 | T04 | Sprawdzić kontrprzykłady i równoważność semantyki komparatorów; raport. | T03 | BLOCKED |
 | T05 | Uruchomić zamrożone rodziny zdarzeń; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Ocenić narzut, błędy detekcji i granice założeń przyczynowych; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T02, przygotowanie protokołu bez aktywacji badania. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
@@ -40,4 +40,10 @@ Kwalifikacja materiału: własne deterministyczne ślady syntetyczne, bez danych
 
 Wąski kontrast do rozważenia w T02 po GO: identyczne intencje, prawdziwe przejścia i warunki efektu, warianty epoki procesu z ponownym użyciem numeru wersji, utraty/duplikacji/zmiany kolejności obserwacji oraz restartu po zatwierdzeniu przed potwierdzeniem. Porównać bramkę wieku, atomową bramkę wersji z epoką i bez, atomową walidację pełnego predykatu oraz referencję szeregową obejmującą te same predykaty i rejestr ID operacji. Niepełna proweniencja nie może sama dowodzić nieaktualności: odróżnić brak możliwości weryfikacji, faktycznie niespełniony predykat, zmianę nieszkodliwą i powtórzenie efektu. Nie zaliczać abstencji ani efektu wykonanego przez innego aktora jako poprawnego wykonania przez badaną politykę. Porównanie z MSC-SYNC-P03: skrzyżować wiek i faktyczne unieważnienie przesłanki (oba poziomy każdego czynnika); wiek jest kontrolą, nie główną zmienną tego manuskryptu.
 
-Decyzja T01: wykonalność techniczna proponowanej ścieżki syntetycznej warunkowo dodatnia; odrębna wartość naukowa wymaga precyzyjnego kontrastu awarii ciągłości proweniencji względem ShiftGuard i Atomix, nie wystarczy demonstracja OCC. Brak dowodu, że inne prace nie obejmują identycznego kontrastu. Status PARTIAL, bez aktywacji i bez zamrożenia protokołu. Nie uruchomiono eksperymentu. 
+Decyzja T01: wykonalność techniczna proponowanej ścieżki syntetycznej warunkowo dodatnia; odrębna wartość naukowa wymaga precyzyjnego kontrastu awarii ciągłości proweniencji względem ShiftGuard i Atomix, nie wystarczy demonstracja OCC. Brak dowodu, że inne prace nie obejmują identycznego kontrastu. Status PARTIAL, bez aktywacji i bez zamrożenia protokołu. Nie uruchomiono eksperymentu.
+
+## Odbiór naukowy T01 (2026-12-14)
+
+Dowód: [Related work i bibliografia, exact SHA](https://github.com/MatPomGit/arc-ai/tree/0acc7a36c2bba004b71585bc4685d8c38655cd68/manuscripts/MSC-AGENT-P01), PR [#104](https://github.com/MatPomGit/arc-ai/pull/104). Odczytano pełne teksty: ShiftGuard v3 (III–VI, VIII, dodatki A–C) obejmuje również timeout po commit; Atomix v2 (3, 4, dodatek D.1–D.3) testuje granice awarii i nie gwarantuje semantycznej walidacji bez hooka; Cordon v1 (3.3–3.5, 4.5–4.6, 6) obejmuje trwałą proweniencję i odzyskiwanie niepewnych efektów. Nie deklarować nowości mechanizmu ani braku identycznego badania w całej literaturze.
+
+GO metodologiczne dla replikacji koncepcyjnej i rozszerzenia: minimalny kontrast 2 × 2 (restart producenta obserwacji × utrata istotnej obserwacji), identyczne intencje, przejścia stanu, warunki efektu i kontrola wieku. Porównać token wersji runtime bez/z inkarnacją producenta, pełny predykat atomowy z trwałym rejestrem ID oraz równoważną referencję szeregową; bramka czasu to kontrola pozytywna. Powtórzenie i kolejność zdarzeń to warunki wtórne. T02 ma doprecyzować niezależny orakl, aliasowanie tokenów po restarcie, granice transakcji, minimalne pokrycie i kontrast interakcji. Nie zmieniono formalnego estymandu ani nie zamrożono protokołu. Materiał wyłącznie własny syntetyczny, brak gotowego korpusu; nie wykonano eksperymentu. Zachować deferred. GO dotyczy przygotowania protokołu, nie aktywacji, pomiarów, publikacji ani wdrożenia. 
