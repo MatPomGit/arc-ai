@@ -1,6 +1,6 @@
 # Roadmap: MSC-AGENT-P01: Proweniencja decyzji
 
-Wersja 0.1.7, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.8, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -8,14 +8,14 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
 | T01 | Rozstrzygnąć nowość względem TOCTOU, transakcji i SYNC-P03. | brak | GO |
-| T02 | Uzgodnić definicję nieaktualnej przesłanki i orakla; protokół. | T01 GO | PARTIAL |
-| T03 | Przygotować adapter replay współbieżności i testy restartów; bez fizycznego wdrożenia. | T02 | BLOCKED |
+| T02 | Uzgodnić definicję nieaktualnej przesłanki i orakla; protokół. | T01 GO | PASS (PR) |
+| T03 | Przygotować adapter replay współbieżności i testy restartów; bez fizycznego wdrożenia. | T02 | PLANNED |
 | T04 | Sprawdzić kontrprzykłady i równoważność semantyki komparatorów; raport. | T03 | BLOCKED |
 | T05 | Uruchomić zamrożone rodziny zdarzeń; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Ocenić narzut, błędy detekcji i granice założeń przyczynowych; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T02, przygotowanie protokołu bez aktywacji badania. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T03, adapter i testy techniczne, bez aktywacji. Odbiór: dowód i exact SHA. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
@@ -46,8 +46,8 @@ Decyzja T01: wykonalność techniczna proponowanej ścieżki syntetycznej warunk
 
 Dowód: [Related work i bibliografia, exact SHA](https://github.com/MatPomGit/arc-ai/tree/0acc7a36c2bba004b71585bc4685d8c38655cd68/manuscripts/MSC-AGENT-P01), PR [#104](https://github.com/MatPomGit/arc-ai/pull/104). Odczytano pełne teksty: ShiftGuard v3 (III–VI, VIII, dodatki A–C) obejmuje również timeout po commit; Atomix v2 (3, 4, dodatek D.1–D.3) testuje granice awarii i nie gwarantuje semantycznej walidacji bez hooka; Cordon v1 (3.3–3.5, 4.5–4.6, 6) obejmuje trwałą proweniencję i odzyskiwanie niepewnych efektów. Bez roszczenia do nowości mechanizmu.
 
-GO dla replikacji i rozszerzenia: kontrast 2 × 2 (restart producenta obserwacji × utrata istotnej obserwacji), identyczne intencje, przejścia stanu, warunki efektu i kontrola wieku. Porównać token wersji runtime bez/z inkarnacją producenta, pełny predykat atomowy z trwałym rejestrem ID oraz równoważną referencję szeregową; bramka czasu to kontrola pozytywna. Powtórzenie i kolejność zdarzeń to warunki wtórne. T02 ma doprecyzować niezależny orakl, aliasowanie tokenów po restarcie, granice transakcji, minimalne pokrycie i kontrast interakcji. Protokół niezamrożony. Materiał syntetyczny; eksperyment NOT_RUN. Zachować deferred. GO dotyczy przygotowania protokołu, nie aktywacji, pomiarów, publikacji ani wdrożenia.
+GO dla replikacji i rozszerzenia: kontrast 2 × 2 (restart producenta obserwacji × utrata istotnej obserwacji), identyczne intencje, przejścia stanu, warunki efektu i kontrola wieku. Porównać token wersji runtime bez/z inkarnacją producenta, pełny predykat atomowy z trwałym rejestrem ID oraz równoważną referencję szeregową; bramka czasu to kontrola pozytywna. Powtórzenie i kolejność zdarzeń to warunki wtórne. T02: orakl, aliasowanie tokenów, granice transakcji, pokrycie i kontrast interakcji. Protokół niezamrożony. Materiał syntetyczny; eksperyment NOT_RUN. Zachować deferred. GO dotyczy przygotowania protokołu, nie aktywacji, pomiarów, publikacji ani wdrożenia.
 
 ## T02, E2 (2026-12-14)
 
-Projekt protokołu: [study.yaml, study.md i main.tex, exact SHA](https://github.com/MatPomGit/arc-ai/tree/71213f96ded4dbf2974162bc1d2205e24fcfcaad/manuscripts/MSC-AGENT-P01). Ustalono estymand interakcji, niezależny orakl, wspólne granice efektu, próg pokrycia i plan skończonej enumeracji. T02 PARTIAL. E3: [korekta projektu, exact SHA](https://github.com/MatPomGit/arc-ai/tree/53895c3e032d34242517c40b6d2b697a7f97192a/manuscripts/MSC-AGENT-P01). Wspólny atomowy fallback predykatu usuwa strukturalną abstencję po restarcie; warunkowy argument bezpieczeństwa i kontrprzykład aliasu V w study.yaml. E4: [scenariusze](study.yaml), [dowód](study.md), [SHA](https://github.com/MatPomGit/arc-ai/commit/942013d61d740c234df17ce77f85a3c45e5bfc53). 12 baz, 48 komórek, 240 planowanych wykonań; kontrola struktury PASS. E5: [6/6 PASS](../../tests/test_agent_p01_protocol.py), [SHA](https://github.com/MatPomGit/arc-ai/commit/dac1ec1d61fed17c38a85030d3fc0e36cf35d3a4); szczegóły w study.md. E6: odbiór projektu, bez aktywacji. T03 po odbiorze.
+Projekt protokołu: [study.yaml, study.md i main.tex, exact SHA](https://github.com/MatPomGit/arc-ai/tree/71213f96ded4dbf2974162bc1d2205e24fcfcaad/manuscripts/MSC-AGENT-P01). Ustalono estymand interakcji, niezależny orakl, wspólne granice efektu, próg pokrycia i plan skończonej enumeracji. E3: [korekta projektu, exact SHA](https://github.com/MatPomGit/arc-ai/tree/53895c3e032d34242517c40b6d2b697a7f97192a/manuscripts/MSC-AGENT-P01). Atomowy fallback, argument bezpieczeństwa i kontrprzykład V w study.yaml. E4: [scenariusze](study.yaml), [dowód](study.md), [SHA](https://github.com/MatPomGit/arc-ai/commit/942013d61d740c234df17ce77f85a3c45e5bfc53). 12 baz, 48 komórek, 240 planowanych wykonań; struktura PASS. E5: [6/6 PASS](../../tests/test_agent_p01_protocol.py), [SHA](https://github.com/MatPomGit/arc-ai/commit/dac1ec1d61fed17c38a85030d3fc0e36cf35d3a4); study.md. E6: ACCEPT projektu, [SHA](https://github.com/MatPomGit/arc-ai/commit/9fb02101e71d6c242261ed912e59b0af373a8308). Odtworzono 6/6 testów (identyczny blob, Python 3.13.5). T02 PASS (PR); T03 przygotowanie adaptera. Bez zamrożenia, wykonania badania i aktywacji; CI i kompilacja niepotwierdzone.
