@@ -16,13 +16,13 @@ Verify actual access and rights for DEAP, DREAMER and AMIGOS; evaluate grouped L
 - [ ] JRA-4: Reproduce with independent review and write IEEE-style paper
 
 ### Acceptance / G0–G4 publication gates
-Group-safe subject/corpus transfer results, full vs sparse baseline, calibration and session/subject CI; honest limitations.
+Group-safe within-corpus full vs sparse baseline, calibration and participant-level CI; cross-corpus transfer only if a second corpus qualifies; honest limitations.
 
 **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
 
 ## M0
 
-Status: NOT_VERIFIED (częściowe dowody M0, 2026-12-14). [Macierz literatury](results/P01-evidence.md), [audyt danych i montażu](results/P01-audit.md), commit dowodowy `75e3d3f0a95c4b6b68f7e41a71c1d86cf866d38f`. Przegląd ukierunkowany, nie systematyczny; FACED warunkowy, brak kwalifikacji danych i referencji. Checklisty pozostają otwarte. Weryfikacja czterech najbliższych pełnych tekstów, licencji, semantyki walencji i referencji akwizycji FACED oraz warunku wspólnej referencji: commit dowodowy `eb4800c85f35f664d804f1b2c9bce7045153ca33`. Nadal brak S2/S3, operatora po konwersji i potwierdzenia dostępu do danych. Następne: brakujące dowody źródłowe lub zawężenie zakresu bez deklarowania empirycznej wykonalności; M1 dopiero po odbiorze M0.
+Status: NOT_VERIFIED (częściowe dowody M0, 2026-12-14). [Macierz literatury](results/P01-evidence.md), [audyt danych i montażu](results/P01-audit.md), commit dowodowy `75e3d3f0a95c4b6b68f7e41a71c1d86cf866d38f`. Przegląd ukierunkowany, nie systematyczny; FACED warunkowy, brak kwalifikacji danych i referencji. Checklisty pozostają otwarte. Weryfikacja czterech najbliższych pełnych tekstów, licencji, semantyki walencji i referencji akwizycji FACED oraz warunku wspólnej referencji: commit dowodowy `eb4800c85f35f664d804f1b2c9bce7045153ca33`. Nadal brak S2/S3, operatora po konwersji i potwierdzenia dostępu do danych. Dalsza ekstrakcja 5 pozycji i decyzja o jednym warunkowym korpusie FACED, odroczenie cross-corpus, wyłączenie GAMEEMO v3: commit dowodowy `935f47e0cf160ab2f6bf2067ca312f49d99da375`. Pozostałe trzy pełne teksty oraz autorytatywna mapa/referencja i kwalifikacja dostępu FACED wymagają nowych dowodów. Nie powtarzać odczytów bez nowego wejścia. M1 i badania empiryczne odroczone; rozliczyć wykonany zakres PR niezależnie od odbioru M0.
 
 ### Paper milestone P01-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
