@@ -22,7 +22,7 @@ p95/p99 measured real latency and deadline misses under queue/backpressure/fallb
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: PARTIAL (2026-12-14). Dowód częściowy: [kwalifikacja literatury, kodu i sprzętu](results/P08-evidence.md). Potwierdzenie dostępności węzła i pełny odbiór M0 pozostają otwarte.
 
 ### Paper milestone P08-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
@@ -34,7 +34,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 ### Concrete tasks (each checkbox is an independent JRA work unit)
 - [ ] Review 2022–2026 sensor fusion edge latency, queueing and deadline scheduling methods
 - [ ] Inventory already available Raspberry Pi 5 and workstation CPU/GPU, actual software versions
-- [ ] Define meaningful gap beyond simple FIFO/latest-frame without paid hardware/service
+- [x] Define meaningful gap beyond simple FIFO/latest-frame without paid hardware/service (wkład replikacyjny, nie deklaracja nowego EDF; dowód w results/P08-evidence.md)
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
 ### Deliverable
