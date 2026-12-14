@@ -17,7 +17,7 @@
   ],
   "design": {
     "type": "prospective methods benchmark; conditional feasibility",
-    "unit_of_analysis": "independent household or synthetic household-layout trajectory",
+    "unit_of_analysis": "independent household layout; trajectories/events nested within layouts",
     "population": "synthetic multi-resident histories and licensed identity-labeled household data only if eligible",
     "sample_size": null
   },
@@ -25,7 +25,7 @@
     "primary": {
       "name": "Incorrect named alerts per planned eligible event at matched named acceptance coverage",
       "unit": "proportion",
-      "definition": "Wrong named alerts divided by all planned eligible events. Named acceptance coverage counts all named alerts divided by all eligible events, correct coverage counts correct named alerts divided by all eligible events, and conditional risk divides wrong named alerts by named alerts (undefined at zero coverage)."
+      "definition": "For each layout, wrong named alerts divided by all planned eligible events. Primary contrast: equally weighted paired layout mean of set-policy minus estimated-posterior-threshold error rates. Named acceptance coverage is the equally weighted layout mean of all named alerts divided by eligible events. Correct coverage and conditional risk reported separately; conditional risk undefined at zero acceptance."
     },
     "secondary": [
       {
@@ -37,7 +37,8 @@
   },
   "analysis": {
     "methods": [
-      "Compare forced attribution, a calibrated posterior threshold and explicit compatible-recipient abstention. For two equiprobable latent states with identical full observations and different recipients, error per event equals half the named-attribution coverage. Use independent household splits, fixed development-only thresholds and paired household intervals where independent homes exist. Anonymous track IDs do not establish named identity. No physical deployment, real-data claim or activation. Freeze a minimum named acceptance coverage, target and tolerance on development households. Calibrate comparators without test labels; if achieved coverage is below the minimum or outside the matching tolerance, report the rates without a matched-coverage superiority claim. Forced attribution is a full-coverage reference only. For equal wrong-recipient losses, the true-posterior argmax with acceptance of the highest maximum posterior probabilities minimizes conditional error at fixed acceptance coverage (randomize ties independently of truth). The estimated-posterior threshold may be imperfect; compare empirically without asserting universal improvement. Restrict personalized outputs in the two-state fixture to A or B."
+      "Compare forced attribution, a calibrated posterior threshold and explicit compatible-recipient abstention. For two equiprobable latent states with identical full observations and different recipients, error per event equals half the named-attribution coverage. Use independent household splits, fixed development-only thresholds and paired household intervals where independent homes exist. Anonymous track IDs do not establish named identity. No physical deployment, real-data claim or activation. Freeze a minimum named acceptance coverage, target and tolerance on development households. Calibrate comparators without test labels; if achieved coverage is below the minimum or outside the matching tolerance, report the rates without a matched-coverage superiority claim. Forced attribution is a full-coverage reference only. For equal wrong-recipient losses, the true-posterior argmax with acceptance of the highest maximum posterior probabilities minimizes conditional error at fixed acceptance coverage (randomize ties independently of truth). The estimated-posterior threshold may be imperfect; compare empirically without asserting universal improvement. Restrict personalized outputs in the two-state fixture to A or B.",
+      "Proposed: ideal compatible set contains recipients of all latent histories compatible with the full observed history and declared model. Estimated set uses only shared observed information and development-fitted parameters; accept singleton only, abstain on empty or multiple sets. Hidden truth only for evaluation. Identical eligible event lists and fixed ADL classifier across policies; report ADL accuracy separately. Paired two-sided 95% Student t interval across independent layout differences, layout bootstrap sensitivity. Proposed half-width 0.05; use independent development SD and smallest multiple of 20 test layouts (minimum 20) satisfying t(0.975,L-1)*SD/sqrt(L)<=0.05; if variance unavailable use conservative bound or defer. Freeze minimum coverage and matching tolerance before test. No sample-size result or protocol freeze."
     ],
     "validation": "Independent finite analytical fixtures and disjoint development/test layouts; no human acquisition."
   },
