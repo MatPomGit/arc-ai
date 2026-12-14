@@ -2,7 +2,7 @@
   "schema_version": 1,
   "paper_id": "MSC-AFFECT-P04",
   "study_type": "methods",
-  "research_question": "What is the utility cost of ephemeral facial landmarks relative to ephemeral compact image inference under the same non-persistence contract?",
+  "research_question": "What is the utility difference between ephemeral facial-landmark and compact RGB system configurations under the same non-persistence contract?",
   "hypotheses": [
     {
       "id": "H1",
@@ -25,7 +25,7 @@
     "primary": {
       "name": "Paired macro-F1 difference for predefined action units",
       "unit": "proportion",
-      "definition": "Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labeled frames with failed detections counted as misses."
+      "definition": "Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labelled frames; failed detections yield all-negative predictions and are reported separately."
     },
     "secondary": [
       {
@@ -37,7 +37,7 @@
   },
   "analysis": {
     "methods": [
-      "Choose observable facial action units rather than inferred emotion as primary labels. Use normalized ephemeral landmarks and regularized one-vs-rest logistic models; compare a compact legally usable image model and training-prevalence baseline, with identical annotation and identity-disjoint folds. Fix action units and decision thresholds from development labels; count failed detections as absent predictions (positive labels therefore contribute false negatives); report failures separately and never treat unlabeled frames as negatives. Macro-F1 is computed on pooled held-out labels for the prespecified AUs; use identity-block paired bootstrap on a fixed test cohort, with undefined AU cases disclosed. Both pipelines prohibit pixel persistence and egress; test logs, caches and temporary outputs using synthetic images before any permitted data. No claim of anonymity or actual privacy guarantee from landmarks. If no eligible action-unit corpus or permitted image model exists, stop empirical comparison; hardware timing may be performed separately without human acquisition."
+      "Choose observable facial action units rather than inferred emotion as primary labels. Use normalized ephemeral landmarks and regularized one-vs-rest logistic models; compare a compact legally usable image model and training-prevalence baseline, with identical annotation and identity-disjoint folds. Fix action units and decision thresholds from development labels; count failed detections as absent predictions (positive labels therefore contribute false negatives); report failures separately and never treat unlabeled frames as negatives. Macro-F1 is computed on pooled held-out labels for the prespecified AUs; use identity-block paired bootstrap on a fixed test cohort, with undefined AU cases disclosed. Both pipelines prohibit pixel persistence and egress; test logs, caches and temporary outputs using synthetic images before any permitted data. No claim of anonymity or actual privacy guarantee from landmarks. If no eligible action-unit corpus or permitted image model exists, stop empirical comparison; hardware timing may be performed separately without human acquisition. Conditional candidates: MediaPipe FaceMesh V2 plus logistic regression and randomly initialized MobileNetV3-Small; qualify complete model artifacts before use. Aff-Wild2 conditional, DISFA conditional laboratory fallback, AFEW-VA excluded for the primary AU endpoint. No remote evaluation or feature egress. Asymmetric pretraining and model capacity limit the contrast to whole system configurations; no isolated representation effect. Derived-feature non-persistence applies to inference; any trained weights require separate dataset permission and authorized storage."
     ],
     "validation": "Eligible licensed sources only; frozen disjoint splits, paired comparisons, source and configuration manifest. No new human measurements."
   },
