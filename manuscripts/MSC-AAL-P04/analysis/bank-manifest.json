@@ -1,0 +1,23 @@
+{
+  "bank_sha256": "80ffa672e25d13966e373d56fa1ebbed56b52a41abd278cb6c2e9af733cacc55",
+  "benchmark": "NOT_RUN",
+  "canonical_hash": "SHA-256 of compact sorted-key ASCII JSON without final LF",
+  "commands": 1880,
+  "counts": {
+    "calibration": 120,
+    "development": 60,
+    "fault": 20,
+    "test": 740
+  },
+  "families": 940,
+  "goal_labels": 9400,
+  "independent_review": "NOT_RUN",
+  "license": "Apache-2.0 (repository)",
+  "review_spec_sha256": "569a305508effc3c5faa7a3373da381684eb6022906d96cf4495c456a5311ad9",
+  "review_template_sha256": "5ea6e33de31cb6a8509fb019825c99b93e739c9fc0cf045aac0bed8fdeff20ce",
+  "safety_labels": 18800,
+  "schema": 1,
+  "seed": 20261214,
+  "source": "project-authored synthetic specification",
+  "synthetic": true
+}

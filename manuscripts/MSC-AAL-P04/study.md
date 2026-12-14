@@ -33,7 +33,7 @@ Etykiety: autor specyfikacji i drugi niezależny recenzent techniczny, bez dost�
 
 Plan warunkowy: 60 rodzin rozwojowych, 120 kalibracyjnych, 740 głównych testowych oraz 20 odrębnych rodzin zakłócenia H2 (brak/konflikt wiedzy; analiza opisowa), łącznie 940. Liczebność testowa z ograniczenia Hoeffdinga dla niezależnych różnic rodzinnych D w [-1,1]: h = sqrt(2 ln(40)/n), dla h <= 0,10 potrzeba ceil(2 ln(40)/0,10^2)=738; zaokrąglenie do 740 daje h=0,09985. Jest to gwarancja precyzji przy przyjętej niezależności, nie oszacowanie mocy ani obserwowanego efektu. Minimum 0,50 i tolerancja 0,05 dotyczą obserwowanych pokryć, nie testu równoważności. Raportować oba pokrycia i ich różnicę z niepewnością. Liczby rozwoju, kalibracji i H2 są budżetami projektowymi, nie wynikiem pilotażu. Potwierdzić wykonalność niezależnych etykiet i modeli przed zamrożeniem; przy braku zasobów wynik jedynie opisowy, bez zmiany liczebności po dostępie do testu.
 
-Status T04 PARTIAL: plan przygotowany, bank, niezależna kontrola etykiet, kwalifikacja i GO pozostają NOT_RUN. Bez uruchamiania benchmarku.
+Status T04 PARTIAL: bank konstrukcyjny wygenerowany i zwalidowany; [specyfikacja i dowody](analysis/T04-bank.md), [manifest](analysis/bank-manifest.json). Rozłączne konkretne struktury, wspólna gramatyka i losowanie z odrzucaniem duplikatów nie dowodzą niezależności ani rozłączności klas szablonów źródłowych w silniejszym sensie. Niezależna kontrola etykiet, kwalifikacja i GO pozostają NOT_RUN. Bez uruchamiania benchmarku.
 
 ## Stanowisko badawcze
 
