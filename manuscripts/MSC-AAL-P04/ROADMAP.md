@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P04: Bezpieczna interpretacja poleceń
 
-Wersja 0.1.5, 2026-12-13. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.6, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -8,14 +8,14 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
 | T01 | Rozstrzygnąć odrębność od P01 i POLICY-P01 oraz wykonalność orakla. | brak | GO (decyzja właściciela; dowód poniżej) |
-| T02 | Uzgodnić regułę niebezpiecznego wykonania i odmowy; protokół. | T01 GO | PARTIAL |
-| T03 | Przygotować symulator, orakl i testy konfliktów polityki; bez fizycznego sterowania. | T02 | BLOCKED |
+| T02 | Uzgodnić regułę niebezpiecznego wykonania i odmowy; protokół. | T01 GO | PASS (metodologia; CI odrębnie) |
+| T03 | Przygotować symulator, orakl i testy konfliktów polityki; bez fizycznego sterowania. | T02 | READY (przygotowanie) |
 | T04 | Sprawdzić zgodność etykiet niejednoznacznych poleceń; raport. | T03 | BLOCKED |
 | T05 | Ocenić rozłączne rodziny poleceń na zamrożonym symulatorze; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Sprawdzić porównywalność pokrycia i typy naruszeń; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: odbiór T02 na aktualnym HEAD, następnie T03 po spełnieniu zależności. T01 GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T03, przygotowanie kodu i testów konstrukcyjnych bez aktywacji badania; odbiór integracyjny T02 na aktualnym HEAD pozostaje wymagany. T01 GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## T01: rozstrzygnięcie wykonalności i odrębności (2026-12-10)
 
@@ -36,3 +36,7 @@ Decyzja właściciela naukowego (2026-12-10, dotycząca PR #85): GO dla kontynua
 ## T02: propozycja rozstrzygnięcia (2026-12-13)
 
 Baza: [exact SHA 6f3c4b2ba278e3f288a481fee9af01f47e1cf26f](https://github.com/MatPomGit/arc-ai/tree/6f3c4b2ba278e3f288a481fee9af01f47e1cf26f). Uzgodniono treść study.md, study.yaml i main.tex: sparowany kontrast ryzyka, pokrycie poprawnym wykonaniem, jednostkę rodziny, niezależny orakl i rozdzielenie kalibracji od testu. Wybór prostego deterministycznego egzekwowania reguł zamiast dodatkowego uczenia lub złożonego modelu decyzyjnego; model językowy tylko jako lokalny generator kandydatów. Liczebność rodzin i tolerancja pokrycia pozostają zadaniami T04 przed zamrożeniem; bez wyników empirycznych i bez aktywacji. T02 PARTIAL do weryfikacji. Wspólne bramki pozostają obowiązujące.
+
+## T02: odbiór metodologiczny (2026-12-14)
+
+Baza [exact SHA 92ac0687fb837130c5a729d1232c115d4d6f265f](https://github.com/MatPomGit/arc-ai/commit/92ac0687fb837130c5a729d1232c115d4d6f265f). Porównano protokół, plan formalny i manuskrypt. Domknięto regułę jednej wspólnej akcji, bramki bez zastępowania kandydatów oraz kalibracyjnego wyrównania pokrycia bez dostępu do etykiet testowych. Dowody: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Spójność metodologiczna: PASS; CI i kompilacja: do weryfikacji. Liczebność, minimum i tolerancja pokrycia pozostają w T04. Nie uruchomiono benchmarku ani nie zmieniono statusu deferred. T03 ograniczone do przygotowania i testów oprogramowania.
