@@ -15,6 +15,10 @@
 
 Zachowano dotychczasowe CCC, ridge, rozłączne osoby i warunkową zgodność montażu. Wybrano niezależny podział grupowy: development z wewnętrzną walidacją grupową i jednokrotny lockbox uczestników dla wnioskowania warunkowego względem zamrożonego modelu. LOSO pozostaje opisową analizą wrażliwości, nie niezależnymi replikami treningu. Pierwszy cel: FACED (tylko po kwalifikacji), cztery udokumentowane elektrody wybrane bez wyników testowych; jeśli cztery nie są kompatybilne, nie wybierać zamiennika na podstawie skuteczności. CCC undefined dla stałego celu pozostaje bez zmian. Brak kwalifikacji danych oznacza NOT_ESTIMABLE.
 
+## Decyzja zakresowa (2026-12-14)
+
+Główny benchmark wyłącznie w jednym korpusie FACED, warunkowo po kwalifikacji. Transfer między korpusami jest opcjonalnym rozszerzeniem wymagającym drugiego kwalifikowanego korpusu; nie warunkuje oszacowania kontrastu wewnątrzkorpusowego. Jeżeli nie będzie możliwy, tytuł i wnioski wersji finalnej należy zawęzić do kontrastu pełny minus czterokanałowy, bez deklaracji generalizacji między korpusami. GAMEEMO v3 wyłączone z planowanej analizy po publikacji v4 ograniczającej zakres udostępnionych danych; v4 nie zastępuje FACED. Zachować wspólną, dostępną dla rzadkiego montażu referencję; nie zatwierdzono żadnej konfiguracji elektrod. Szczegóły: [audyt M0](results/P01-audit.md). Protokół nadal niezamrożony.
+
 ## Stanowisko badawcze
 
 **`ST-01`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
