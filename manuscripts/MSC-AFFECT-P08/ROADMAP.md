@@ -22,7 +22,7 @@ p95/p99 measured real latency and deadline misses under queue/backpressure/fallb
 
 ## M0
 
-Status: PARTIAL (2026-12-14). Dowód częściowy: [kwalifikacja literatury, kodu i sprzętu](results/P08-evidence.md). Potwierdzenie dostępności węzła i pełny odbiór M0 pozostają otwarte.
+Status: PARTIAL (2026-12-14). Dowód częściowy: [kwalifikacja literatury, kodu i sprzętu](results/P08-evidence.md). Kontrprzykłady EDF/FIFO: w raporcie; kwalifikacja węzła i odbiór M0 nadal otwarte.
 
 ### Paper milestone P08-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
