@@ -3,10 +3,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 \title{Causal Event Provenance and TOCTOU Failures in Asynchronous Assistive Agents}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.2, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -14,8 +16,15 @@ Can causally versioned state snapshots reduce undetected time-of-check/time-of-u
 \end{abstract}
 \section{Research problem}
 Can causally versioned state snapshots reduce undetected time-of-check/time-of-use failures in asynchronous agents? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
+\section{Related work}
+Commit-time concurrency control and predicate validation are established techniques. ShiftGuard evaluates matched benign and invalidating changes, compares runtime-bound version tokens with semantic commit predicates, and includes delayed visibility and ambiguous completion in its simulator and PostgreSQL testbed \parencite[Sections III--VI]{zheng2026shiftguard}. A timestamp-only comparator therefore serves as a positive control rather than sufficient evidence of a new method.
+
+Atomix separates the recording of transaction effects from their final settlement. Its evaluation includes injected failures, lost acknowledgements and single-process crash-window tests; semantic validation is delegated to a hook, and distributed exactly-once execution is outside its claims \parencite[Sections 2--4 and Appendix D]{mohammadi2026atomix}. Cordon validates task-level lineage and authority before promoting local state and releasing staged effects. It persists recovery manifests and conservatively reconciles uncertain dispatches after restart \parencite[Sections 3--4 and 6]{chen2026cordon}. Consequently, neither crash recovery, lineage tracking nor effect deduplication alone constitutes our contribution.
+
+The proposed study is a bounded conceptual replication and extension. It isolates the interaction between producer-process restart and discontinuity of observations of authoritative state. The minimum design crosses restart (absent or present) with loss of a relevant observation (absent or present), holding the intended decision, authoritative transitions and observation age fixed within matched comparisons wherever possible. A restarted producer may reuse a local sequence number; its incarnation is distinct from a logical ordering timestamp. Reordering and duplication are secondary stress conditions. The planned comparators are a runtime-bound version guard, the same guard with incarnation identity, and an atomic predicate guard with a durable operation-ID ledger; a serializable implementation with equivalent predicates and effect semantics is the reference. Timestamp-only validation remains a positive control. All policies must share the same authoritative effect boundary and be scored independently. The intended contribution is the conditional safety and completion trade-off under observation discontinuity, not superiority over correctly implemented transactions or a claim that the combination has never been studied. No published results are reproduced here and no external effect is executed.
+
 \section{Hypotheses and anticipated contribution}
-H1: Atomic version validation reduces undetected stale-premise commits relative to timestamp-only checking at the prespecified minimum correct completion coverage. H2: Report restart, reordering and irrelevant resource changes separately, with the transactional reference. Neither hypothesis has been tested.
+H1: Atomic version validation reduces undetected stale-premise commits relative to timestamp-only checking at the prespecified minimum correct completion coverage. H2: Report restart, reordering and irrelevant resource changes separately, with the transactional reference. H1 is a positive control; H2 is a descriptive objective. The conditional contrast under restart and loss will be specified before any evaluation. Neither hypothesis has been tested.
 \section{Data, materials and eligibility}
 Deterministic concurrent traces, duplicate/dropped events and correct transaction comparator. Data licensing, annotations, task comparability and reproducible split definitions are preconditions. Where authentic data are unavailable, only clearly labelled synthetic experiments are appropriate; simulated outcomes must never be reported as human or clinical measurements.
 \section{Methods}
@@ -29,4 +38,5 @@ No empirical or simulated benchmark has yet been executed for this candidate pub
 NEW\_CROSS\_PROGRAM\_IDEA\_HOLD: no deployment to physical actuators or claim of new causality formalism before prior-art audit. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set or population.
 \section{Conclusions}
 This is a pre-experimental concept manuscript. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol and an approved data or simulation pathway.
+\printbibliography
 \end{document}
