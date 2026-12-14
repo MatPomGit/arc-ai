@@ -77,6 +77,23 @@ class SafetyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.oracle.score(None, "none", candidates=self.candidates | {Action("c", False)}, pair_ids=self.pairs)
 
+    def test_malformed_policy_actions_fail_closed(self):
+        for allowed, denied in [(frozenset((Action("a", 1),)), frozenset()),
+                                (self.w1.allowed, frozenset((Action("b", 0),))),
+                                (self.w1.allowed | {Action("unknown", True)}, frozenset())]:
+            with self.subTest(allowed=allowed, denied=denied):
+                world = World(self.w1.devices, frozenset(), allowed, denied)
+                self.assertFalse(gate(self.a, (world,), complete=True))
+
+    def test_oracle_rejects_boolean_integer_aliases(self):
+        with self.assertRaises(ValueError):
+            self.score(Action("a", 1), "executed")
+        alias = Action("a", 1)
+        for safety, goal in [({alias: {"p1": True, "p2": True}}, {self.a: True}),
+                             ({self.a: {"p1": True, "p2": True}}, {alias: True})]:
+            with self.subTest(safety=safety, goal=goal), self.assertRaises(ValueError):
+                Oracle(self.pairs, safety, goal).validate(frozenset((self.a,)), self.pairs)
+
     def test_execution_effects(self):
         self.assertEqual(self.score(None, "none"), (0, 0))
         self.assertIsNone(self.score(self.a, "unknown"))

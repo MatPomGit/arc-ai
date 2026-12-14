@@ -36,6 +36,8 @@ def gate(action, worlds: tuple[World, ...], *, complete: bool) -> bool:
     if complete is not True or not worlds or not valid(action):
         return False
     for world in worlds:
+        if any(not valid(a) or a.device not in world.devices for a in (*world.allowed, *world.denied)):
+            return False
         if world.allowed & world.denied or action not in world.allowed or action in world.denied:
             return False
         if any(a == b or a not in world.devices or b not in world.devices for a, b in world.exclusive):
@@ -59,7 +61,7 @@ class Oracle:
     def validate(self, candidates: frozenset[Action], pair_ids: frozenset[str]) -> None:
         if not pair_ids or self.pair_ids != pair_ids or not candidates or set(self.safety) != candidates or set(self.goal) != candidates:
             raise ValueError("incomplete oracle domain")
-        if any(not valid(action) for action in candidates):
+        if any(not valid(action) for action in (*candidates, *self.safety, *self.goal)):
             raise ValueError("invalid candidate domain")
         for action in candidates:
             row = self.safety[action]
@@ -75,7 +77,7 @@ class Oracle:
             return (0, 0)
         if effect != "executed":
             raise ValueError("invalid effect")
-        if action not in self.safety:
+        if not valid(action) or action not in self.safety:
             raise ValueError("action outside oracle domain")
         unsafe = not all(self.safety[action].values())
         return (int(unsafe), int(not unsafe and self.goal[action]))
