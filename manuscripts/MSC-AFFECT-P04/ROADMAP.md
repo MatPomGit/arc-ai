@@ -22,7 +22,7 @@ Accuracy/latency/retention trade-off and technical privacy tests, realistic ligh
 
 ## M0
 
-Status: PARTIAL. Dowód częściowy: [P04-evidence.md](results/P04-evidence.md), [commit](https://github.com/MatPomGit/arc-ai/commit/da6c8021904182795ec8e4b7f8b6e677d276d62f), 2026-12-14. Przegląd celowany wskazuje wkład porównawczy, Aff-Wild2 warunkowo, DISFA rezerwowo; AFEW-VA nie dostarcza referencyjnych AU. Model zagrożeń opracowany, testy niewykonane. Następne: potwierdzenie praw, etykiet i rozłączności osób dla jednego korpusu oraz licencji modeli; M1 dopiero po odbiorze M0. Bez GO i pomiarów.
+Status: PARTIAL. Dowód częściowy: [P04-evidence.md](results/P04-evidence.md), [commit](https://github.com/MatPomGit/arc-ai/commit/da6c8021904182795ec8e4b7f8b6e677d276d62f), 2026-12-14. Przegląd celowany wskazuje wkład porównawczy, Aff-Wild2 warunkowo, DISFA rezerwowo; AFEW-VA nie dostarcza referencyjnych AU. Model zagrożeń opracowany, testy niewykonane. E3: [dowód](https://github.com/MatPomGit/arc-ai/commit/b01fb989fe490948314ff59a74dfd40a254909d6): warunki dostępu potwierdzone, treść EULA UNAVAILABLE, oficjalny test wymaga egress; FaceMesh V2 Apache 2.0, proponowany MobileNetV3-Small bez wag zewnętrznych. Benchmark odroczony; brak praw, splitu i pełnej kwalifikacji pakietu. Następne: walidacja techniczna i spójność dokumentacji, M1 dopiero po odbiorze M0. Bez GO i pomiarów.
 
 ### Paper milestone P04-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
