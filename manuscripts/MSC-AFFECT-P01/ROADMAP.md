@@ -22,7 +22,7 @@ Group-safe subject/corpus transfer results, full vs sparse baseline, calibration
 
 ## M0
 
-Status: NOT_VERIFIED (częściowe dowody M0, 2026-12-14). [Macierz literatury](results/P01-evidence.md), [audyt danych i montażu](results/P01-audit.md), commit dowodowy `75e3d3f0a95c4b6b68f7e41a71c1d86cf866d38f`. Przegląd ukierunkowany, nie systematyczny; FACED warunkowy, brak kwalifikacji danych i referencji. Checklisty pozostają otwarte. Następne: uzupełnić pełnotekstową ekstrakcję i źródłową kwalifikację FACED; M1 dopiero po M0.
+Status: NOT_VERIFIED (częściowe dowody M0, 2026-12-14). [Macierz literatury](results/P01-evidence.md), [audyt danych i montażu](results/P01-audit.md), commit dowodowy `75e3d3f0a95c4b6b68f7e41a71c1d86cf866d38f`. Przegląd ukierunkowany, nie systematyczny; FACED warunkowy, brak kwalifikacji danych i referencji. Checklisty pozostają otwarte. Weryfikacja czterech najbliższych pełnych tekstów, licencji, semantyki walencji i referencji akwizycji FACED oraz warunku wspólnej referencji: commit dowodowy `eb4800c85f35f664d804f1b2c9bce7045153ca33`. Nadal brak S2/S3, operatora po konwersji i potwierdzenia dostępu do danych. Następne: brakujące dowody źródłowe lub zawężenie zakresu bez deklarowania empirycznej wykonalności; M1 dopiero po odbiorze M0.
 
 ### Paper milestone P01-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
