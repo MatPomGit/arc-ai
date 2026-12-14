@@ -22,7 +22,7 @@ Demonstrate within-person adaptation vs equal-label retrain and fixed model, ses
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: NOT_VERIFIED (częściowe dowody 2026-12-14). [Raport P03-M0](results/P03-evidence.md), commit `787ef8826fcaa07c7d7971dcf91276f9fbf7dcb9`: przegląd 5/5 alternatyw zakończony. MobileStress (4 sesje, CC BY-NC 4.0) pierwszy wybór warunkowy; brak potwierdzenia dni, dostępu do bezpiecznych agregatów i kompletności etykiet. COG-BCI tylko ograniczona analiza jednej aktualizacji, bez identyfikacji efektu czasu wyzwolenia. Kontrakt COG-BCI 7/7 PASS z poprzedniego przebiegu, bez zmian. Badania odroczone do kwalifikacji danych i autoryzacji; nie ponawiać wyszukiwania bez nowych przesłanek.
 
 ### Paper milestone P03-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
@@ -34,7 +34,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 ### Concrete tasks (each checkbox is an independent JRA work unit)
 - [ ] Audit longitudinal personalization/concept-drift literature including practice effects
 - [ ] Choose strictly local webcam/Leap proxies; Muse raw streams only if approved and available
-- [ ] Distinguish task difficulty, self-report and behavior rather than assuming latent workload truth
+- [x] Distinguish task difficulty, self-report and behavior rather than assuming latent workload truth ([dowód](results/P03-evidence.md))
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
 ### Deliverable
