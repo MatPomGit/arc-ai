@@ -22,7 +22,7 @@ Accuracy/latency/retention trade-off and technical privacy tests, realistic ligh
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: PARTIAL. Dowód częściowy: [P04-evidence.md](results/P04-evidence.md), [commit](https://github.com/MatPomGit/arc-ai/commit/da6c8021904182795ec8e4b7f8b6e677d276d62f), 2026-12-14. Przegląd celowany wskazuje wkład porównawczy, Aff-Wild2 warunkowo, DISFA rezerwowo; AFEW-VA nie dostarcza referencyjnych AU. Model zagrożeń opracowany, testy niewykonane. Następne: potwierdzenie praw, etykiet i rozłączności osób dla jednego korpusu oraz licencji modeli; M1 dopiero po odbiorze M0. Bez GO i pomiarów.
 
 ### Paper milestone P04-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
@@ -34,7 +34,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 ### Concrete tasks (each checkbox is an independent JRA work unit)
 - [ ] Review recent affect-in-the-wild and privacy-preserving computer vision baselines
 - [ ] Audit Aff-Wild2, AFEW-VA and alternatives for video/landmark/label permissions
-- [ ] Build threat model including re-identification from landmarks and leaked embeddings
+- [x] Build threat model including re-identification from landmarks and leaked embeddings
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
 ### Deliverable
