@@ -7,3 +7,7 @@ Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źr�
 ## 2026-12-14: manuskrypt 0.1.2
 
 T01: porównanie odrębności, zweryfikowane odwołania literaturowe, wstępna kwalifikacja metadanych CASAS oraz wybór warunkowej ścieżki syntetycznej. Bez aktywacji, zamrożenia protokołu, danych, wyników lub zmiany statusu publikacji. Tymczasowy styl autor-rok w istniejącym szkicu LaTeX; pełne dostosowanie APA 7 pozostaje elementem redakcji końcowej.
+
+## 2026-12-14: manuskrypt 0.1.3
+
+T01: ujednolicenie warunkowej ścieżki syntetycznej w planie formalnym i opisie, analityczne uzasadnienie rozdzielności mechanizmów dryfu i braków. Bez generatora, danych, wyników, zmiany statusu i decyzji GO.

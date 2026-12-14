@@ -7,7 +7,7 @@
 **Przedmiot:** Uczenie ciągłe indywidualnych rutyn ADL przy dryfie i brakach danych czujników.
 
 - **Proponowany wynik główny:** Wybrano chronologiczne test-before-train, regresję logistyczną i ograniczony bufor replay. Wynik główny: błąd zbalansowany po zmianie rutyny przy równym budżecie etykiet; zapominanie kontrolowane odrębnym progiem. Awarię czujnika i rzeczywisty dryf generować niezależnie.
-- **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+- **Zakres i odrębność:** Odrębność porównawcza rozstrzygnięta pozytywnie w T01; kwalifikacja realizacji pozostaje warunkowa.
 - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
 - **Powiązane MSC:** `MSC-AAL-P03`.
 
@@ -44,3 +44,7 @@ Odrębność naukowa: GO dla ograniczonego wkładu porównawczego (bez aktywacji
 Kandydat danych: CASAS, wersja z mapowanymi czujnikami, DOI 10.5281/zenodo.15708568, opis 189 domów; [NLM Dataset Catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002113090) wskazuje CC BY 4.0. [Katalog CASAS](https://casas.wsu.edu/datasets/) wykazuje częściową anotację wielu serii. Metadane sprawdzono 14.12.2026; bez pobierania rekordów. Bezpośredni odczyt rekordu Zenodo niedostępny w użytym narzędziu. Niepotwierdzone: kompletność etykiet, niezależne znaczniki zmian rutyny i awarii, pochodzenie adnotacji, liczba kwalifikowanych domów, warunki prywatności i zgoda na przetwarzanie. Licencja katalogowa nie zastępuje tych wymagań. Dane rzeczywiste: NOT_VERIFIED; nie przypisuje się im przyczyn braków na podstawie samych luk ani zmian rutyny na podstawie predykcji ocenianego modelu.
 
 Najkrótsza metodologicznie poprawna ścieżka: po właściwej autoryzacji kontrolowany eksperyment na całkowicie syntetycznych trajektoriach, bez nowych aplikacji i bez danych uczestników; źródło rzeczywiste pozostaje opcjonalnym rozszerzeniem po pełnej kwalifikacji. Protokół, generator i ewaluacja pozostają niewykonane. Status concept/deferred i decyzja o aktywacji pozostają bez zmian.
+
+### Wykonalność konstrukcyjna ścieżki syntetycznej
+
+Bez pobierania danych można zdefiniować skończony strumień ukrytych klas ADL, cech czujnikowych i masek obserwacji. Przykład wyłącznie analityczny: dwie klasy o równych prawdopodobieństwach, jedna cecha binarna z P(X=1|Y=0)=0,2 i P(X=1|Y=1)=0,8; po zadanym punkcie zmiany zamienić te prawdopodobieństwa. Niezależnie można wprowadzić maskę braków o zadanym harmonogramie, która nie zmienia ukrytej klasy ani generatora pełnych cech. To przykład istnienia rozdzielnych mechanizmów, nie finalny generator ani wynik symulacji. W czterech warunkach (brak obu zakłóceń, sam dryf, same braki, oba) możliwe jest porównanie chronologiczne na wspólnych realizacjach i z niezależnym znacznikiem zdarzeń dostępnym wyłącznie ocenie. Właściwe parametry, budżet faktycznie udostępnionych etykiet, harmonogramy i próg zapominania pozostają do ustalenia w T02 po GO. Nie zakłada się, że dryf i awarię zawsze da się zidentyfikować z samych obserwacji. Wykonalność konstrukcyjna: warunkowo TAK; realizacja, kwalifikacja generatora i autoryzacja aktywacji: niepotwierdzone. CASAS pozostaje poza bieżącą ścieżką, bez zmiany concept/deferred.

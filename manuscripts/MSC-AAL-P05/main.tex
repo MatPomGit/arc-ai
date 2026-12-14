@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Continual Routine Learning Under Drift and Missing Smart-Home Events}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.2, 14 December 2026}
+\date{Prospective draft 0.1.3, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -22,6 +22,7 @@ H1: Drift-triggered updates reduce post-shift balanced error compared with perio
 \section{Data, materials and eligibility}
 Simulated sensor gaps, routine changes, prospective train/validation windows and replay buffers. Data licensing, annotations, task comparability and reproducible split definitions are preconditions. Where authentic data are unavailable, only clearly labelled synthetic experiments are appropriate; simulated outcomes must never be reported as human or clinical measurements.
 The CASAS catalogue reports multiple longitudinal homes, some with partial activity annotations \citep{casas2026}. A candidate mapped-sensor release is DOI \href{https://doi.org/10.5281/zenodo.15708568}{10.5281/zenodo.15708568}; the NLM Dataset Catalog lists CC BY 4.0 for that release. Catalogue metadata alone do not establish independently adjudicated routine-change times, complete labels, outage causes or admissible household splits. No event records have been obtained or inspected. In particular, a change in activity frequency or a gap in events cannot serve as ground truth for routine drift or device failure. Until those prerequisites are verified and the applicable authorization is recorded, the only proposed causal contrast between imposed routine shifts and imposed sensor outages is a fully synthetic, explicitly generator-conditional comparison; no inference about human routines follows from it.
+A construction-only example establishes feasibility without running a benchmark: two equally probable latent classes with a binary feature having conditional probabilities 0.2 and 0.8, exchanged at a specified shift, and a separately imposed observation mask that leaves latent labels and full features unchanged. A factorial crossing of imposed shifts and missingness is therefore definable, although identifying their causes from observed events alone is not guaranteed. This example does not fix the eventual generator or its parameters. The current proposed pathway is exclusively synthetic; genuine data remain a separate conditional extension. No study activation is implied.
 \section{Methods}
 Benchmark frozen, periodic retraining and drift-triggered incremental models on chronological home-disjoint sequences. All model selection and calibration must use training-only data; evaluation must avoid overlap between participants, sessions, households and temporal blocks as appropriate. Fixed seeds, environment manifests and source identifiers are required for repeatability.
 \section{Evaluation protocol and statistics}

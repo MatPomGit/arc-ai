@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P05: Uczenie rutyn ADL
 
-Wersja 0.1.3, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.4, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21); [dane #19](https://github.com/MatPomGit/arc-ai/issues/19) tylko w zakresie stosowalnych wspólnych mechanizmów, nie jako dowód dostępu do danych tej pracy. Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -15,7 +15,7 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | T06 | Ocenić wrażliwość na błędną detekcję dryfu i zapominanie; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T01 (pozostała kwalifikacja ścieżki danych i właściwa decyzja o aktywacji). Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T01 (decyzja GO dotycząca warunkowej ścieżki syntetycznej; bez aktywacji). Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
@@ -25,3 +25,7 @@ Baza 03f1862a31e4dba9857a7e381e555a918085cb85. Wybrano chronologiczne test-befor
 ## Odbiór częściowy T01 (2026-12-14)
 
 Baza: 92ac0687fb837130c5a729d1232c115d4d6f265f. Kryterium odrębności od P03 i POLICY-P02 rozstrzygnięto pozytywnie dla ograniczonego wkładu porównawczego; porównano literaturę Gama (2014), Chua (2022), Hiremath i Plötz (2024). Dowód: [study.md](study.md), [main.tex](main.tex), [references.bib](references.bib) w tym samym zapisie. Wstępna kwalifikacja CASAS: DOI 10.5281/zenodo.15708568, CC BY 4.0 według NLM; kompletność i niezależność etykiet zmian/awarii niepotwierdzone. Nie pobierano danych. Preferowana jest ścieżka wyłącznie syntetyczna po właściwej zgodzie; nie wymaga ona empirycznej kwalifikacji CASAS, ale nie jest zatwierdzonym eksperymentem. T01 pozostaje PARTIAL ze względu na brak potwierdzonej ścieżki realizacji i GO dla aktywacji. T02 i dalsze zadania odroczone zgodnie z zależnościami; nie zmieniono concept/deferred.
+
+## E3: spójność i wykonalność konstrukcyjna (2026-12-14)
+
+Baza `4baf29daeba5bfda5eada4a39c84758de20cc2ae`, [CI PASS bazy](https://github.com/MatPomGit/arc-ai/actions/runs/49337448027). Ujednolicono opis, formalny plan i manuskrypt: wyłącznie proponowana ścieżka syntetyczna, rzeczywiste dane poza bieżącym zakresem. Analityczny przykład rozdzielnych mechanizmów w [study.md](study.md#wykonalność-konstrukcyjna-ścieżki-syntetycznej) potwierdza warunkową wykonalność konstrukcyjną, nie kwalifikację generatora. T01 PARTIAL do decyzji GO; T02 nie rozpoczęto. Nie pobierano danych, nie uruchamiano benchmarku, nie zmieniono statusu. CI nowego HEAD wymaga potwierdzenia.
