@@ -22,7 +22,7 @@ Group-safe subject/corpus transfer results, full vs sparse baseline, calibration
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: NOT_VERIFIED (częściowe dowody M0, 2026-12-14). [Macierz literatury](results/P01-evidence.md), [audyt danych i montażu](results/P01-audit.md), commit dowodowy `75e3d3f0a95c4b6b68f7e41a71c1d86cf866d38f`. Przegląd ukierunkowany, nie systematyczny; FACED warunkowy, brak kwalifikacji danych i referencji. Checklisty pozostają otwarte. Następne: uzupełnić pełnotekstową ekstrakcję i źródłową kwalifikację FACED; M1 dopiero po M0.
 
 ### Paper milestone P01-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
