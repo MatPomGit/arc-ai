@@ -22,7 +22,7 @@ Demonstrate within-person adaptation vs equal-label retrain and fixed model, ses
 
 ## M0
 
-Status: NOT_VERIFIED (częściowe dowody 2026-12-14). [Raport P03-M0](results/P03-evidence.md), commit `051d975342fa9089e2fd8bece6f29f2bb9616a85`: COG-BCI ma trzy sesje i najwyżej jedną rekalibrację między sesjami po inicjalizacji; nie kwalifikuje się do pełnego porównania wielokrotnej adaptacji. Kontrakt syntetyczny 7/7 PASS. Licencja źródłowa i klucze RSME niepotwierdzone. Następne: kwalifikacja alternatywnego korpusu o większej liczbie sesji; bez akwizycji i benchmarku.
+Status: NOT_VERIFIED (częściowe dowody 2026-12-14). [Raport P03-M0](results/P03-evidence.md), commit `787ef8826fcaa07c7d7971dcf91276f9fbf7dcb9`: przegląd 5/5 alternatyw zakończony. MobileStress (4 sesje, CC BY-NC 4.0) pierwszy wybór warunkowy; brak potwierdzenia dni, dostępu do bezpiecznych agregatów i kompletności etykiet. COG-BCI tylko ograniczona analiza jednej aktualizacji, bez identyfikacji efektu czasu wyzwolenia. Kontrakt COG-BCI 7/7 PASS z poprzedniego przebiegu, bez zmian. Badania odroczone do kwalifikacji danych i autoryzacji; nie ponawiać wyszukiwania bez nowych przesłanek.
 
 ### Paper milestone P03-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
