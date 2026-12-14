@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Cross-Cultural Transfer of Affective Models Between Polish and Sri Lankan Contexts}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.2, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,6 +18,9 @@ Does an affective representation retain calibration across independently sourced
 H1: Source-only prediction is expected to incur a positive MSE transfer penalty relative to the within-target comparator; estimate each transfer direction separately, without causal attribution to culture. H2: Report calibration and heterogeneity for each target domain; no pooled culture effect. Neither hypothesis has been tested.
 \section{Data, materials and eligibility}
 Separate individuals, settings and corpora; match labels and stimuli; report heterogeneity and uncertainty. Data licensing, annotations, task comparability and reproducible split definitions are preconditions. Where authentic data are unavailable, only clearly labelled synthetic experiments are appropriate; simulated outcomes must never be reported as human or clinical measurements.
+\subsection{Construct and corpus eligibility}
+Prior cross-cultural affect recognition already compares within-domain and between-domain models (\href{https://arxiv.org/abs/2208.00344}{Mathur et al., 2022}); the proposed contribution is a participant-paired error contrast for a common self-reported target, conditional on data eligibility. Standardized affective image norms (\href{https://doi.org/10.3758/s13428-013-0379-1}{Marchewka et al., 2014}) and their cross-cultural evaluation (\href{https://doi.org/10.3389/fpsyg.2017.00274}{Riegel et al., 2017}) offer a stimulus-control precedent, but do not establish the availability of the required two cohorts. Questionnaire measures of habitual emotion experience and expression in Sri Lanka (\href{https://doi.org/10.4038/ouslj.v15i1.7455}{Dissanayake et al., 2020}) do not measure trial-level valence. Likewise, acted or observer-labelled emotion categories cannot be treated as continuous self-reported valence. 
+A candidate corpus must document the person and trial identifiers, domain membership, response referent, scale anchors, stimulus identifiers, common predictors and permission for the intended secondary analysis. Image pleasantness and experienced emotional state must not be pooled as equivalent outcomes. A fixed mapping of compatible scale anchors may harmonize units but cannot establish construct equivalence; target-test distribution statistics must not determine that mapping. No eligible pair of Polish and Sri Lankan corpora has been verified in the targeted metadata search. The proposed contrast is therefore not currently estimable.
 \section{Methods}
 Audit language and stimulus compatibility before grouped external-validation experiments; compare within-domain, transfer and adaptation settings. All model selection and calibration must use training-only data; evaluation must avoid overlap between participants, sessions, households and temporal blocks as appropriate. Fixed seeds, environment manifests and source identifiers are required for repeatability.
 \section{Evaluation protocol and statistics}
