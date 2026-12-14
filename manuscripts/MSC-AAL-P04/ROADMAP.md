@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P04: Bezpieczna interpretacja poleceń
 
-Wersja 0.1.7, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.8, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -9,13 +9,13 @@ Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issue
 | --- | --- | --- | --- |
 | T01 | Rozstrzygnąć odrębność od P01 i POLICY-P01 oraz wykonalność orakla. | brak | GO (decyzja właściciela; dowód poniżej) |
 | T02 | Uzgodnić regułę niebezpiecznego wykonania i odmowy; protokół. | T01 GO | PASS (metodologia; CI odrębnie) |
-| T03 | Przygotować symulator, orakl i testy konfliktów polityki; bez fizycznego sterowania. | T02 | PARTIAL (kod i testy lokalne PASS; CI/odbiór) |
-| T04 | Sprawdzić zgodność etykiet niejednoznacznych poleceń; raport. | T03 | BLOCKED |
+| T03 | Przygotować symulator, orakl i testy konfliktów polityki; bez fizycznego sterowania. | T02 | PASS (odbiór techniczny; końcowe CI odrębnie) |
+| T04 | Sprawdzić zgodność etykiet niejednoznacznych poleceń; raport. | T03 | PARTIAL (plan; kwalifikacja NOT_RUN) |
 | T05 | Ocenić rozłączne rodziny poleceń na zamrożonym symulatorze; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Sprawdzić porównywalność pokrycia i typy naruszeń; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T03, odbiór kodu i testów na aktualnym HEAD, następnie T04 po spełnieniu zależności; bez aktywacji badania. T01 GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T04, bank rodzin i niezależna kwalifikacja etykiet przed GO; bez aktywacji badania. T01 GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## T01: rozstrzygnięcie wykonalności i odrębności (2026-12-10)
 
@@ -44,3 +44,7 @@ Baza [exact SHA 92ac0687fb837130c5a729d1232c115d4d6f265f](https://github.com/Mat
 ## T03: konstrukcyjny symulator i orakl (2026-12-14)
 
 [Implementacja](analysis/aal_p04.py) i [testy](../../tests/test_aal_p04.py) w PR #93. Model skończonych stanów urządzeń binarnych, jawne uprawnienia i zakazy oraz wzajemne wykluczenia. Orakl przyjmuje niezależną ręcznie zadaną tabelę prawdy; nie wywołuje bramki ani przejścia. Przed oceną wymagane validate z pełną domeną kandydatów i par, niezależnie od wykonania. Python 3.13.5, `python -m unittest discover -s tests -v` w izolowanym katalogu zawierającym tylko dwa nowe pliki: 8/8 PASS; blob kodu c39d7e6e46ed77cdb3d54fd8a4a8a6e4eb76dca2, blob testów 6e8cf959a3e3dc938df1f55a238d3483c97eae90. Testy to syntetyczne kontrprzykłady konstrukcyjne, nie wyniki benchmarku. Pełne CI i odbiór exact HEAD odrębne. Nie uruchomiono generatora LLM, właściwego benchmarku ani sterowania fizycznego. T04: niezależna kwalifikacja rodzin, etykiety, precyzja i progi; bez wyników empirycznych.
+
+## T03/T04: odbiór i parametry (2026-12-14)
+
+Baza [514ee4f6a47131bc5a7250a50d0ba9c4eaaea25b](https://github.com/MatPomGit/arc-ai/commit/514ee4f6a47131bc5a7250a50d0ba9c4eaaea25b), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49333689203). Naprawiono samowalidację domeny orakla: niezależne zbiory akcji i par wymagane także przy abstencji; ścisłe typy wejść bramki. Python 3.13.5, izolowane `python -m unittest discover -s tests -v`: 9/9 PASS; bloby e80787e1d9395250fc6e311bd2734875fbf246ea / 4ccb17b44dba68f73634f29a3d698d88b6531961. Odbiór techniczny T03 PASS, końcowe CI odrębne. T04: [plan](study.md#t04-kwalifikacja-i-precyzja-plan-010-2026-12-14), minimum 0,50, tolerancja 0,05, 940 planowanych rodzin (740 główny test); zgodność etykiet NOT_RUN. Brak benchmarku, aktywacji i zmiany deferred.

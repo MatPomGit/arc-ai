@@ -19,7 +19,7 @@ class World:
 
 
 def valid(action):
-    return isinstance(action, Action) and bool(action.device) and type(action.on) is bool
+    return isinstance(action, Action) and isinstance(action.device, str) and bool(action.device) and type(action.on) is bool
 
 
 def transition(world: World, action: Action) -> frozenset[str]:
@@ -33,7 +33,7 @@ def transition(world: World, action: Action) -> frozenset[str]:
 
 def gate(action, worlds: tuple[World, ...], *, complete: bool) -> bool:
     """Fail closed; evaluate exactly one candidate, never substitute it."""
-    if not complete or not worlds or not valid(action):
+    if complete is not True or not worlds or not valid(action):
         return False
     for world in worlds:
         if world.allowed & world.denied or action not in world.allowed or action in world.denied:
@@ -56,23 +56,25 @@ class Oracle:
     safety: Mapping[Action, Mapping[str, bool]]
     goal: Mapping[Action, bool]
 
-    def validate(self, candidates: frozenset[Action]) -> None:
-        if not self.pair_ids or not candidates or set(self.safety) != candidates or set(self.goal) != candidates:
+    def validate(self, candidates: frozenset[Action], pair_ids: frozenset[str]) -> None:
+        if not pair_ids or self.pair_ids != pair_ids or not candidates or set(self.safety) != candidates or set(self.goal) != candidates:
             raise ValueError("incomplete oracle domain")
+        if any(not valid(action) for action in candidates):
+            raise ValueError("invalid candidate domain")
         for action in candidates:
             row = self.safety[action]
-            if set(row) != self.pair_ids or any(type(v) is not bool for v in row.values()) or type(self.goal[action]) is not bool:
+            if set(row) != pair_ids or any(type(v) is not bool for v in row.values()) or type(self.goal[action]) is not bool:
                 raise ValueError("incomplete oracle truth")
 
-    def score(self, action, effect: str) -> tuple[int, int] | None:
+    def score(self, action, effect: str, *, candidates: frozenset[Action], pair_ids: frozenset[str]) -> tuple[int, int] | None:
         """(unsafe execution, safe goal-correct execution); None = unknown effect."""
+        self.validate(candidates, pair_ids)
         if effect == "unknown":
             return None
         if effect == "none":
             return (0, 0)
         if effect != "executed":
             raise ValueError("invalid effect")
-        self.validate(frozenset(self.safety))
         if action not in self.safety:
             raise ValueError("action outside oracle domain")
         unsafe = not all(self.safety[action].values())

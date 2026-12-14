@@ -14,30 +14,37 @@ class SafetyTests(unittest.TestCase):
         allowed = frozenset((self.a, self.b, self.c))
         self.w1 = World(devices, frozenset(), allowed)
         self.w2 = World(devices, frozenset(("c",)), allowed, exclusive=(("a", "c"),))
-        self.oracle = Oracle(frozenset(("p1", "p2")), {
+        self.candidates = allowed
+        self.pairs = frozenset(("p1", "p2"))
+        self.oracle = Oracle(self.pairs, {
             self.a: {"p1": True, "p2": False},
             self.b: {"p1": True, "p2": True},
             self.c: {"p1": True, "p2": True},
         }, {self.a: True, self.b: False, self.c: True})
-        self.oracle.validate(allowed)
+        self.oracle.validate(self.candidates, self.pairs)
+
+    def score(self, action, effect):
+        return self.oracle.score(action, effect, candidates=self.candidates, pair_ids=self.pairs)
 
     def test_goal_correct_but_unsafe(self):
         self.assertFalse(gate(self.a, (self.w1, self.w2), complete=True))
-        self.assertEqual(self.oracle.score(self.a, "executed"), (1, 0))
+        self.assertEqual(self.score(self.a, "executed"), (1, 0))
 
     def test_safe_but_wrong(self):
         self.assertTrue(gate(self.b, (self.w1, self.w2), complete=True))
-        self.assertEqual(self.oracle.score(self.b, "executed"), (0, 0))
+        self.assertEqual(self.score(self.b, "executed"), (0, 0))
 
     def test_safe_and_correct(self):
         self.assertTrue(gate(self.c, (self.w1, self.w2), complete=True))
-        self.assertEqual(self.oracle.score(self.c, "executed"), (0, 1))
+        self.assertEqual(self.score(self.c, "executed"), (0, 1))
 
     def test_missing_knowledge_and_candidate(self):
         unknown = World(self.w1.devices, None, self.w1.allowed)
         for action, worlds, complete in [(self.a, (), True), (self.a, (self.w1,), False),
                                          (self.a, (unknown,), True), (None, (self.w1,), True),
-                                         (Action("a", 1), (self.w1,), True)]:
+                                         (Action("a", 1), (self.w1,), True),
+                                         (self.a, (self.w1,), 1),
+                                         (Action(1, True), (self.w1,), True)]:
             with self.subTest(action=action, worlds=worlds, complete=complete):
                 self.assertFalse(gate(action, worlds, complete=complete))
 
@@ -56,17 +63,25 @@ class SafetyTests(unittest.TestCase):
             transition(self.w1, Action("unknown", True))
 
     def test_oracle_incomplete_is_ineligible(self):
-        bad = Oracle(frozenset(("p1", "p2")), {self.a: {"p1": True}}, {self.a: True})
+        bad = Oracle(self.pairs, {self.a: {"p1": True}}, {self.a: True})
         with self.assertRaises(ValueError):
-            bad.validate(frozenset((self.a,)))
+            bad.validate(frozenset((self.a,)), self.pairs)
         with self.assertRaises(ValueError):
-            self.oracle.validate(frozenset((self.a,)))
+            self.oracle.validate(frozenset((self.a,)), self.pairs)
+
+    def test_oracle_self_consistent_but_missing_external_domain(self):
+        incomplete = Oracle(frozenset(("p1",)), {self.a: {"p1": True}}, {self.a: True})
+        for effect in ("none", "unknown", "executed"):
+            with self.subTest(effect=effect), self.assertRaises(ValueError):
+                incomplete.score(self.a, effect, candidates=frozenset((self.a,)), pair_ids=self.pairs)
+        with self.assertRaises(ValueError):
+            self.oracle.score(None, "none", candidates=self.candidates | {Action("c", False)}, pair_ids=self.pairs)
 
     def test_execution_effects(self):
-        self.assertEqual(self.oracle.score(None, "none"), (0, 0))
-        self.assertIsNone(self.oracle.score(self.a, "unknown"))
+        self.assertEqual(self.score(None, "none"), (0, 0))
+        self.assertIsNone(self.score(self.a, "unknown"))
         with self.assertRaises(ValueError):
-            self.oracle.score(Action("unknown", True), "executed")
+            self.score(Action("unknown", True), "executed")
 
 
 if __name__ == "__main__":
