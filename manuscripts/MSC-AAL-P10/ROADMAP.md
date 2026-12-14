@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P10: Minimalny zestaw sensorów
 
-Wersja 0.1.6, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.7, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -38,3 +38,5 @@ Kandydat do walidacji zewnętrznej: [CASAS raw v1, 23.07.2025](https://doi.org/1
 Rekomendacja metodologiczna: warunkowe GO dla syntetycznej, skończonej ścieżki metodologicznej po odbiorze T01; bez aktywacji, zamrożenia protokołu, zmiany statusu concept/deferred i bez zgody na benchmark. T01 pozostaje PARTIAL do weryfikacji exact HEAD; T02 do odrębnego odbioru. Issues #20/#21 pozostają otwarte. Pełny audit-live i kwalifikacja danych: UNAVAILABLE/NOT_RUN odpowiednio; brak nowych kosztów.
 
 E4.0 (PR #96, E3-96-01–03; baza recenzji `cb5d2ceec6b67514f92d5de802e769590f0337d2`): uzupełniono siedem zweryfikowanych rekordów bibliograficznych, APA/biber i spójne cytowania; poprawiono metadane Junnila/Laihonen oraz Sela Perelman. Zdefiniowano koszt redundancji i utratę wykonalności, przypadki zerowej różnicy i pustego zbioru par, warunek bez awarii oraz okna bez przecieku etykiet. Zachowano główny estymand; dodano P11 w study.md, rozdzielono twierdzenie i cele ewaluacji. Odbiór E5 wymaga kontroli spójności i kompilacji finalnego HEAD. T01 PARTIAL, brak aktywacji i benchmarku.
+
+E4.0 (E5-96-01, PR #96): na podstawie [logu CI](https://github.com/MatPomGit/arc-ai/actions/runs/49339315715/job/151829845011) dla `2b18eb05a1da5e5e648c91e36aeffe4559e05b63` uzupełniono wyłącznie zależności wspólnej kompilacji o texlive-latex-extra (csquotes), texlive-bibtex-extra (biblatex APA) i biber wraz z kontrolą ich obecności. Bez zmian uprawnień, triggerów, izolacji, zakresu testów ani kryteriów CI. Skrócono i podzielono akapit literaturowy oraz dodano 1em emergencystretch; brak zmian merytorycznych. Nowy HEAD wymaga pozytywnej kompilacji i CI. T01 PARTIAL, brak aktywacji badań.
