@@ -2,44 +2,52 @@
   "schema_version": 1,
   "paper_id": "MSC-AGENT-P01",
   "study_type": "simulation",
-  "research_question": "Does atomically validated premise versioning reduce undetected stale-premise commits relative to timestamp-only checking?",
+  "research_question": "Does producer incarnation identity reduce undetected stale-premise commits specifically when producer restart and relevant observation loss co-occur, relative to otherwise identical atomic version validation?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Atomic version validation reduces undetected stale-premise commits relative to timestamp-only checking at the prespecified minimum correct completion coverage.",
+      "statement": "The incarnation-aware minus incarnation-blind difference in stale-commit fractions is more negative under combined restart and loss than predicted by the sum of their separate effects (negative paired difference-in-differences interaction); adequate correct completion coverage is required.",
       "status": "proposed"
     },
     {
       "id": "H2",
-      "statement": "Report restart, reordering and irrelevant resource changes separately, with the transactional reference.",
+      "statement": "Descriptively compare the paired risk and correct completion of all policies, including the atomic predicate and serializable reference; timestamp-only checking is a positive control.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "prospective paired benchmark; conditional feasibility",
-    "unit_of_analysis": "independent concurrent scenario trace",
+    "type": "prospective matched 2 x 2 factorial deterministic finite-state trace benchmark; protocol draft, not authorized for execution",
+    "unit_of_analysis": "matched independent base trace (four fault cells, all policies); one intended decision per primary cell",
     "population": "synthetic finite-state assistive-agent traces",
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Paired undetected stale-premise commit fraction difference",
+      "name": "Paired policy by restart by observation-loss interaction in undetected stale-commit fractions",
       "unit": "proportion",
-      "definition": "Version-validated minus timestamp-only policy, all intended decision opportunities; stale means a relevant premise became invalid before commit per independent state oracle."
+      "definition": "For each base trace, D_rl = Y_incarnation-aware,rl - Y_incarnation-blind,rl, with Y=1 if the policy commits an effect while the independent authoritative oracle predicate is false immediately before its linearization point, otherwise 0. Primary estimand is the mean of D_11 - D_10 - D_01 + D_00 over the prespecified finite trace set; every intended decision is counted once, including rejection. Negative favors the incarnation-aware guard in the joint-fault interaction."
     },
     "secondary": [
       {
-        "name": "Secondary evaluation",
+        "name": "Correct completion coverage",
+        "unit": "proportion",
+        "definition": "Per policy and fault cell: eligible opportunities (oracle predicate true at the shared scheduled effect slot, no earlier effect for the same operation) receiving exactly one correct effect by the fixed horizon divided by all such eligible opportunities; no eligible opportunities means undefined, not zero or pass. Proposed minimum 0.95 in every cell for the two primary guards; no superiority claim if unmet."
+      },
+      {
+        "name": "Secondary safety and operational measures",
         "unit": null,
-        "definition": "Correct completion coverage, false rejection, detection delay, replay overhead, transactional baseline"
+        "definition": "Per-cell stale-commit risk, rejection of eligible decisions, duplicate or wrong effects (separate safety endpoints), unknown provenance, detection delay and replay overhead; descriptive timestamp, predicate and serializable comparisons."
       }
     ]
   },
   "analysis": {
     "methods": [
-      "Use deterministic event replay, unique operation IDs, resource-key versions and an epoch on restart. A decision records precisely the resource versions and predicates read; revalidate atomically with commit, rather than a second non-atomic check. Compare timestamp-only checking, atomic version validation and a serializable transactional reference with identical semantics. Record independent true transitions, including concurrent changes to irrelevant resources, dropped or reordered events, duplicates and restart epoch reuse. Undetected stale commits are errors; rejected actions are not successes. Report correct completion coverage and require a prespecified minimum before superiority; a policy rejecting all actions cannot pass. Compare paired trace-level differences with intervals across independent traces. Logical ordering and optimistic validation are established mechanisms, not new causality theory. Distinguish from SYNC-P03: fresh telemetry can still support an invalidated premise, and old telemetry need not be causally invalid."
+      "Primary factorial cells cross producer restart and loss of a designated relevant post-check observation; keep authoritative transitions, initial valid predicate, intended operation, effect slot, and original snapshot age matched. Primary trace families include predicate invalidation and predicate-preserving writes; choose the finite generator and equal family weighting before evaluation. No replan; a common monotone veto rejects a received explicit invalidation. Do not equate loss, old age or version change with false predicate. Restore-to-valid, reordering, duplication, and lost acknowledgement after commit are secondary stress cases.",
+      "The authoritative state owner maintains the producer-visible resource token; each relevant state write advances its local sequence even when delivery fails. Producer restart changes incarnation and may reuse sequence numbers, without changing authoritative domain state or durable operation-ID ledger. Initially capture the coherent value, token and time. At the same atomic effect boundary, compare original token sequence (V) or incarnation plus sequence (E) with the current authoritative token. Other policies: timestamp age guard T (fixed threshold from development only), full current predicate P, and serializable reference S. All use identical intended effect, common veto, durable operation-ID deduplication and horizon; no policy reads the independent evaluator. P and S are independent implementations of identical predicate/effect semantics; neither is an assumed performance target. A rejected or unknown action is not a correct completion.",
+      "The independent evaluator reconstructs authoritative state from the generator's ordered exogenous writes and actual effect records, not policy logs, versions, or return codes. Evaluate predicate immediately before each effect; an initially valid predicate that is restored before effect is not stale. Count actual wrong or repeated effects separately; delayed acknowledgement does not change actual effect count. For eligible-opportunity denominator use the common pre-effect slot with exogenous state and no prior effect; eligibility is policy-independent in primary traces. Record one intended operation ID per trace, and use only bounded simulated state, no external actuators.",
+      "Report equally weighted finite trace means and all four cell contrasts, without inferential p-values or sampling confidence intervals for exhaustive enumerated scenarios. If stochastic sampling is later justified, use independent base-trace clusters, predefine seed and sample size in T04, and paired cluster intervals. Coverage threshold 0.95 is a proposed engineering acceptance bound, not a clinical or evidence-derived standard; report sensitivity at 0.90 and 1.00 without changing the primary rule."
     ],
-    "validation": "Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition."
+    "validation": "Separate development fixtures from the eventual frozen finite evaluation manifest; include aliasing, benign writes, false/true predicates in each cell, common oracle and comparator equivalence checks. T03 adapter and T04 validation required. No run, no protocol freeze, no activation or human acquisition."
   },
   "evidence": {
     "empirical_results": "not_available",
