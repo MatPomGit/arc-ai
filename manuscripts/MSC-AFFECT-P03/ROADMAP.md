@@ -22,7 +22,7 @@ Demonstrate within-person adaptation vs equal-label retrain and fixed model, ses
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: NOT_VERIFIED (częściowe dowody 2026-12-14). [Raport P03-M0](results/P03-evidence.md), commit `ae4da74c082d9277ba47f4d6157ec8b50e09be72`: ukierunkowany przegląd, COG-BCI jako kandydat bez EEG, rozdzielenie RSME, trudności i zachowania. Licencja i schemat rekordów, testy kontraktu oraz zamrożenie definicji pozostają do weryfikacji; nie zamykać M0.
 
 ### Paper milestone P03-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
@@ -34,7 +34,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 ### Concrete tasks (each checkbox is an independent JRA work unit)
 - [ ] Audit longitudinal personalization/concept-drift literature including practice effects
 - [ ] Choose strictly local webcam/Leap proxies; Muse raw streams only if approved and available
-- [ ] Distinguish task difficulty, self-report and behavior rather than assuming latent workload truth
+- [x] Distinguish task difficulty, self-report and behavior rather than assuming latent workload truth ([dowód](results/P03-evidence.md))
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
 ### Deliverable
