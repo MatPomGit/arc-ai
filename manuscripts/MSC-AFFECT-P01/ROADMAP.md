@@ -16,17 +16,17 @@ Verify actual access and rights for DEAP, DREAMER and AMIGOS; evaluate grouped L
 - [ ] JRA-4: Reproduce with independent review and write IEEE-style paper
 
 ### Acceptance / G0–G4 publication gates
-Group-safe subject/corpus transfer results, full vs sparse baseline, calibration and session/subject CI; honest limitations.
+Group-safe within-corpus full vs sparse baseline, calibration and participant-level CI; cross-corpus transfer only if a second corpus qualifies; honest limitations.
 
 **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
 
 ## M0
 
-Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+Status: NOT_VERIFIED (częściowe dowody M0, 2026-12-14). [Macierz literatury](results/P01-evidence.md), [audyt danych i montażu](results/P01-audit.md), commit dowodowy `75e3d3f0a95c4b6b68f7e41a71c1d86cf866d38f`. Przegląd ukierunkowany, nie systematyczny; FACED warunkowy, brak kwalifikacji danych i referencji. Checklisty pozostają otwarte. Weryfikacja czterech najbliższych pełnych tekstów, licencji, semantyki walencji i referencji akwizycji FACED oraz warunku wspólnej referencji: commit dowodowy `eb4800c85f35f664d804f1b2c9bce7045153ca33`. Nadal brak S2/S3, operatora po konwersji i potwierdzenia dostępu do danych. Dalsza ekstrakcja 5 pozycji i decyzja o jednym warunkowym korpusie FACED, odroczenie cross-corpus, wyłączenie GAMEEMO v3: commit dowodowy `935f47e0cf160ab2f6bf2067ca312f49d99da375`. Pozostałe trzy pełne teksty oraz autorytatywna mapa/referencja i kwalifikacja dostępu FACED wymagają nowych dowodów. Nie powtarzać odczytów bez nowego wejścia. M1 i badania empiryczne odroczone; rozliczyć wykonany zakres PR niezależnie od odbioru M0. Ujednolicenie pytania w manuskrypcie: `8da0f0de2af0848712b40c063fe483b0c12a1997`.
 
 ### Paper milestone P01-M0 · Feasibility, novelty and evidence audit
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
-**Scope:** subject/corpus-disjoint low-channel EEG affect transfer. **Prospective local participants:** public data only, N=0.
+**Scope:** participant-disjoint within-corpus low-channel EEG comparison; cross-corpus transfer only with a second qualified corpus. **Prospective local participants:** public data only, N=0.
 **Priority:** P0 critical foundation.
 
 **Objective:** Determine novel comparison of sparse-channel EEG, reference montage and cross-corpus domain shift.
@@ -41,7 +41,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 `results/P01-evidence.md` and `results/P01-audit.md`. Restricted data/recordings stay offline and excluded from Git.
 
 ### Go/no-go acceptance criteria
-All candidate corpora have documented rights, channel provenance and a genuine differentiation from prior low-channel transfer work; otherwise revise scope.
+The primary corpus has documented rights and channel provenance, and the comparison has documented scientific value; any additional corpus must independently qualify before cross-corpus inference.
 
 ### Dependencies
 Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
@@ -55,14 +55,14 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 
 ### Paper milestone P01-M1 · Pre-registered experimental protocol
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
-**Scope:** subject/corpus-disjoint low-channel EEG affect transfer. **Prospective local participants:** public data only, N=0.
+**Scope:** participant-disjoint within-corpus low-channel EEG comparison; cross-corpus transfer only with a second qualified corpus. **Prospective local participants:** public data only, N=0.
 **Priority:** P0 critical foundation.
 
 **Objective:** Freeze hypothesis and compatibility protocol for corpus, person and channel shift.
 
 ### Concrete tasks (each checkbox is an independent JRA work unit)
 - [ ] Define primary endpoint: participant-level CCC for continuous valence; MSE secondary; classification metrics only for a separately justified alternative target
-- [ ] Specify grouped LOSO/nested validation and a held-out corpus only where targets are harmonizable
+- [ ] Specify participant-disjoint lockbox and grouped inner validation; LOSO descriptive; optional held-out corpus only where targets are harmonizable
 - [ ] Fix channel configurations, participant identifiers, metadata, exclusion rules, negative shuffled-label control
 - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
 
@@ -84,7 +84,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 
 ### Paper milestone P01-M2 · Dataset, instrument and quality-assurance pipeline
 **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](study.md)
-**Scope:** subject/corpus-disjoint low-channel EEG affect transfer. **Prospective local participants:** public data only, N=0.
+**Scope:** participant-disjoint within-corpus low-channel EEG comparison; cross-corpus transfer only with a second qualified corpus. **Prospective local participants:** public data only, N=0.
 **Priority:** P0 critical foundation.
 
 **Objective:** Implement EEG corpus loaders and auditable preprocessing.
@@ -127,7 +127,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 
 **Deliverables:** `results/P01-baselines.md`, `configs/` and reproducible evaluation code; keep large/personal/licensed data outside Git.
 
-**Acceptance / gate:** Baseline tables include independent subject/corpus results, error bars and correct units. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
+**Acceptance / gate:** Baseline tables include held-out participant results, error bars and correct units; include held-out corpus results only if the optional second corpus qualifies. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
 
 ## M4
 
@@ -152,7 +152,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 **Publication epic:** niniejsza roadmapa. **Milestone:** P01-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
 
 ### Validation sub-units (independently verifiable JRA)
-- [ ] Perform LOSO and truly held-out corpus testing only for harmonizable labels
+- [ ] Perform descriptive LOSO sensitivity analysis; optional truly held-out corpus testing only for qualified harmonizable labels
 - [ ] Ablate mask/channel-count/reference and dataset normalization; include label-shuffle controls
 - [ ] Compute subject-clustered confidence intervals and identify failed transfers and confounding factors
 - [ ] Document frozen protocol deviations and verify test set was not used for iterative model choices
@@ -170,7 +170,7 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 
 ### Deliverables (JRA units)
 - [ ] Complete IEEE-style IMRaD manuscript with channel/reference transfer diagrams and clear electrode geometry limitations
-- [ ] Include dataset rights, held-out subject/corpus splits, baseline/ablation and subject-clustered uncertainty
+- [ ] Include dataset rights, held-out participant splits (corpus splits if qualified), baseline/ablation and subject-clustered uncertainty
 - [ ] Freeze reproducibility manifest/code/figure generation, journal-fit/novelty check and submission checklist
 - [ ] Freeze final main manuscript, sources/bibliography, tables/figures with axes and units, funding/data/AI-use disclosure as required
 - [ ] Re-run code and tests independently from instructions; record exact version and protocol deviations
