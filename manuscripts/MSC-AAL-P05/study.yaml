@@ -18,7 +18,7 @@
   "design": {
     "type": "prospective paired benchmark; conditional feasibility",
     "unit_of_analysis": "independent household or synthetic household trajectory",
-    "population": "chronological labeled ADL traces or explicit synthetic households",
+    "population": "proposed fully synthetic chronological household trajectories; real CASAS data excluded from current pathway pending independent eligibility and authorization",
     "sample_size": null
   },
   "outcomes": {
@@ -39,7 +39,7 @@
     "methods": [
       "Use a simple regularized multinomial logistic classifier with sliding-window updates and a fixed-size replay buffer. Compare frozen, periodic and drift-triggered versions with identical feature schema, label allowance and label-release times. A sensor outage is an observation shift, not automatically a routine change; inject them independently in synthetic trajectories with known change points. Use test-before-train chronological replay, never future labels or test-derived drift thresholds. Fix the horizon, class set, label budget and a maximum acceptable forgetting margin during development; if the margin is breached report the primary result without a successful adaptation claim. Hold out entire households, use paired household differences and resample independent homes or synthetic trajectories, not windows. Real routine-change conclusions require eligible independently labeled homes; synthetic results only establish behavior under the specified generator."
     ],
-    "validation": "Disjoint development/calibration/test homes, paired contrasts, eligible source rights, no human acquisition."
+    "validation": "Conditional synthetic-only pathway: disjoint development/calibration/test trajectories; independently specified latent routine shifts and observation masks; paired contrasts; no participant records or acquisition. Real data require separate eligibility and authorization. Construction feasibility only, no generator qualification or research activation."
   },
   "evidence": {
     "empirical_results": "not_available",
