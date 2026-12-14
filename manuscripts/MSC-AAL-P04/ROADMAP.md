@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P04: Bezpieczna interpretacja poleceń
 
-Wersja 0.1.11, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.12, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -51,4 +51,4 @@ Baza [514ee4f6a47131bc5a7250a50d0ba9c4eaaea25b](https://github.com/MatPomGit/arc
 
 T04: [bank, rewizja i dowody](analysis/T04-bank.md), 940 rodzin / 1880 poleceń; schema 2, projekcja wejścia i komparator, 24/24 testy lokalne PASS. Estymand opisowy. Niezależna recenzja NOT_RUN; brak GO.
 
-E3: poprawiono aliasy bool/int w bramce i oraklu; 2 regresje. CI nowego HEAD: do weryfikacji.
+E3: 2 regresje, [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49357529122). E5: agregacja i pułap pokrycia.
