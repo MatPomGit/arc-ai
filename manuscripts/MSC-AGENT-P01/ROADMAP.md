@@ -1,6 +1,6 @@
 # Roadmap: MSC-AGENT-P01: Proweniencja decyzji
 
-Wersja 0.1.4, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.5, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -50,4 +50,4 @@ GO metodologiczne dla replikacji koncepcyjnej i rozszerzenia: minimalny kontrast
 
 ## T02, E2 (2026-12-14)
 
-Projekt protokołu: [study.yaml, study.md i main.tex, exact SHA](https://github.com/MatPomGit/arc-ai/tree/71213f96ded4dbf2974162bc1d2205e24fcfcaad/manuscripts/MSC-AGENT-P01). Ustalono estymand interakcji, niezależny orakl, wspólne granice efektu, próg pokrycia i plan skończonej enumeracji. T02 PARTIAL: E3–E5 weryfikacja spójności protokołu, kwalifikacja warunków i walidacja techniczna; bez zamrożenia, aktywacji i eksperymentu. T03 dopiero po odbiorze T02.
+Projekt protokołu: [study.yaml, study.md i main.tex, exact SHA](https://github.com/MatPomGit/arc-ai/tree/71213f96ded4dbf2974162bc1d2205e24fcfcaad/manuscripts/MSC-AGENT-P01). Ustalono estymand interakcji, niezależny orakl, wspólne granice efektu, próg pokrycia i plan skończonej enumeracji. T02 PARTIAL. E3: [korekta projektu, exact SHA](https://github.com/MatPomGit/arc-ai/tree/53895c3e032d34242517c40b6d2b697a7f97192a/manuscripts/MSC-AGENT-P01). Wspólny atomowy fallback predykatu usuwa strukturalną abstencję po restarcie; warunkowy argument bezpieczeństwa i kontrprzykład aliasu V w study.yaml. E4–E5: kwalifikacja scenariuszy i walidacja techniczna. Bez zamrożenia, aktywacji i eksperymentu. T03 po odbiorze T02.
