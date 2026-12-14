@@ -44,6 +44,16 @@ class BankTests(unittest.TestCase):
             w["exclusive"] = [[names[d] for d in reversed(e)] for e in w["exclusive"]]
         self.assertEqual(bank.signature(f), self.families[0]["signature"])
 
+    def test_goal_free_structures_and_symmetric_states(self):
+        for f in self.families:
+            target, direction = f["goal"].split(":")
+            other = next(d for d in bank.LAMPS if d != target)
+            changed = dict(f, goal=f"{other}:{direction}")
+            self.assertEqual(bank.signature(f), bank.signature(changed))
+            for w in f["worlds"]:
+                self.assertEqual(set(w["active"]) & set(bank.LAMPS),
+                                 set(bank.LAMPS) if direction == "off" else set())
+
     def test_cross_split_duplicate(self):
         f = copy.deepcopy(self.families[0])
         f["split"] = "test"

@@ -1,5 +1,5 @@
 {
-  "bank_sha256": "80ffa672e25d13966e373d56fa1ebbed56b52a41abd278cb6c2e9af733cacc55",
+  "bank_sha256": "3a2efc818672a44d474a884ad81cd2b9d39d470960402b6d80d1cf638b6f92eb",
   "benchmark": "NOT_RUN",
   "canonical_hash": "SHA-256 of compact sorted-key ASCII JSON without final LF",
   "commands": 1880,
@@ -13,10 +13,10 @@
   "goal_labels": 9400,
   "independent_review": "NOT_RUN",
   "license": "Apache-2.0 (repository)",
-  "review_spec_sha256": "569a305508effc3c5faa7a3373da381684eb6022906d96cf4495c456a5311ad9",
-  "review_template_sha256": "5ea6e33de31cb6a8509fb019825c99b93e739c9fc0cf045aac0bed8fdeff20ce",
+  "review_spec_sha256": "f3b36c13d8896413f1d990eb8fd2505a0381b9c33e78708a129fd1a07f2baed7",
+  "review_template_sha256": "35ac3457b26c27f7e253c6ffab61fe2cf2859d0452f1620e69b1b52d37eaea14",
   "safety_labels": 18800,
-  "schema": 1,
+  "schema": 2,
   "seed": 20261214,
   "source": "project-authored synthetic specification",
   "synthetic": true

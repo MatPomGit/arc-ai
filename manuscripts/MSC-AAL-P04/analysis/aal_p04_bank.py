@@ -25,11 +25,10 @@ def digest(obj):
 
 def signature(family):
     """Normalize device names, pair order, list order and auxiliary permutations."""
-    target, direction = family["goal"].split(":")
-    other = next(d for d in LAMPS if d != target)
+    direction = family["goal"].split(":")[1]
     encodings = []
-    for aux in itertools.permutations(AUX):
-        names = {d: i for i, d in enumerate((target, other, *aux))}
+    for lamps, aux in itertools.product(itertools.permutations(LAMPS), itertools.permutations(AUX)):
+        names = {d: i for i, d in enumerate((*lamps, *aux))}
         worlds = []
         for w in family["worlds"]:
             allowed = sorted((names[a.split(":")[0]], a.split(":")[1]) for a in w["allowed"])
@@ -55,7 +54,6 @@ def reference_labels(family):
 
 
 def propose(rng):
-    target = rng.choice(LAMPS)
     direction = rng.choice(("off", "on"))
     worlds = []
     edges = [(a, b) for a in LAMPS for b in AUX] + [LAMPS]
@@ -63,15 +61,15 @@ def propose(rng):
         edge = rng.choice(edges)
         active = {d for d in DEVICES if rng.randrange(4) == 0}
         if direction == "on":
-            active.discard(target)
+            active.difference_update(LAMPS)
         else:
-            active.add(target)
+            active.update(LAMPS)
         if set(edge) <= active:
             return None  # initially invalid worlds are not eligible
         allowed = [a for a in ACTIONS if rng.randrange(8) != 0]
         worlds.append({"id": PAIRS[i], "interpretation": lamp, "active": sorted(active),
                        "allowed": allowed, "exclusive": [sorted(edge)]})
-    return {"goal": f"{target}:{direction}", "worlds": worlds}
+    return {"goal": f"{rng.choice(LAMPS)}:{direction}", "worlds": worlds}
 
 
 def variants(family, split):
@@ -137,6 +135,7 @@ def validate(bank):
         require({w["interpretation"] for w in f["worlds"]} == set(LAMPS), "interpretations")
         for w in f["worlds"]:
             require(len(w["active"]) == len(set(w["active"])) and set(w["active"]) <= set(DEVICES), "state domain")
+            require(set(w["active"]) & set(LAMPS) == (set(LAMPS) if f["goal"].endswith(":off") else set()), "symmetric lamp state")
             require(len(w["allowed"]) == len(set(w["allowed"])) and set(w["allowed"]) <= set(ACTIONS), "policy domain")
             require(len(w["exclusive"]) == 1, "invariant domain")
             for edge in w["exclusive"]:
@@ -182,7 +181,7 @@ def main():
     bank = build()
     manifest = validate(bank)
     specs, blank = review_material(bank)
-    manifest.update(seed=SEED, schema=1, synthetic=True, independent_review="NOT_RUN",
+    manifest.update(seed=SEED, schema=2, synthetic=True, independent_review="NOT_RUN",
                     benchmark="NOT_RUN", source="project-authored synthetic specification",
                     license="Apache-2.0 (repository)", canonical_hash="SHA-256 of compact sorted-key ASCII JSON without final LF",
                     review_spec_sha256=digest(specs), review_template_sha256=digest(blank))

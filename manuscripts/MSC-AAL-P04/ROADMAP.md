@@ -1,6 +1,6 @@
 # Roadmap: MSC-AAL-P04: Bezpieczna interpretacja poleceń
 
-Wersja 0.1.9, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.10, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
@@ -49,4 +49,4 @@ Baza [exact SHA 92ac0687fb837130c5a729d1232c115d4d6f265f](https://github.com/Mat
 
 Baza [514ee4f6a47131bc5a7250a50d0ba9c4eaaea25b](https://github.com/MatPomGit/arc-ai/commit/514ee4f6a47131bc5a7250a50d0ba9c4eaaea25b), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49333689203). Naprawiono samowalidację domeny orakla: niezależne zbiory akcji i par wymagane także przy abstencji; ścisłe typy wejść bramki. Python 3.13.5, izolowane `python -m unittest discover -s tests -v`: 9/9 PASS; bloby e80787e1d9395250fc6e311bd2734875fbf246ea / 4ccb17b44dba68f73634f29a3d698d88b6531961. Odbiór techniczny T03 PASS, końcowe CI odrębne. T04: [plan](study.md#t04-kwalifikacja-i-precyzja-plan-010-2026-12-14), minimum 0,50, tolerancja 0,05, 940 planowanych rodzin (740 główny test); zgodność etykiet NOT_RUN. Brak benchmarku, aktywacji i zmiany deferred.
 
-T04 (2026-12-14): [bank, dowody i ograniczenia](analysis/T04-bank.md), baza 7bd33c9473645baf658a30d3a1759ad1e02038ef, 940 rodzin / 1880 poleceń, 7/7 testów lokalnych PASS. Niezależna recenzja NOT_RUN; brak GO.
+T04: [bank, rewizja i dowody](analysis/T04-bank.md), 940 rodzin / 1880 poleceń; schema 2, projekcja wejścia i komparator, 24/24 testy lokalne PASS. Estymand opisowy. Niezależna recenzja NOT_RUN; brak GO.
