@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Selective Face Identity Assistance for People with Prosopagnosia}
+\author{Mateusz Pomianek}
+\date{Concept draft, version 0.1.0, 2026-12-16}
+% scientific_owner: Mateusz Pomianek (MatPomGit)
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a selective identity assistant reduce false identifications while preserving usable correct-identification coverage? Offline benchmark using synthetic or properly licensed, consented face sets and opt-in known-person galleries; include unknown identities and changes in illumination or viewpoint. No covert identification. This is a prospective concept without empirical results.
+\end{abstract}
+\section{Research question and hypothesis}
+Allowing abstention and user confirmation reduces erroneous identity suggestions relative to forced identification at an explicitly reported coverage.
+\section{Proposed method}
+Offline benchmark using synthetic or properly licensed, consented face sets and opt-in known-person galleries; include unknown identities and changes in illumination or viewpoint. No covert identification. Eligible opt-in image data or synthetic identities; no patient recruitment at this stage
+\section{Outcome and analysis}
+False accepted identity suggestions per eligible encounter. Wrong named suggestions divided by all prespecified eligible encounters at matched coverage; distinguish known and unknown identities. Identity-disjoint train/calibration/test sets; compare fixed thresholds and forced identification, quantify uncertainty by identity clustering.
+\section{Scope and limitations}
+Identity assistance is opt-in and limited to consenting known persons. Clinical usefulness is not inferred from benchmark performance. Distinct from object recognition assistance in MSC-AGN-P01. The protocol, eligibility and evidence base are not yet established.
+\end{document}

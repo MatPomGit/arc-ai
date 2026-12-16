@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AGN-P02",
+  "study_type": "methods",
+  "research_question": "Can a selective identity assistant reduce false identifications while preserving usable correct-identification coverage?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Allowing abstention and user confirmation reduces erroneous identity suggestions relative to forced identification at an explicitly reported coverage.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Offline benchmark using synthetic or properly licensed, consented face sets and opt-in known-person galleries; include unknown identities and changes in illumination or viewpoint. No covert identification.",
+    "unit_of_analysis": "Independent identity; images nested within identity",
+    "population": "Eligible opt-in image data or synthetic identities; no patient recruitment at this stage",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "False accepted identity suggestions per eligible encounter",
+      "unit": "proportion",
+      "definition": "Wrong named suggestions divided by all prespecified eligible encounters at matched coverage; distinguish known and unknown identities."
+    },
+    "secondary": [
+      {
+        "name": "Correct coverage, abstention rate and calibration",
+        "unit": null,
+        "definition": "Prespecify separate definitions and reporting in the protocol."
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Identity-disjoint train/calibration/test sets; compare fixed thresholds and forced identification, quantify uncertainty by identity clustering."
+    ],
+    "validation": "Confirm scientific contribution, dataset rights, reference rubric and decision thresholds before freezing the protocol."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

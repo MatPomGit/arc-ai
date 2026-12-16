@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-APH-P01",
+  "study_type": "methods",
+  "research_question": "Does uncertainty-aware multimodal language assistance preserve intended meaning more reliably than text-only suggestions?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "At comparable suggestion coverage, multimodal assistance with explicit confirmation reduces intent-mismatch errors relative to a text-only baseline.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Offline benchmark with matched communication scenarios, ambiguous inputs and an explicit clarification option; compare text-only and multimodal suggestions with the same available task information. Start with synthetic scenarios; qualify licensed data and human ratings separately.",
+    "unit_of_analysis": "Independent communication scenario; variants nested within scenario",
+    "population": "Synthetic communication scenarios; later eligible, consented aphasia data if approved",
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Incorrect interpretation per eligible scenario at matched suggestion coverage",
+      "unit": "proportion",
+      "definition": "Number of accepted suggestions inconsistent with a prespecified intent reference divided by eligible scenarios; report coverage and abstention separately."
+    },
+    "secondary": [
+      {
+        "name": "Clarification rate, latency and semantic adequacy",
+        "unit": null,
+        "definition": "Prespecify separate definitions and reporting in the protocol."
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Paired scenario-level error differences and uncertainty intervals; report coverage-error curves with thresholds fixed on development cases. Independent clinical and linguistic review of the reference rubric."
+    ],
+    "validation": "Confirm scientific contribution, dataset rights, reference rubric and decision thresholds before freezing the protocol."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
