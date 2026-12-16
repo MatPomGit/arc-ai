@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Uncertainty-Aware Multimodal AI for Communication Support in Aphasia}
+\author{Mateusz Pomianek}
+\date{Concept draft, version 0.1.0, 2026-12-16}
+% scientific_owner: Mateusz Pomianek (MatPomGit)
+\begin{document}
+\maketitle
+\begin{abstract}
+Does uncertainty-aware multimodal language assistance preserve intended meaning more reliably than text-only suggestions? Offline benchmark with matched communication scenarios, ambiguous inputs and an explicit clarification option; compare text-only and multimodal suggestions with the same available task information. Start with synthetic scenarios; qualify licensed data and human ratings separately. This is a prospective concept without empirical results.
+\end{abstract}
+\section{Research question and hypothesis}
+At comparable suggestion coverage, multimodal assistance with explicit confirmation reduces intent-mismatch errors relative to a text-only baseline.
+\section{Proposed method}
+Offline benchmark with matched communication scenarios, ambiguous inputs and an explicit clarification option; compare text-only and multimodal suggestions with the same available task information. Start with synthetic scenarios; qualify licensed data and human ratings separately. Synthetic communication scenarios; later eligible, consented aphasia data if approved
+\section{Outcome and analysis}
+Incorrect interpretation per eligible scenario at matched suggestion coverage. Number of accepted suggestions inconsistent with a prespecified intent reference divided by eligible scenarios; report coverage and abstention separately. Paired scenario-level error differences and uncertainty intervals; report coverage-error curves with thresholds fixed on development cases. Independent clinical and linguistic review of the reference rubric.
+\section{Scope and limitations}
+The method addresses assistive intent preservation, not diagnosis or treatment. The user must confirm the intended message; no autonomous sending or reinterpretation of consent. Distinct from MSC-APH-P02, which concerns naming practice. The protocol, eligibility and evidence base are not yet established.
+\end{document}
