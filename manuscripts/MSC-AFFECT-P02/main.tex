@@ -14,6 +14,9 @@ Does calibrated reliability-gated fusion degrade more safely than naive concaten
 \end{abstract}
 \section{Introduction and related methodological problem}
 Does calibrated reliability-gated fusion degrade more safely than naive concatenation on synchronized multimodal corpora? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
+\paragraph{Fault-specific evidence for fusion.}
+ModDrop (\href{https://ieeexplore.ieee.org/document/7169562}{Neverova et al., 2016}) used random channel dropping during training for multimodal gesture recognition. It illustrates the value of testing missing inputs, but does not make an absent sensor, a delayed sensor and a confidently corrupted sensor equivalent. Calibrated gating must be tested separately from simply training a model that can accept fewer inputs.
+
 \section{Research objectives and hypotheses}
 Reliability-masked late fusion that detects absent, delayed or corrupted sensor modalities and abstains under untrusted inference. H1: The participant-weighted all-trial MSE is lower for reliability-gated than ungated late fusion under the frozen sensor-fault mixture. H2: Report clean and held-out fault performance, coverage and calibration descriptively. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
@@ -23,6 +26,9 @@ Verify time alignment and shared valence/arousal annotations; compare unimodal, 
 \section{Statistical analysis and primary outcomes}
 Use unimodal ridge predictors and a fixed reliability-weighted mean of their predictions, with nonnegative weights calibrated only on training participants. Compare ungated equal-weight late fusion as primary, unimodal and concatenated ridge as secondary. Abstention triggers the training-mean fallback for the all-trial MSE; never discard difficult cases. Inject missingness, delay and corruption at fixed trial-level rates independent of test labels; preserve shared trials and group splits. Use subject-disjoint training, calibration and test, one trial prediction per self-report. Report equal-participant paired MSE contrast and participant bootstrap on a fixed independent test cohort; risk-coverage curves and calibration are secondary. If paired synchronized self-report streams cannot be legally obtained, the empirical contrast is not estimable. No deep attention model is required.
 The primary contrast compares gated with ungated late fusion on all eligible attempted trials under the same predefined fault mixture. On abstention, the protocol uses the training-set mean as the fallback. Secondary endpoints: Selective risk and coverage, clean MSE, latency, calibration. No test threshold or sample size is selected from outcome-bearing test data.
+\paragraph{Common fault replay.}
+The fault schedule would be shared by gated and ungated policies within each held-out participant. When the gated model abstains during a trial, scoring the documented training-mean fallback keeps both methods in the same comparison set. Conditional error on accepted attempts remains useful alongside coverage, but cannot substitute for the participant-weighted all-trial contrast. Synthetic faults measure performance under the stipulated disturbances, not field failure rates.
+
 \section{Results}
 No empirical dataset analysis or confirmatory comparison has been completed. The outcomes specified above are planned measures, not observed effects.
 \section{Discussion, limitations and continuation criteria}

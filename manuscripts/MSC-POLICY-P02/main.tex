@@ -14,6 +14,9 @@ How much can adaptive acquisition distort policy-value estimates when observatio
 \end{abstract}
 \section{Research problem}
 How much can adaptive acquisition distort policy-value estimates when observation missingness depends on decisions? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
+\paragraph{Acquisition and identification.}
+Propensity weighting for the observed action and weighting for an observed reward correct different selection processes. An acquisition policy may affect whether a reward is seen; known action probabilities do not reveal unobserved rewards. Partial identification makes this distinction explicit by retaining the range of compatible reward values rather than assigning a point value by default.
+
 \section{Hypotheses and anticipated contribution}
 H1: Under the specified MNAR mechanisms, the uncertainty-extended bounded-reward identification region is expected to contain the true policy value at its nominal coverage; a tolerance based on Monte Carlo precision must be frozen before evaluation. H2: Report region width and the bias of point estimators; assess observation weighting only under identified MAR settings. Neither hypothesis has been tested.
 \section{Data, materials and eligibility}
@@ -23,6 +26,9 @@ The planned evaluation simulates trajectories with known latent outcomes under M
 \section{Evaluation protocol and statistics}
 Start with a fixed one-decision policy and bounded reward in [0,1], randomized assignment or known positive logging propensity, and explicit observation indicator. Keep decision assignment and observation mechanisms separate. Under MAR with positivity use an observation-propensity weighted estimator and complete-case comparator; under MNAR do not assert point identification. For an observed policy-weighted outcome mean contribution L and missing policy-weighted mass M, population value lies in [L,L+M] if reward is bounded in [0,1] and treatment identification assumptions hold. Under known propensity the corresponding weighted sample endpoints need sampling intervals; estimate both endpoints and use simultaneous conservative uncertainty bounds, clipped to [0,1]. Simulate MCAR, observed-history MAR and latent-outcome-dependent MNAR separately, holding true policy value fixed across mechanisms where possible. Primary assessment is coverage and width under MNAR, not minimizing width at the expense of coverage; prespecify replicates from binomial precision. A Python enumeration of the four completions of observed rewards (1,0,missing,missing) under a fixed policy confirms sharp empirical endpoints 0.25 and 0.75. This is a finite construction, not a simulation result. Distinct from AR-P20, which evaluates policy-value estimation with complete logs.
 The proposed primary endpoint is Fraction of independent simulated datasets whose uncertainty-extended partial-identification interval contains known policy value under prespecified MNAR conditions. Secondary endpoints: Region width, signed complete-case and IPW bias, MAR point-estimate coverage. The protocol is unfrozen and no evaluation is claimed.
+\paragraph{Measuring partial identification.}
+In each prospective replicate, the simulator would retain the true policy value as a reference but pass only the policy-specific observed record to the estimators. Complete-case replacement of the eligible denominator by successful acquisitions may describe observed data while missing the policy target. The evaluation would assess whether the uncertainty-extended region contains the known value and how wide it is. This does not identify the missing values in a human dataset.
+
 \section{Results}
 The proposed benchmark has not been run; no performance estimates are available.
 \section{Discussion and validity limits}

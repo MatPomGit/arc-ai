@@ -14,6 +14,9 @@ Do lightweight temporal models provide useful anomaly detection under missing se
 \end{abstract}
 \section{Research problem}
 Do lightweight temporal models provide useful anomaly detection under missing sensors and household shift? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
+\paragraph{Transfer across homes and anomaly labels.}
+Cook et al.\ linked activity discovery to recognition in smart homes (\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3772991/}{2013, Activity Discovery and Activity Recognition}). Activity recognition and event-level anomaly detection require different reference information: a label such as meal preparation does not establish that its timing or sensor sequence is abnormal. Scripted errors, day-level synthetic anomalies and naturalistic activity labels should not be pooled as interchangeable reference annotations.
+
 \section{Hypotheses and anticipated contribution}
 H1: Conditional on eligible event-level annotations and comparable false-alert burden, the temporal model has higher household-mean event recall than the simple rule baseline. H2: Report performance under prespecified missing-sensor scenarios descriptively. Neither hypothesis has been tested.
 \section{Data, materials and eligibility}
@@ -23,6 +26,9 @@ The proposed benchmark compares rule-based, hidden Markov and compact temporal n
 \section{Evaluation protocol and statistics}
 Retain the original event-level question and the existing T01 conditional no-go recommendation: the recorded candidate datasets do not yet demonstrate independent homes with valid event-level anomaly labels and rights. Day-level or synthetic labels cannot establish event-level recall. If an eligible corpus is identified, compare a first-order Markov or simple HMM score with a time-of-day/duration rule; no neural model unless baseline inadequacy is established on development data. Freeze alert merging, one-to-one matching tolerance, minimum household monitoring time and false-alert target on development homes. Calibrate threshold only on disjoint validation homes; evaluate new households without retuning. Use paired home-level recall and intervals resampling independent homes; report homes without anomalies separately, false alerts per monitored day for all. If achieved false-alert burden is not comparable, report both measures without a matched-burden superiority claim. A day-level synthetic benchmark would be a different estimand and requires separate approval before substitution.
 The proposed primary endpoint is Temporal Markov model minus duration/time-of-day rule baseline, with one-to-one predeclared event matching and false alerts per monitored day. Secondary endpoints: False alerts per day, detection delay, missing-sensor robustness. The protocol is unfrozen and no evaluation is claimed.
+\paragraph{Paired alert evaluation.}
+The evaluation would keep all signals from a home in the same data partition and evaluate the temporal model and duration/time-of-day rule on identical timelines. One predicted alert could be matched to at most one eligible reference event under the declared match rule; additional alerts affect the false-alert denominator. Missing sensors and between-home transfer would be reported separately if adequate annotations are obtained. Without valid event-level labels across eligible homes, this contrast remains unidentifiable, regardless of prediction accuracy on a proxy task.
+
 \section{Results}
 The proposed benchmark has not been run; no performance estimates are available.
 \section{Discussion and validity limits}
