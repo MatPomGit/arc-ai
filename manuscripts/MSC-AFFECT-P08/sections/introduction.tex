@@ -8,4 +8,4 @@ Real-time stream placement, latency-aware inference and adaptive reconfiguration
 The proposed evaluation is an engineering benchmark with synthetic metadata and, later, legally accessible sensor input. It does not imply that device timestamps, consumer eye trackers or latent emotional states have been validated.
 
 \paragraph{Timeliness and coverage under the same workload.}
-Prior work cited in the Introduction distinguishes stream placement, inference batching and runtime adaptation. These mechanisms can change which inputs survive as well as how quickly the surviving inputs finish. A conditional latency quantile may improve simply because a policy removes overdue items; this is why the primary measure counts timely valid outputs per attempted input.
+Prior work cited in the Introduction distinguishes stream placement, inference batching and runtime adaptation. These mechanisms can change which inputs survive as well as how quickly the retained inputs are processed. A conditional latency quantile may improve simply because a policy removes overdue items; this is why the primary measure counts timely valid outputs per attempted input.
