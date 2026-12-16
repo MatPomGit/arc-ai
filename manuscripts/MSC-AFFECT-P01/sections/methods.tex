@@ -8,7 +8,7 @@ For each acquisition system define the channel set $C_d$, electrode positions $\
 For FACED, the original data descriptor \cite{faced2023} specifies CPz as the acquisition reference and AFz as ground; it does not by itself establish the reference operator in the BIDS derivative. The primary comparison must preserve the same documented, sparse-accessible reference in both arms. Selecting four channels after full-montage common-average referencing is not a physically sparse input because the reference incorporates omitted signals. If a common physical reference cannot be established, a separately specified sensitivity analysis may use the mean of the same four qualified electrodes for both arms, provided a common additive reference and compatible channel processing have been verified. This removes a shared additive reference but leaves at most three independent spatial degrees of freedom in the sparse arm. Independently re-referencing each montage to its own average changes both channel count and reference and cannot isolate a channel-count effect. No electrode subset or reference transformation is approved by this prospective statement.
 
 \subsection{Targets, preprocessing and splitting}
-Primary target is a valence dimension only if its original scale and timing are documented; arousal is secondary. Original continuous ratings are preserved. Any binary threshold must be defined \emph{a priori} from scale semantics or from training data only, with exact threshold recorded; test-label medians are prohibited. The unit of independence is the participant; epochs from one trial must not cross a fold boundary.
+The proposed primary target is valence, conditional on documentation of the original scale and timing; arousal is secondary. Original continuous ratings are preserved. Any binary threshold must be defined \emph{a priori} from scale semantics or from training data only, with exact threshold recorded; test-label medians are prohibited. The unit of independence is the participant; epochs from one trial must not cross a fold boundary.
 
 Primary evaluation uses a fixed participant-disjoint development/test lockbox within the eligible corpus; leave-one-participant-out is a descriptive sensitivity analysis, not the primary inference procedure. Training subjects alone determine resampling, referencing, bandpass design, artifact thresholds, feature selection, missing-value imputation, scaling, calibration and hyperparameter search, with group-aware inner folds. Deterministic seeds and exact split manifests are saved. For cross-corpus analysis, the target dataset remains entirely unseen while model selection is performed on source subjects; a target-domain adaptation variant is an explicitly separate transductive analysis, never mixed with inductive transfer.
 
@@ -40,7 +40,7 @@ statistic is
  +(\overline y_i-\overline{\widehat y}_{im})^2},
 \end{equation}
 where variances and covariance use the same population-denominator
-convention. For the confirmatory reporting contract, participants with
+convention. Under the planned reporting rules, participants with
 constant true ratings or fewer than two eligible trials have an undefined
 CCC and remain in MSE reporting where MSE is calculable. A nonzero numerical
 CCC returned by software for a constant target does not override this
@@ -99,9 +99,9 @@ information if stimulus identity, participant identity, processing
 leakage or label incompatibility explains the apparent gain. Distinguish
 dataset descriptive statistics from prospective model results.
 
-The reference implementation \texttt{research/p01\_metrics.py} implements
+The reference implementation \texttt{research/p01\_metrics.py} calculates
 participant-level population-convention CCC and MSE plus strict trial-ID
-pairing for full and sparse montages. Synthetic-only contract tests cover
+pairing for full and sparse montages. Synthetic-only contract tests covered
 perfect agreement, shifted and inverted predictions, constant true ratings,
 single-trial participants, invalid values and missing trial identifiers.
 These tests establish arithmetic and interface behaviour only, not
