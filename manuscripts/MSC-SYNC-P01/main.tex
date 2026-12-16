@@ -14,6 +14,9 @@ How much does device-clock drift bias recovery-time outcomes? This paper propose
 \end{abstract}
 \section{Research problem}
 How much does device-clock drift bias recovery-time outcomes? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
+\paragraph{Clock agreement and duration measurements.}
+Physical alignment differs from logical event ordering, as the distinction in Lamport's distributed-clock model illustrates. Multimodal synchronization work (\href{https://pubmed.ncbi.nlm.nih.gov/38405712/}{Kothe et al., 2025}) also separates clock correction from latency introduced before data reach the synchronization layer. Estimating agreement between timestamps does not in itself certify the physical onset of a behavioral event.
+
 \section{Hypotheses and anticipated contribution}
 H1: Affine anchor-based calibration reduces mean absolute synthetic recovery-duration error relative to constant-offset correction under the prespecified nonzero-drift conditions. H2: Report jitter, anchor loss and extrapolation sensitivity; no clinical effect. Neither hypothesis has been tested.
 \section{Data, materials and eligibility}
@@ -23,6 +26,9 @@ The proposed evaluation uses synchronization anchors and Monte Carlo drift injec
 \section{Evaluation protocol and statistics}
 Use an affine clock model t\_device = a + b t\_reference as the minimal correction, compared with uncorrected and constant-offset alignment. Fit a,b using prespecified independent synchronization anchors only; at least two distinct valid anchors are required. Separate common reference time, acquisition timestamp and arrival delay; do not identify clock drift from arrival timestamps alone when latency varies. Define recovery duration by a fixed synthetic reference event onset and threshold crossing, not by an inferred clinical outcome. Within one affine clock the offset cancels in a duration but the scale error remains; across clocks neither cancellation is guaranteed. Python fixture: offset 2 s, drift 100 ppm and duration 60 s yield 6 ms same-clock duration bias; inverse affine correction recovered the true duration to numerical tolerance. This is a mathematical check, not EEG evidence. Test offset, drift, jitter and anchor loss independently in held-out seeds; use robust fitting or piecewise alignment only if development diagnostics justify them. Report paired independent-session errors and uncertainty conditional on simulated generator; no human recordings or clinical claims. Distinguish from SYNC-P02 camera acquisition latency and SYNC-P03 decision age; retain deferred status until contribution and feasibility are accepted.
 The proposed primary endpoint is Affine calibrated minus constant-offset correction, mean absolute error of a predefined recovery duration per independent session versus reference truth. Secondary endpoints: Timestamp MAE, signed duration bias, missing anchors, extrapolation error. The protocol is unfrozen and no evaluation is claimed.
+\paragraph{Common-reference duration comparison.}
+The same time-referenced synthetic trajectories would be evaluated under no correction, offset correction and affine correction, with synchronization anchors kept separate from evaluation events. Constant offset cancels within a same-clock duration, whereas rate error can accumulate over it. The analytical fixture illustrates that difference; the planned session-level duration error is required to assess performance under the stipulated drift and anchor gaps.
+
 \section{Results}
 The proposed benchmark has not been run. The analytical fixture above checks affine clock correction in one controlled example; it does not estimate benchmark performance.
 \section{Discussion and validity limits}

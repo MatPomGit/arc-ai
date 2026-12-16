@@ -14,6 +14,9 @@ Can within-person performance be maintained across sessions with fewer recalibra
 \end{abstract}
 \section{Introduction and related methodological problem}
 Can within-person performance be maintained across sessions with fewer recalibration labels than periodic retraining? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
+\paragraph{Chronological performance under a label allowance.}
+A change in a feature distribution need not be a change in the target relation; conversely a model can degrade without a large change in any one marginal feature. This distinction in the drift literature (\href{https://doi.org/10.1145/2523813}{Gama et al., 2014}) matters when a controller can request only limited calibration labels. A trigger is a rule for spending labels, not a diagnosis of a change in latent workload.
+
 \section{Research objectives and hypotheses}
 Evaluation of drift detection and bounded recalibration cost across days for a personalized, nonclinical workload proxy. H1: Chronological participant-mean MAE is lower for drift-triggered than periodic recalibration at the same allowed label budget. H2: Report robustness to prespecified day and task shifts and label availability delays. Both hypotheses are proposals, not tested findings.
 \section{Materials and data eligibility}
@@ -23,6 +26,9 @@ Pre-register sessions on multiple days; randomized n-back/Stroop/visual search t
 \section{Statistical analysis and primary outcomes}
 Use a ridge predictor and a simple feature-distribution drift threshold fitted on development sessions; compare frozen and periodic ridge recalibration with identical allowed label counts and availability delays. Predict each block before accessing its labels; use future labels only after their recorded availability. Set thresholds and the recalibration budget on development records, not test sessions. Use a single prespecified observed task-difficulty or workload rating as a proxy, not latent workload. Separate day, task and practice effects by chronological reporting; aggregate errors per participant and use paired participant intervals only for an independent cohort. For a single existing participant report a descriptive trajectory with dependent-block uncertainty if justified, not population inference. First seek legal secondary longitudinal records; no new recruitment or data collection is authorized. The historical one-to-three-person engineering plan cannot satisfy the current prospective participant-count rule: a separate human cohort design would require at least 20 participants, rounded upward after precision planning and approved before recruitment.
 The primary contrast compares drift-triggered with periodic ridge recalibration on the same chronological labeled test blocks, with an equal maximum label budget. Secondary endpoints: Labels consumed, recovery delay, drift false alarms, frozen baseline error. No test threshold or sample size is selected from outcome-bearing test data.
+\paragraph{Chronological prediction and update.}
+At each held-out block, the prediction would be stored before its reference label becomes available. The score for the triggering block cannot be recomputed after updating on its own labels. Under the same availability delays and label allowance, sustained error and time to recovery would help distinguish a useful scheduling rule from one that spends its budget early without persistent benefit. If labels change with task practice, the comparison stays conditional on the specified target and chronology.
+
 \section{Results}
 No empirical dataset analysis or confirmatory comparison has been completed. The outcomes specified above are planned measures, not observed effects.
 \section{Discussion, limitations and continuation criteria}

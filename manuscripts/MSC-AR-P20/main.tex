@@ -14,6 +14,9 @@ How accurately can XR intervention policies be compared using complete decision 
 \end{abstract}
 \section{Research problem}
 How accurately can XR intervention policies be compared using complete decision logs, with exogenous log loss as sensitivity? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
+\paragraph{Support, logged propensities and sensitivity.}
+Doubly robust policy evaluation (\href{https://icml.cc/2011/papers/554_icmlpaper.pdf}{Dud\'ik et al., 2011}) combines an outcome model with propensity weighting. That combination does not recover the value of a target action that has no support in a comparable logged context. Missing decision events and inadequate action overlap have distinct implications even when both reduce the effective information in a log.
+
 \section{Hypotheses and anticipated contribution}
 H1: Under complete logs and identified policy values, cross-fitted doubly robust estimation is expected to have lower RMSE than inverse propensity weighting under the prespecified simulation distribution. H2: Report bias, interval coverage and exogenous loss sensitivity; no identified point estimate without support. Neither hypothesis has been tested.
 \section{Data, materials and eligibility}
@@ -23,6 +26,9 @@ The planned synthetic replay specifies decision points and logged action propens
 \section{Evaluation protocol and statistics}
 Resolve the source-scope discrepancy: the primary contrast uses complete decision logs with all confounders observed and known behavior propensities; incomplete logs are only exogenous-loss sensitivity, not decision-induced MNAR (POLICY-P02). Begin with a one-decision contextual bandit with bounded reward; extend to sequential decisions only if the question requires it and sequential support can be established. Compare direct regression, inverse propensity weighting and cross-fitted doubly robust estimation; use known propensities and identical trajectories. The reference value is exact enumeration where possible, otherwise independent high-precision simulator evaluation with its Monte Carlo error reported. Require consistency, conditional exchangeability and positive support for each target action. No clipping as primary; show clipping and effective sample size descriptively. For absent overlap or unlogged confounding report nonidentification or explicit bounds, not a causal estimate. Estimate RMSE across independent dataset replicates, with paired bootstrap of replicate-level squared errors and separate interval coverage. Freeze simulation design and precision before evaluation; no human or XR intervention.
 The proposed primary endpoint is Root mean squared estimation error across independent log datasets for target versus no-adaptation policy, primary complete-log condition with known behavior propensities. Secondary endpoints: Signed bias, 95\% interval coverage and width, effective sample size, exogenous missing-log sensitivity. The protocol is unfrozen and no evaluation is claimed.
+\paragraph{Complete-log benchmark and sensitivity.}
+The complete-log benchmark would compare the estimators against the known target-minus-no-adaptation value across independent synthetic logs. The recorded behavior propensities supply the reference for the weighting calculation, while independent held-out logs prevent selection on realized estimation error. Exogenous log deletion is a sensitivity analysis only; conclusions do not extend to decision-induced unobservability addressed separately in POLICY-P02.
+
 \section{Results}
 The proposed benchmark has not been run; no performance estimates are available.
 \section{Discussion and validity limits}
