@@ -45,6 +45,8 @@ $H_0:\Delta=0$, $H_1:\Delta\ne0$ for paired risk difference at prespecified comm
 \subsection{Sample size planning}
 For an independent Bernoulli risk with 95\% normal-approximation half-width 0.03, assumed risks 0.10, 0.20 and 0.30 require 385, 683 and 897 observations respectively. Rounded planning grids: 400, 700, 900. These are precision references, not paired-effect power estimates; clustering and discordance require simulation.
 Use two-sided alpha 0.05, target power 0.80 and 95\% confidence intervals. Secondary analyses are exploratory unless a confirmatory family is prespecified. Freeze analysis rules, software versions and random seeds before testing.
+ \subsection{Preliminary Monte Carlo sensitivity analysis}
+A reference simulation with 10000 replicates per null and alternative configuration, five observations per independent cluster, random intercept SD 0.7, baseline logit -1.5 and log odds contrast -0.3 yielded power 0.8830 and empirical type-I error 0.0499 at 320 clusters. The paired cluster-mean t test is a reference estimator, not the planned cluster bootstrap at matched coverage. The scenario does not establish a final sample size; coverage, confirmation and identity or scenario dependence require dedicated simulation.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
