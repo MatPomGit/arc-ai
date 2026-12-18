@@ -35,3 +35,7 @@ Paired scenario-level error differences and uncertainty intervals; report covera
 The method addresses assistive intent preservation, not diagnosis or treatment. The user must confirm the intended message; no autonomous sending or reinterpretation of consent. Distinct from MSC-APH-P02, which concerns naming practice.
 
 Protocol and ethics: Unverified; no recruitment or data collection is authorized by this plan. Machine-readable plan: [study.yaml](study.yaml).
+
+## Dedicated sensitivity analysis (E1.19)
+
+The four E1.18 GLMM calibrations target binary clinical tasks, not the matched-coverage benchmark. Simulate paired policies within scenario families, with family sizes 5 and 10, varying baseline mismatch risk (0.10, 0.20, 0.30), within-pair discordance, family heterogeneity and modality loss. Reproduce threshold selection on independent calibration scenarios, then test the paired family-cluster bootstrap on separate evaluation scenarios. Report achieved coverage, mismatch risk, Monte Carlo uncertainty and failure counts; estimate power only for the prespecified common-coverage contrast.
