@@ -97,7 +97,8 @@ def compile_papers(papers: list[dict], staging: Path, export: Path | None) -> in
                 ["latexmk", "-norc", "-pdf", "-latexoption=-no-shell-escape",
                  "-interaction=nonstopmode", "-halt-on-error",
                  "-file-line-error", "main.tex"],
-                cwd=dst, text=True, capture_output=True, timeout=75, check=False,
+                cwd=dst, text=True, encoding="utf-8", errors="replace",
+                capture_output=True, timeout=75, check=False,
             )
             if result.returncode != 0 or not (dst / "main.pdf").is_file():
                 print("LaTeX FAIL:", paper["id"], file=sys.stderr)

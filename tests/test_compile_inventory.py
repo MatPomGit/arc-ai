@@ -1,4 +1,8 @@
 """Negative inventory tests; no LaTeX or network required."""
+import contextlib
+import io
+import subprocess
+import sys
 import importlib.util
 import tempfile
 import unittest
@@ -100,6 +104,24 @@ class InventoryTests(unittest.TestCase):
         with patch.object(module, "ROOT", self.root.parent), patch.object(module.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="failure")):
             self.assertEqual(module.compile_papers([self.paper], staging, export), 1)
         self.assertFalse(export.exists())
+
+    def test_invalid_utf8_output_reports_compiler_failure(self):
+        (self.package / "main.tex").write_text("Source")
+        staging = Path(self.temp.name) / "stage"
+        staging.mkdir()
+        real_run = subprocess.run
+
+        def fake_latex(*args, **kwargs):
+            return real_run([sys.executable, "-c",
+                             "import os,sys; os.write(1, b'error: \\xff'); sys.exit(1)"],
+                            **kwargs)
+
+        error = io.StringIO()
+        with patch.object(module, "ROOT", self.root.parent), patch.object(
+                module.subprocess, "run", side_effect=fake_latex), contextlib.redirect_stderr(error):
+            self.assertEqual(module.compile_papers([self.paper], staging, None), 1)
+        self.assertIn("LaTeX FAIL: MSC-TEST-P01", error.getvalue())
+        self.assertIn("error: \ufffd", error.getvalue())
 
     def test_export_cannot_target_public_site(self):
         with patch.object(module, "ROOT", self.root.parent):
