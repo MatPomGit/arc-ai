@@ -32,7 +32,8 @@
   },
   "analysis": {
     "methods": [
-      "Paired scenario-level error differences and uncertainty intervals; report coverage-error curves with thresholds fixed on development cases. Independent clinical and linguistic review of the reference rubric."
+      "Paired scenario-level error differences and uncertainty intervals; report coverage-error curves with thresholds fixed on development cases. Independent clinical and linguistic review of the reference rubric.",
+      "Dedicated estimator-specific sensitivity design: see study.md."
     ],
     "validation": "Confirm scientific contribution, dataset rights, reference rubric and decision thresholds before freezing the protocol."
   },

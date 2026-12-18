@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Uncertainty-Aware Multimodal AI for Communication Support in Aphasia}
 \author{Mateusz Pomianek}
-\date{Concept draft, version 0.1.0, 2026-12-16}
+\date{Concept draft, version 0.2.0, 2026-12-18}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -47,6 +47,8 @@ For an independent Bernoulli risk with 95\% normal-approximation half-width 0.03
 Use two-sided alpha 0.05, target power 0.80 and 95\% confidence intervals. Secondary analyses are exploratory unless a confirmatory family is prespecified. Freeze analysis rules, software versions and random seeds before testing.
  \subsection{Preliminary Monte Carlo sensitivity analysis}
 A reference simulation with 10000 replicates per null and alternative configuration, five observations per independent cluster, random intercept SD 0.7, baseline logit -1.5 and log odds contrast -0.3 yielded power 0.8830 and empirical type-I error 0.0499 at 320 clusters. The paired cluster-mean t test is a reference estimator, not the planned cluster bootstrap at matched coverage. The scenario does not establish a final sample size; coverage, confirmation and identity or scenario dependence require dedicated simulation.
+\subsection{Dedicated sensitivity analysis}
+The four E1.18 GLMM calibrations target binary clinical tasks, not the matched-coverage benchmark. Simulate paired policies within scenario families, with family sizes 5 and 10, varying baseline mismatch risk (0.10, 0.20, 0.30), within-pair discordance, family heterogeneity and modality loss. Reproduce threshold selection on independent calibration scenarios, then test the paired family-cluster bootstrap on separate evaluation scenarios. Report achieved coverage, mismatch risk, Monte Carlo uncertainty and failure counts; estimate power only for the prespecified common-coverage contrast.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Selective Face Identity Assistance for People with Prosopagnosia}
 \author{Mateusz Pomianek}
-\date{Concept draft, version 0.1.0, 2026-12-16}
+\date{Concept draft, version 0.2.0, 2026-12-18}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -48,6 +48,8 @@ Independent Bernoulli precision reference for 95\% half-width 0.03: 385, 683, 89
 Use two-sided alpha 0.05, target power 0.80 and 95\% confidence intervals. Secondary analyses are exploratory unless a confirmatory family is prespecified. Freeze analysis rules, software versions and random seeds before testing.
  \subsection{Preliminary Monte Carlo sensitivity analysis}
 A reference simulation with 10000 replicates per null and alternative configuration, five observations per independent cluster, random intercept SD 0.7, baseline logit -1.5 and log odds contrast -0.3 yielded power 0.8830 and empirical type-I error 0.0499 at 320 clusters. The paired cluster-mean t test is a reference estimator, not the planned cluster bootstrap at matched coverage. The scenario does not establish a final sample size; coverage, confirmation and identity or scenario dependence require dedicated simulation.
+\subsection{Dedicated sensitivity analysis}
+The E1.18 GLMM results do not calibrate this identity-cluster benchmark. Generate paired scores for known and unknown identities, with variable gallery size, encounter counts, within-identity dependence and illumination shift. Freeze the selective threshold on separate calibration identities. Evaluate the paired identity bootstrap at common coverage, preserving known/unknown strata; report unconditional error and coverage jointly. Determine the number of independent identities rather than the number of images.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
