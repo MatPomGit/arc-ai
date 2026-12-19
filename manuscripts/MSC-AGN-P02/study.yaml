@@ -32,7 +32,8 @@
   },
   "analysis": {
     "methods": [
-      "Identity-disjoint train/calibration/test sets; compare fixed thresholds and forced identification, quantify uncertainty by identity clustering."
+      "Identity-disjoint train/calibration/test sets; compare fixed thresholds and forced identification, quantify uncertainty by identity clustering.",
+      "Dedicated estimator-specific sensitivity design: see study.md."
     ],
     "validation": "Confirm scientific contribution, dataset rights, reference rubric and decision thresholds before freezing the protocol."
   },

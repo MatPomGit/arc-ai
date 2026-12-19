@@ -35,3 +35,7 @@ Identity-disjoint train/calibration/test sets; compare fixed thresholds and forc
 Identity assistance is opt-in and limited to consenting known persons. Clinical usefulness is not inferred from benchmark performance. Distinct from object recognition assistance in MSC-AGN-P01.
 
 Protocol and ethics: Unverified; no recruitment or data collection is authorized by this plan. Machine-readable plan: [study.yaml](study.yaml).
+
+## Dedicated sensitivity analysis (E1.19)
+
+The E1.18 GLMM results do not calibrate this identity-cluster benchmark. Generate paired scores for known and unknown identities, with variable gallery size, encounter counts, within-identity dependence and illumination shift. Freeze the selective threshold on separate calibration identities. Evaluate the paired identity bootstrap at common coverage, preserving known/unknown strata; report unconditional error and coverage jointly. Determine the number of independent identities rather than the number of images.
