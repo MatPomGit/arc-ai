@@ -64,3 +64,34 @@ def decisions(prob, rng, threshold=0.5, boundary_acceptance=1.0):
         (confidence == threshold) &
         (rng.random(len(prob)) < boundary_acceptance))
     return np.where(accepted, named, -1)
+
+
+def calibrate(probabilities, target):
+    """Match expected macro coverage with a randomized boundary."""
+    if not 0 <= target <= 1 or not probabilities:
+        raise ValueError("Invalid calibration target or empty development set")
+    if any(len(p) == 0 for p in probabilities):
+        raise ValueError("Empty layout")
+    confidence = np.concatenate([np.maximum(p, 1-p) for p in probabilities])
+    weights = np.concatenate([
+        np.full(len(p), 1 / (len(probabilities) * len(p)))
+        for p in probabilities])
+    above = 0.0
+    for threshold in np.unique(confidence)[::-1]:
+        mass = weights[confidence == threshold].sum()
+        if above + mass >= target - 1e-12:
+            return float(threshold), float(np.clip((target-above)/mass, 0, 1))
+        above += mass
+    return float(confidence.min()), 1.0
+
+
+def oracle(layout, verified_error=0.0):
+    """Non-operational posterior using actual generative parameters."""
+    obs = layout.observed
+    reliability = np.where(obs.kind == 2, 1-verified_error,
+                           np.where(obs.kind == 1, 0.95, layout.s))
+    likelihood1 = np.where(obs.cue == 1, reliability, 1-reliability)
+    likelihood0 = np.where(obs.cue == 0, reliability, 1-reliability)
+    numerator = layout.pi * likelihood1
+    denominator = numerator + (1-layout.pi) * likelihood0
+    return numerator / denominator
