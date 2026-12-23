@@ -1,21 +1,21 @@
 # Roadmap: MSC-AAL-P11: Atrybucja mieszkańca
 
-Wersja 0.1.7, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.8, 2026-12-23. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć odrębność od P10 i POLICY-P01. | brak | PARTIAL (odrębność rozstrzygnięta; decyzja GO właściciela odroczona) |
-| T02 | Uzgodnić rozdzielenie atrybucji od klasyfikacji czynności; protokół. | T01 GO | BLOCKED |
+| T01 | Rozstrzygnąć odrębność od P10 i POLICY-P01. | brak | COMPLETED (GO właściciela dla benchmarku syntetycznego) |
+| T02 | Uzgodnić rozdzielenie atrybucji od klasyfikacji czynności; protokół. | T01 GO | READY |
 | T03 | Przygotować wieloosobowe sceny z permutacjami tożsamości; testy orakla. | T02 | BLOCKED |
 | T04 | Sprawdzić przypadki nierozróżnialne i niezależność gospodarstw; raport. | T03 | BLOCKED |
 | T05 | Ocenić rozłączne układy mieszkańców; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Sprawdzić błędne adresowanie i odrębność alertu ogólnego; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: T02 po decyzji GO właściciela i odbiorze integracji T01. Do tego czasu odroczone; nie powtarzać rozstrzygnięcia odrębności bez nowych przesłanek. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: T02, przygotowanie i zamrożenie protokołu syntetycznego po autoryzacji właściciela z 2026-12-23 i potwierdzonym scaleniu PR #97; nie powtarzać rozstrzygnięcia odrębności bez nowych przesłanek. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## T01: częściowy audyt atrybucji (2026-12-13)
 
@@ -44,10 +44,14 @@ Odrębność od P10 i POLICY-P01: PASS, rekomendacja metodologiczna GO wyłączn
 
 ## Ścieżka publikacyjna do zgłoszenia
 
-**Bramka wejściowa:** T07; nierozróżnialność mieszkańców, rozłączne konfiguracje, błędne adresowanie względem alertu ogólnego. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+**Bramka wejściowa:** T07; nierozróżnialność mieszkańców, rozłączne konfiguracje, błędne adresowanie względem alertu ogólnego. Publikacja pozostaje odroczona; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
 
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## T01: decyzja właściciela (2026-12-23)
+
+Właściciel w rozmowie AutoCzat autoryzował aktywację badań po przedstawieniu zakresu benchmarku syntetycznego. GO dotyczy wyłącznie syntetycznych historii i niezależnych układów; nie obejmuje danych empirycznych, publikacji, wdrożeń ani wydatków. Odrębność rozstrzygnięta wcześniej. PR #97 scalony 2026-12-14, merge SHA `0a5fa1f213adad959c44a82193dd6293cf467db6`, zweryfikowany przez GitHub. Baza bieżącej decyzji `d06fff21acc2cf2ac5791a7230d26b54a30652d2`. T01 COMPLETED merytorycznie; T02 READY. Protokół nadal niezamrożony, benchmark NOT_RUN. Aktualizacja katalogu i synchronizacja dokumentów aktywacji wymagają sprawdzenia kontraktu rejestru; nie deklarować ukończenia badań.
