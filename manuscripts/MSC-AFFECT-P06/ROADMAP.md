@@ -185,3 +185,6 @@ M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powt
 | Etap | Czynność i kryterium odbioru | Zależność / stan |
 | --- | --- | --- |
 | PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |
+
+## Uzupełnienie M0/M1 (2026-12-23, PARTIAL)
+Model pomiaru, formalny warunek wstrzymania, 30 przykładów ścisłych oraz plan rozłącznych trajektorii: [main.tex](main.tex), [dowód](results/local-gate.md). To nie jest eksperyment H1 ani gotowy regulator. W M5/M6 historyczne zadania N-of-1 nie są aktualne bez odrębnej zgody; obowiązuje syntetyczny kontrast parowany. Statusy bez zmian. Następny krok: odbiór M0, kwalifikacja i zamrożenie M1.

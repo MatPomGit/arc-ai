@@ -38,3 +38,6 @@ Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i nie
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Doprecyzowanie analityczne (2026-12-23, T01 PARTIAL)
+W modelu pomocniczym $R$ i $C$ mają wspólny mianownik wszystkich okazji; warunkowe pokrycie $C/P(X=1)$ raportuje się osobno. Model Markowa z niezależnym wiekiem ma wyłącznie funkcję kontroli rachunkowej. Dalszy replay porównuje także latest-generation, kontrolę zerowego opóźnienia i stałego stanu; progi, scenariusze i liczba niezależnych trajektorii pozostają niezamrożone. [Raport](results/age_identity.json) nie jest dowodem działania ROS 2 ani aparatury.
