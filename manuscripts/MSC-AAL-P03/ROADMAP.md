@@ -47,3 +47,14 @@ Baza [f60b24dec159328ecc6ee79ad263a37383f1ef82](https://github.com/MatPomGit/arc
 - [Dataset for cyber–physical anomaly detection in smart homes, 2023](https://doi.org/10.3389/friot.2023.1275080): cztery tygodnie, dwóch aktorów, jedno miejsce pomiaru; zmiana aktora nie zastępuje walidacji na rozłącznych gospodarstwach.
 
 Wniosek: dostępna licencja i szeroka baza domów rozwiązują część problemu dostępności materiału, nie problem identyfikowalności zdarzeń. Nie klasyfikować niezaetykietowanych okien jako potwierdzonej normy ani rzadkich etykiet ADL jako prawdy referencyjnej anomalii. Nadal NO-GO dla pierwotnego estymandu; ewentualny benchmark syntetyczny lub dobowy wymaga odrębnej decyzji właściciela. Nie pobierano danych, nie aktywowano badania, nie zmieniono protokołu ani rejestru. Wznowienie T01 tylko po nowym dowodzie kwalifikowanych adnotacji lub zatwierdzonej zmianie estymandu; nie powtarzać przeglądu przy niezmienionych przesłankach.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; NO-GO pierwotnego protokołu przy bieżących etykietach; ewentualny benchmark metodologiczny dopiero po osobnej decyzji i nowych dowodach. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

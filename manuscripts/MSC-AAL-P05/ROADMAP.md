@@ -33,3 +33,14 @@ Baza `4baf29daeba5bfda5eada4a39c84758de20cc2ae`, [CI PASS bazy](https://github.c
 ## Decyzja właściciela T01 (2026-12-14)
 
 Właściciel naukowy wydał decyzję GO dla warunkowej ścieżki całkowicie syntetycznej i kontynuacji metodologicznej MSC-AAL-P05 w rozmowie dotyczącej PR #94 (polecenie „Daję go”). Podstawa: [exact HEAD przed zapisem](https://github.com/MatPomGit/arc-ai/commit/45906776d00f854dbf445dbf0019766dae870571), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49370048948), analiza wykonalności w study.md. T01 GO; T02 dopuszczalne. Nie oznacza zamrożenia protokołu, kwalifikacji generatora, aktywacji benchmarku, zgody na dane rzeczywiste, publikację ani zmianę statusu concept/deferred. Wspólne wymagania pozostają obowiązujące.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; rozdzielona ewaluacja chronologiczna, generator dryfu bez przyszłych etykiet, wrażliwość na detekcję i zapominanie. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

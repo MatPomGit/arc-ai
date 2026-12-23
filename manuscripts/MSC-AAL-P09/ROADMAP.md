@@ -40,3 +40,14 @@ Wkład porównawczy jest zasadny warunkowo: sparowany kontrast na rozłącznych 
 Wykorzystano istniejący audyt [P03 T01](../MSC-AAL-P03/ROADMAP.md) z 2026-12-14 bez ponownego pobierania danych. CASAS Free Living (189 domów, [DOI](https://doi.org/10.5281/zenodo.15708568)) jest kandydatem do oceny rutyn, ale nie potwierdzono niezależnych etykiet anomalii na poziomie zdarzeń ani kompletu etykiet rutyn w tych samych kwalifikowanych domach. MIRATAR ([DOI](https://doi.org/10.5281/zenodo.15800926)) nie zapewnia potwierdzonej rozdzielczości zdarzeniowej; CASAS Cognitive Errors ([DOI](https://doi.org/10.5281/zenodo.15716889)) i SPHERE ([DOI](https://doi.org/10.1038/s41597-023-02017-1)) nie zapewniają niezależności gospodarstw. Nie wolno łączyć metryk prywatności i użyteczności z różnych populacji jako sparowanego frontu. Licencja zbioru nie zastępuje kwalifikacji celu przetwarzania i ochrony prywatności.
 
 Rozstrzygnięcie: rekomendacja NO-GO dla obecnej ścieżki empirycznej przy dostępnych dowodach; odrębność oraz ograniczony model zagrożeń uzasadnione, brak kwalifikowanego wspólnego materiału. T01 pozostaje PARTIAL do decyzji właściciela i potwierdzenia źródła lub odrębnie zatwierdzonej ścieżki wyłącznie syntetycznej. Ta ostatnia pozwoli ocenić własności generatora, nie prywatność rzeczywistych gospodarstw. Nie aktywowano badania, nie pobierano śladów, nie uruchamiano benchmarku; T02–T07 pozostają zależne od T01 GO. Nie powtarzać kwalifikacji bez nowego dowodu.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; legalne ślady z rozłącznych gospodarstw lub odrębnie zatwierdzona ścieżka syntetyczna, front prywatność–użyteczność. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

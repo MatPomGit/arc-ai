@@ -40,3 +40,14 @@ Rekomendacja metodologiczna: warunkowe GO dla syntetycznej, skończonej ścieżk
 E4.0 (PR #96, E3-96-01–03; baza recenzji `cb5d2ceec6b67514f92d5de802e769590f0337d2`): uzupełniono siedem zweryfikowanych rekordów bibliograficznych, APA/biber i spójne cytowania; poprawiono metadane Junnila/Laihonen oraz Sela Perelman. Zdefiniowano koszt redundancji i utratę wykonalności, przypadki zerowej różnicy i pustego zbioru par, warunek bez awarii oraz okna bez przecieku etykiet. Zachowano główny estymand; dodano P11 w study.md, rozdzielono twierdzenie i cele ewaluacji. Odbiór E5 wymaga kontroli spójności i kompilacji finalnego HEAD. T01 PARTIAL, brak aktywacji i benchmarku.
 
 E4.0 (E5-96-01, PR #96): na podstawie [logu CI](https://github.com/MatPomGit/arc-ai/actions/runs/49339315715/job/151829845011) dla `2b18eb05a1da5e5e648c91e36aeffe4559e05b63` uzupełniono wyłącznie zależności wspólnej kompilacji o texlive-latex-extra (csquotes), texlive-bibtex-extra (biblatex APA) i biber wraz z kontrolą ich obecności. Bez zmian uprawnień, triggerów, izolacji, zakresu testów ani kryteriów CI. Skrócono i podzielono akapit literaturowy oraz dodano 1em emergencystretch; brak zmian merytorycznych. Nowy HEAD wymaga pozytywnej kompilacji i CI. T01 PARTIAL, brak aktywacji badań.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; kontrprzykłady nierozróżnialności, niezależne układy i awarie, granice optimum. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

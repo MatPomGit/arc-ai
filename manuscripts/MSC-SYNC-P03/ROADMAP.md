@@ -20,3 +20,14 @@ Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór w
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
 Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i niezależny orakl stanu. Główny wynik: błędne dopuszczenia na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Oddzielono stare, lecz nadal poprawne dane od błędu. Brak sterowania robotem. Punkt odniesienia: Related AGENT-P01 and SYNC-P01/P02; full AoI and HRI literature review pending.. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; zamrożone scenariusze HRI, rozdzielenie błędu wieku od błędu modelu, tylko symulacyjne wnioski. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

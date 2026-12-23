@@ -51,3 +51,14 @@ GO dla replikacji i rozszerzenia: kontrast 2 × 2 (restart producenta obserwacji
 ## T02, E2 (2026-12-14)
 
 Projekt protokołu: [study.yaml, study.md i main.tex, exact SHA](https://github.com/MatPomGit/arc-ai/tree/71213f96ded4dbf2974162bc1d2205e24fcfcaad/manuscripts/MSC-AGENT-P01). Ustalono estymand interakcji, niezależny orakl, wspólne granice efektu, próg pokrycia i plan skończonej enumeracji. E3: [korekta projektu, exact SHA](https://github.com/MatPomGit/arc-ai/tree/53895c3e032d34242517c40b6d2b697a7f97192a/manuscripts/MSC-AGENT-P01). Atomowy fallback, argument bezpieczeństwa i kontrprzykład V w study.yaml. E4: [scenariusze](study.yaml), [dowód](study.md), [SHA](https://github.com/MatPomGit/arc-ai/commit/942013d61d740c234df17ce77f85a3c45e5bfc53). 12 baz, 48 komórek, 240 planowanych wykonań; struktura PASS. E5: [6/6 PASS](../../tests/test_agent_p01_protocol.py), [SHA](https://github.com/MatPomGit/arc-ai/commit/dac1ec1d61fed17c38a85030d3fc0e36cf35d3a4); study.md. E6: ACCEPT projektu, [SHA](https://github.com/MatPomGit/arc-ai/commit/9fb02101e71d6c242261ed912e59b0af373a8308). Odtworzono 6/6 testów (identyczny blob, Python 3.13.5). T02 PASS (PR); T03 przygotowanie adaptera. Bez zamrożenia, wykonania badania i aktywacji; CI i kompilacja niepotwierdzone.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; zamrożone rodziny zdarzeń, równoważność komparatorów, narzut i granice założeń przyczynowych. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

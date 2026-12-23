@@ -17,3 +17,14 @@ Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
 Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano kalibrację mediany opóźnienia i kwantyli reszt wobec stałego offsetu. Oddzielono ekspozycję, odczyt, callback, inferencję i wyświetlenie. Główny wynik: MAE wyrównania względem niezależnej referencji, pokrycie przedziału pomocniczo. Bez referencji optycznej tylko symulacja, bez twierdzeń o dokładności spojrzenia. Punkt odniesienia: Android Camera2 CaptureResult SENSOR_TIMESTAMP, https://developer.android.com/reference/android/hardware/camera2/CaptureResult.html. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; osobne pomiary latencji rzeczywistej kamery, niepewność dopasowania czasowego i ograniczenia. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
