@@ -23,3 +23,17 @@ Najkrótsza ścieżka: pojedynczy kwalifikowalny korpus, jeden główny cel (odc
 ## Ograniczenia
 
 Przegląd celowany, bez wyczerpującej kwerendy baz bibliograficznych, pełnych replikacji ani pomiarów. Źródła zweryfikowano na poziomie dostępnych opisów publikacji. Nie ustalono wyników P02, mocy ani liczebności efektywnego sparowanego zbioru.
+
+## Uzupełnienie 2026-12-23: pełne teksty i rozwinięcie metody
+
+Baza `943c5c8ace083391d4ee1ef1272eca69313f83ef`. Sprawdzono rzeczywistą treść pięciu pozycji użytych w [manuskrypcie 0.1.2](../main.tex), a nie wyłącznie rekordy DOI:
+
+| Źródło pełnotekstowe i lokalizator | Wniosek ograniczony do metody |
+|---|---|
+| [Baltrušaitis i in.](https://arxiv.org/pdf/1705.09406), s. 1–2, DOI 10.1109/TPAMI.2018.2798607 | Rozdzielenie reprezentacji, alignment i fusion; zgodność czasowa nie wynika z fuzji. |
+| [Neverova i in.](https://arxiv.org/pdf/1501.00102), abstrakt i §1, DOI 10.1109/TPAMI.2015.2461544 | Losowy dropout modalności w uczeniu rozpoznawania gestów; nie dowodzi kalibracji błędu opóźnionych strumieni. |
+| [Shah i in.](https://proceedings.mlr.press/v162/shah22a/shah22a.pdf), §1 i §3 | Selektywne ryzyko należy rozpatrywać z pokryciem; średni błąd nie gwarantuje poprawy w podgrupie. |
+| [AFFEC, preprint v2](https://arxiv.org/html/2504.18969v2), §3.3–3.7, §9 | Odrębne oceny felt/perceived na skali 1–9 i klasyfikacyjny baseline z innym zestawem modalności; nie potwierdza rzeczywistego parowania wydania. |
+| [Li i in. 2026](https://doi.org/10.1093/jcde/qwag005), §1–2 | Rekonstrukcja EEG z cech okulometrycznych i uczenie między korpusami; proponowany P02 bada prostszą, sparowaną regresję z obserwowalnym stanem jakości. |
+
+Zależność kwadratowej straty od wagi wyprowadzono analitycznie. Python (Fraction, 101 wag od 0 do 1 w każdym z czterech przypadków) potwierdził 404/404 równości rozwinięcia i przykłady 2,5; 0,9; 7,3 punktu². Nie jest to benchmark sensorów, populacji ani potwierdzenie H1. Opisano kalibrację bez informacji o syntetycznym typie awarii, wspólną maskę dostępności i estymand obejmujący odmowy. G0, M0 i M1 pozostają niezaliczone; nie pobierano danych osób, nie trenowano modelu, nie zmieniono statusu ani zamrożenia protokołu.

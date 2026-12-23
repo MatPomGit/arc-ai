@@ -6,16 +6,22 @@
 \usepackage[hidelinks]{hyperref}
 \title{Intervention-Induced Missingness Bias in Closed-Loop Multimodal Systems}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.2, 23 December 2026}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
-How much can adaptive acquisition distort policy-value estimates when observation missingness depends on decisions? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy and explicit stopping criteria. Results are unavailable; theoretical assumptions and data eligibility must be audited before study activation.
+How much can adaptive acquisition distort policy-value estimates when observation missingness depends on decisions? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy and explicit stopping criteria. A finite-distribution diagnostic illustrates the uncertainty penalty of weak logging support. No empirical result or frozen benchmark is claimed.
 \end{abstract}
 \section{Research problem}
 How much can adaptive acquisition distort policy-value estimates when observation missingness depends on decisions? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
 \paragraph{Acquisition and identification.}
 Propensity weighting for the observed action and weighting for an observed reward correct different selection processes. An acquisition policy may affect whether a reward is seen; known action probabilities do not reveal unobserved rewards. Partial identification makes this distinction explicit by retaining the range of compatible reward values rather than assigning a point value by default.
+
+\section{Related evidence and scientific scope}
+The distinction between the population identification set and its sample uncertainty is fundamental. Imbens and Manski \cite{imbensmanski2004} separate confidence statements about an unknown parameter from those covering the entire set of compatible parameter values. Their bounded-mean example is directly relevant to missing outcomes. The present contribution is not a new general identification theorem. It is a prospective engineering evaluation of how decision-dependent acquisition and action support jointly determine the precision with which a fixed, bounded policy value can be certified. Manski \cite{manski2005} discusses the broader partial-identification framework. A conservative simultaneous confidence construction based on Hoeffding's independent bounded-variable inequality \cite{hoeffding1963} provides a transparent baseline, particularly when asymptotic approximations near a boundary may be unreliable.
+
+For example, consider a nonclinical digital interface that chooses whether to request additional information before displaying a recommendation. An outcome may be unlogged because the user dismisses the prompt or the measurement fails. Even random assignment of the prompt cannot establish that the unrecorded outcomes have the same distribution as observed outcomes. The proposed benchmark deliberately separates these mechanisms; its estimand is not predictive accuracy conditional on successful acquisition, nor the value of an evolving policy.
 
 \section{Hypotheses and anticipated contribution}
 H1: Under the specified MNAR mechanisms, the uncertainty-extended bounded-reward identification region is expected to contain the true policy value at its nominal coverage; a tolerance based on Monte Carlo precision must be frozen before evaluation. H2: Report region width and the bias of point estimators; assess observation weighting only under identified MAR settings. Neither hypothesis has been tested.
@@ -23,16 +29,56 @@ H1: Under the specified MNAR mechanisms, the uncertainty-extended bounded-reward
 Check positivity, treatment assignment and propensity estimation; report unidentifiable settings explicitly. Data licensing, annotations, task comparability and reproducible split definitions are preconditions. Where authentic data are unavailable, only clearly labelled synthetic experiments are appropriate; simulated outcomes must never be reported as human or clinical measurements.
 \section{Methods}
 The planned evaluation simulates trajectories with known latent outcomes under MCAR, MAR and non-identifiable MNAR mechanisms. It compares complete-case analysis, inverse-propensity weighting and sensitivity bounds. Model selection and calibration are confined to the training data, and the evaluation uses separate trajectories. The reproducibility record will identify the simulation configuration, software environment and random seeds.
+\subsection{Identification model}
+Let $X$ denote observed pre-decision history; $A$ the logged action; $Y(a)\in[0,1]$ the potential reward; $R(a)\in\{0,1\}$ whether that reward would be observed. Assume consistency, conditional exchangeability of assignment with the potential $(Y(a),R(a))$, and known logging propensity $e(a\mid X)>0$ on the support of a fixed target policy $\pi(a\mid X)$. Observed data comprise $(X,A,R,RY)$; $RY=0$ when $R=0$ is an accounting convention and does not impute $Y=0$. Define
+\[
+W=\frac{\pi(A\mid X)}{e(A\mid X)},\quad V_\pi=E\!\left[\sum_a\pi(a\mid X)Y(a)\right].
+\]
+Here the expectation includes both history and potential rewards (the target policy draws actions independently conditional on $X$). By weighting the logging distribution, $E[W]=1$ and $E[WY]=V_\pi$. Consequently
+\begin{align*}
+L&=E[WRY],\quad M=E[W(1-R)],\\
+L\leq V_\pi&\leq U=L+M.
+\end{align*}
+Both boundaries are attained by assigning all missing potential rewards on target support to 0 or 1 respectively, while keeping the observed-data law fixed. Any intermediate value can be obtained by a common fractional completion. The interval is sharp under unrestricted missing outcomes; additional scientifically justified structural restrictions could narrow it. If target actions are absent from logging support, the derivation does not apply to the full target value.
+
+The population width $M$ is an observable policy-weighted missing mass, not the unweighted fraction among successfully processed events. Under assumed MAR, where $R\perp Y\mid X,A$ and $q(X,A)=P(R=1\mid X,A)>0$, the observation-adjusted estimator uses $WRY/q(X,A)$. Known action propensities do not remove the need for the MAR assumption. When $R$ depends on unobserved $Y$ after conditioning, this estimator may be biased even with correctly estimated marginal $q(X,A)$. Under a deterministic target action, constant history, reward probability $r$ and success/failure observation probabilities $q_1,q_0$, the observed mean is
+\[
+\frac{r q_1}{r q_1+(1-r)q_0},
+\]
+while $V_\pi=r$. Exchanging $q_1,q_0$ when $r=1/2$ reverses the direction of bias despite equal acquisition rate.
+
+\subsection{Finite-sample confidence region}
+For $n$ independent trajectories and a design-known constant $B$ such that $0\le W\le B$, define sample endpoints
+\[
+\hat L=n^{-1}\sum_iW_iR_iY_i,\qquad
+\hat U=n^{-1}\sum_iW_i(R_iY_i+1-R_i).
+\]
+Each summand lies in $[0,B]$. Applying the one-sided Hoeffding inequality to $\hat L-L$ and $U-\hat U$, followed by a union bound, gives
+\[
+\epsilon=B\sqrt{\frac{\log(2/\alpha)}{2n}}.
+\]
+With probability at least $1-\alpha$, both $L\ge\hat L-\epsilon$ and $U\le\hat U+\epsilon$ hold. The interval formed by clipping both endpoints $[\hat L-\epsilon,\hat U+\epsilon]$ individually to $[0,1]$ contains the entire population identification set on that event and hence covers $V_\pi$ at least as often. No assumption of independence between endpoints is required. This is a conservative finite-sample confidence baseline, not a claim that the interval is shortest. The fixed target, independent sampling and design-known support bound are essential; an empirical maximum weight is not a valid replacement. With estimated propensities, the displayed guarantee does not automatically hold. Repeated decisions within a trajectory cannot be counted as independent samples. The initial benchmark is restricted to one decision per independent trajectory; adaptive multi-step weighting is outside scope.
+
 \section{Evaluation protocol and statistics}
 Start with a fixed one-decision policy and bounded reward in [0,1], randomized assignment or known positive logging propensity, and explicit observation indicator. Keep decision assignment and observation mechanisms separate. Under MAR with positivity use an observation-propensity weighted estimator and complete-case comparator; under MNAR do not assert point identification. For an observed policy-weighted outcome mean contribution L and missing policy-weighted mass M, population value lies in [L,L+M] if reward is bounded in [0,1] and treatment identification assumptions hold. Under known propensity the corresponding weighted sample endpoints need sampling intervals; estimate both endpoints and use simultaneous conservative uncertainty bounds, clipped to [0,1]. Simulate MCAR, observed-history MAR and latent-outcome-dependent MNAR separately, holding true policy value fixed across mechanisms where possible. Primary assessment is coverage and width under MNAR, not minimizing width at the expense of coverage; prespecify replicates from binomial precision. A Python enumeration of the four completions of observed rewards (1,0,missing,missing) under a fixed policy confirms sharp empirical endpoints 0.25 and 0.75. This is a finite construction, not a simulation result. Distinct from AR-P20, which evaluates policy-value estimation with complete logs.
 The proposed primary endpoint is Fraction of independent simulated datasets whose uncertainty-extended partial-identification interval contains known policy value under prespecified MNAR conditions. Secondary endpoints: Region width, signed complete-case and IPW bias, MAR point-estimate coverage. The protocol is unfrozen and no evaluation is claimed.
 \paragraph{Measuring partial identification.}
 In each prospective replicate, the simulator would retain the true policy value as a reference but pass only the policy-specific observed record to the estimators. Complete-case replacement of the eligible denominator by successful acquisitions may describe observed data while missing the policy target. The evaluation would assess whether the uncertainty-extended region contains the known value and how wide it is. This does not identify the missing values in a human dataset.
 
+\subsection{Concrete proposed benchmark design}
+Generate finite observed histories of three strata, vary their mass and reward probability, and draw a logging action from a recorded probability table. A target policy is fixed before sampling. The generator should produce $Y$ before $R$ from distinct pseudorandom streams and retain the full target-policy expectation by summing the generative probabilities. For MCAR use a constant observation probability; for MAR use an observed-history and action-specific probability; for MNAR vary the success/failure observation odds while keeping the reward distribution fixed. Cross the mechanisms with adequate and weak positive action support; include a zero-support cell solely to verify refusal to issue point or full-policy coverage claims. Use independent development and evaluation seeds. On each matched dataset compare the complete-case weighted ratio, action-weighted interval, and MAR observation weighting using known versus fitted propensities with held-out nuisance fits. Record undefined ratios when no outcomes are observed rather than silently deleting datasets. Assess the primary coverage target with interval width, undefined fraction and signed estimator bias. Monte Carlo uncertainty is binomial for independent dataset replicates; use at least 2500 evaluation replicates per cell as a proposed bound on worst-case standard error of 0.01, subject to owner approval and runtime feasibility. No threshold will be tuned using evaluation outcomes.
+
 \section{Results}
-The proposed benchmark has not been run; no performance estimates are available.
+\subsection{Finite-distribution diagnostic for the conservative baseline}
+Before the future benchmark, a small distribution calculation used a deterministic target action with logging match probability $e\in\{.25,.5,1\}$, Bernoulli reward $r=.5$, and observation probabilities $(q_1,q_0)$ equal to $(.5,.5)$, $(.8,.2)$, or $(.2,.8)$. For $n\in\{20,80\}$ and $\alpha=.05$, the resulting 18 cells were evaluated by enumerating the match count $K$, the observed-success count $J$ conditional on $K$, then the observed-failure count $Z$ conditional on $K,J$. Each conditional binomial probability was calculated and multiplied; summing the joint probabilities gave sampling coverage and expected interval width. This is deterministic finite-distribution arithmetic with floating-point summation, not Monte Carlo and not the preregistered experiment. Here $B=1/e$, $\hat L=J/(ne)$ and $\hat U=(K-Z)/(ne)$. The generator had no participants, hardware measurements or fitted parameters.
+
+All 18 distributions normalized to one within $10^{-10}$. Coverage of the entire region was at least 0.9973 in these selected cells (not a universal empirical bound). The observation rate was .5 in every cell. True value was always .5, whereas the observed conditional means were .5, .8 and .2. The population region had width .5 in each case. The finite-sample raw plug-in interval without uncertainty had coverage as low as .5375. For $n=80$ and $(q_1,q_0)=(.8,.2)$, the mean extended width was approximately .995, .897 and .751 as logging match increased from .25 to .5 to 1, respectively. Strong conservatism can make estimates practically uninformative even while guaranteeing coverage. The complete numerical table is reproduced by \texttt{analysis/finite\_sample\_bounds.py}; two independent executions produced identical CSV bytes. These isolated examples support checking implementation and interpretation only. The proposed general benchmark has not been run.
 \section{Discussion and validity limits}
-NEW\_CROSS\_PROGRAM\_IDEA\_HOLD: do not assert identification under MNAR without assumptions. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set or population.
+The cross-program idea remains on hold: do not assert identification under MNAR without assumptions. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set or population.
+The diagnostic constrains the design: weak logging support and intervention-related missing mass are distinct barriers. Increasing the number of comparable observations decreases sampling inflation but cannot remove the intrinsic missing-outcome width. An action-support value approaching zero may inflate finite-sample bounds despite a low measurement failure rate. The illustrative Bernoulli setting excludes continuous rewards, heterogeneous trajectories and correlations between devices. The conservative bound can be much wider than specialized asymptotic inference. A later comparison to shorter intervals requires a separately specified target and uniform coverage checks. These limitations preclude interpreting the diagnostic as evidence that any particular adaptive acquisition policy improves actual user outcomes.
+
 \section{Conclusions}
 This is a pre-experimental concept manuscript. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol and an approved data or simulation pathway.
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

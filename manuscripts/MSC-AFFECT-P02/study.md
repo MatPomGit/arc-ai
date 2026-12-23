@@ -15,6 +15,10 @@
 
 Wybrano ridge jednomodalny i prostą późną fuzję z wagami wiarygodności. Wynik główny: sparowana różnica MSE na wszystkich próbach, z predykcją średniej treningowej po odmowie. Rozłączne osoby w treningu, kalibracji i teście; brak legalnych zsynchronizowanych danych oznacza brak estymowalności. Szczegóły estymandu i walidacji w main.tex oraz study.yaml. Wykonalność, prawa i zamrożenie protokołu pozostają do weryfikacji; brak wyników.
 
+## Rozwinięcie metodologiczne (2026-12-23)
+
+[Manuskrypt 0.1.2](main.tex) określa stratę kwadratową fuzji, warunki przyrostu i kontrprzykłady, proponowany podział grupowy, kalibrację stanu jakości (cross-fitting na osobach kalibracyjnych), kontrolę metadanych i parowany replay bez etykiety awarii w predyktorach. Nie zmieniono głównego estymandu MSE, statusów G0/M0–M6 ani bramki G0. Parametry i precyzja pozostają do zamrożenia po kwalifikacji źródła. Nie wykonano pomiarów.
+
 ## Stanowisko badawcze
 
 **`ST-01`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.

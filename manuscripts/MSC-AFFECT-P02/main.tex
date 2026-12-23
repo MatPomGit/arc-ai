@@ -6,33 +6,146 @@
 \usepackage[hidelinks]{hyperref}
 \title{Calibrated Multimodal Affect Fusion Under Asynchrony and Missing Sensors}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.2, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Does calibrated reliability-gated fusion degrade more safely than naive concatenation on synchronized multimodal corpora? The manuscript defines a reproducible research design that tests an explicit methodological contribution against appropriate non-adaptive or low-capacity baselines. All comparisons are prospective; no empirical improvement or validated model performance is claimed at this stage.
+Multimodal affect estimation entails both prediction error and uncertainty about whether observations refer to the same event. A missing modality can be recognized by its absence, whereas a stale or corrupted but syntactically valid observation may still influence an estimate. We formulate a participant-disjoint comparison between two unimodal ridge predictors combined by equal weights and the same predictors combined by quality-dependent reliability weights. The primary outcome is the participant-weighted difference in squared prediction loss for felt-valence ratings across a predefined fault mixture, counting abstention through a common training-mean fallback. An analytical decomposition identifies conditions under which unequal weighting helps and when correlated errors or miscalibration can reverse this advantage. The protocol isolates the effect of reliability weighting from missingness handling, model capacity and selective reporting. No empirical analysis has been conducted; data rights, pairing, timing and the final design freeze remain prerequisites.
 \end{abstract}
-\section{Introduction and related methodological problem}
-Does calibrated reliability-gated fusion degrade more safely than naive concatenation on synchronized multimodal corpora? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
-\paragraph{Fault-specific evidence for fusion.}
-ModDrop (\href{https://ieeexplore.ieee.org/document/7169562}{Neverova et al., 2016}) used random channel dropping during training for multimodal gesture recognition. It illustrates the value of testing missing inputs, but does not make an absent sensor, a delayed sensor and a confidently corrupted sensor equivalent. Calibrated gating must be tested separately from simply training a model that can accept fewer inputs.
+\noindent\textbf{Keywords:} multimodal learning, valence, late fusion, sensor faults, selective regression, calibration
 
-\section{Research objectives and hypotheses}
-Reliability-masked late fusion that detects absent, delayed or corrupted sensor modalities and abstains under untrusted inference. H1: The participant-weighted all-trial MSE is lower for reliability-gated than ungated late fusion under the frozen sensor-fault mixture. H2: Report clean and held-out fault performance, coverage and calibration descriptively. Both hypotheses are proposals, not tested findings.
-\section{Materials and data eligibility}
-AMIGOS facial video+EEG only if actually accessible and synchronized; alternative auditable multimodal corpus. N=0 local. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
-\section{Methods and experimental design}
-Verify time alignment and shared valence/arousal annotations; compare unimodal, concatenation, attention, reliability-gated late fusion. Simulate realistic dropouts, delay and degradation at evaluation time, with train-only calibrator. Hyperparameters and calibration are selected only from training splits. Evaluation units and confidence intervals must correspond to independent subjects, sessions, devices or scenarios rather than artificially replicated samples.
-\section{Statistical analysis and primary outcomes}
-Use unimodal ridge predictors and a fixed reliability-weighted mean of their predictions, with nonnegative weights calibrated only on training participants. Compare ungated equal-weight late fusion as primary, unimodal and concatenated ridge as secondary. Abstention triggers the training-mean fallback for the all-trial MSE; never discard difficult cases. Inject missingness, delay and corruption at fixed trial-level rates independent of test labels; preserve shared trials and group splits. Use subject-disjoint training, calibration and test, one trial prediction per self-report. Report equal-participant paired MSE contrast and participant bootstrap on a fixed independent test cohort; risk-coverage curves and calibration are secondary. If paired synchronized self-report streams cannot be legally obtained, the empirical contrast is not estimable. No deep attention model is required.
-The primary contrast compares gated with ungated late fusion on all eligible attempted trials under the same predefined fault mixture. On abstention, the protocol uses the training-set mean as the fallback. Secondary endpoints: Selective risk and coverage, clean MSE, latency, calibration. No test threshold or sample size is selected from outcome-bearing test data.
-\paragraph{Common fault replay.}
-The fault schedule would be shared by gated and ungated policies within each held-out participant. When the gated model abstains during a trial, scoring the documented training-mean fallback keeps both methods in the same comparison set. Conditional error on accepted attempts remains useful alongside coverage, but cannot substitute for the participant-weighted all-trial contrast. Synthetic faults measure performance under the stipulated disturbances, not field failure rates.
+\section{Introduction}
+
+A system that combines electroencephalography (EEG) and facial behavior for affect estimation must address two different problems. First, the observations from each modality are imperfect predictors of the selected target. Second, an observation may be unavailable, incorrectly aligned or degraded at the instant a prediction is requested. Increasing the number of modalities is not necessarily advantageous: information that is useful under ordinary acquisition conditions may become misleading when a sensor deteriorates. A comparison restricted to perfectly synchronized, complete recordings does not resolve this problem.
+
+We distinguish three levels that are often conflated: the affective construct of interest, a participant's observed self-report, and a prediction of that report. A rating of felt valence expresses the participant's judgment after a stimulus; it does not directly reveal a physical quantity or an objective emotional state. EEG and facial action units (AUs) are distinct indicators, and their errors can have common causes, including the stimulus and individual behavior. Prediction accuracy against a coded rating must therefore be interpreted as criterion-related predictive performance, not as evidence of emotion detection in a clinical or naturalistic setting.
+
+Multimodal learning encompasses representation, alignment and fusion as separate challenges \cite{baltrusaitis2019}. Alignment and availability precede statistical fusion: values from different time intervals cannot be made comparable simply by concatenating them. ModDrop introduced modality dropout during training in a gesture-recognition system \cite{neverova2016}. It is a useful precedent for robustness to missing streams, but does not establish that corrupted or stale measurements can be assigned reliable weights. Recent missing-modality emotion classification work, for example DGCDLNet \cite{li2026}, reconstructs missing EEG features from eye-movement data and jointly trains across corpora. Reconstruction is an alternative to withholding unreliable input; it also relies on the stability of learned cross-modal relationships. The present comparison neither reconstructs EEG nor proposes a new deep representation.
+
+AFFEC separates felt and perceived affect ratings and contains several modalities \cite{affec2025}. Its original analysis discretized ratings, and its multimodal baseline combined eye, facial and skin-conductance features. These tasks differ from predicting felt-valence rating codes using EEG and facial AUs under controlled paired faults. Selective regression provides another methodological precedent: a reduction in risk on accepted predictions can coexist with worsening risk for a subgroup \cite{shah2022}. An evaluation of an abstaining system must consequently include coverage and an explicit accounting of rejected cases.
+
+\section{Research question and scope}
+
+The primary question is whether observable sensor-quality indicators can improve participant-disjoint prediction of felt-valence ratings by adjusting the weights of otherwise identical unimodal regressors. The potential contribution is a bounded comparative assessment rather than an assertion that uncertainty-aware fusion is itself new. The analysis separates three mechanisms: making a prediction with the available subset; changing the relative weight of available observations; and declining a sensor-based prediction when its expected loss exceeds that of a simple fallback.
+
+H1: Under a prespecified fault mixture, reliability-gated late fusion yields a lower participant-weighted all-trial mean squared error (MSE) than availability-aware equal-weight late fusion. H2 concerns the descriptive performance under clean acquisition and under fault conditions withheld from calibration, including the relationship between coverage and risk. H2 is not an additional confirmatory superiority test. A negative H1 result remains informative: it may indicate that the observable metadata provide little predictive information about errors, or that calibration does not generalize to held-out participants.
+
+\section{Mathematical formulation}
+
+Let $Y$ be a coded felt-valence rating and $Z_m=f_m(X_m)$ a prediction from modality $m\in\{E,F\}$, EEG or facial AUs. All predictions, including the common constant fallback $\mu$, are bounded to the observed rating scale. Let $A_m\in\{0,1\}$ denote availability according to an eligibility rule common to both methods, and $Q_m$ denote state information available before the prediction deadline. The latter may include finite-sample fraction, actual window coverage, valid acquisition flags and independently auditable timing metadata. A simulated fault label, unknown error realization, or target rating is not a permissible input to the gate.
+
+For $A_E+A_F>0$, the equal-weight baseline is
+\[
+ \widehat{Y}_U=\frac{\sum_m A_m Z_m}{\sum_m A_m}.
+\]
+It uses the same constant $\mu$ as the proposed method if both inputs are absent. The candidate reliability weights are proportional to inverse estimated conditional squared error, not inverse signal amplitude:
+\[
+ r_m(Q_m)=\frac{1}{\widehat v_m(Q_m)+\epsilon},\qquad
+ \widehat Y_G^*=\frac{\sum_m A_m r_m(Q_m)Z_m}{\sum_m A_m r_m(Q_m)},
+\]
+where $\epsilon>0$ is in squared rating points. A separate rejection rule compares an estimate of fused squared error with the expected loss of the constant fallback in the corresponding observable state. With decision $R\in\{0,1\}$ (one denotes accepting the fused prediction), the scored prediction is
+\[
+ \widehat Y_G=R\widehat Y_G^*+(1-R)\mu.
+\]
+If both inputs are missing, $R=0$ independently of the estimated error. These equations define a regression policy with abstention and an explicit utility proxy; they do not imply that $\widehat v_m$ estimates the uncertainty of a latent psychological construct.
+
+\subsection{An analytical boundary for gains from weighting}
+
+For two available modalities in a fixed observable state, define residuals $e_m=Z_m-Y$ and their conditional second moments
+\[
+ a=\mathbb E[e_E^2],\quad b=\mathbb E[e_F^2],\quad
+ c=\mathbb E[e_Ee_F].
+\]
+The conditional squared error of a convex combination with EEG weight $w$ is
+\begin{align}
+ L(w)&=w^2a+(1-w)^2b+2w(1-w)c,\\
+ L(w)-L(1/2)&=(w-1/2)^2(a+b-2c)+(w-1/2)(a-b).
+\end{align}
+Since $a+b-2c=\mathbb E[(e_E-e_F)^2]\geq0$, the unconstrained minimizer for a positive denominator is $(b-c)/(a+b-2c)$; projecting it onto $[0,1]$ gives a convex optimum. If the denominator is zero, predictions coincide almost surely within the state and weighting cannot change squared loss. The inverse-MSE rule reduces to the optimum when $c=0$ and regularization is negligible. Correlation and bias are both included in $c$, so independence of the sensors' physical acquisition mechanisms is not sufficient to assume $c=0$.
+
+For illustration only, if $a=1$, $b=9$ and $c=0$ (squared rating points), equal weighting gives $L(1/2)=2.5$ and the optimum gives $L(0.9)=0.9$. Reversing the assigned weight gives $L(0.1)=7.3$. If $a=b$ and the predictors differ, the equal-weight choice already minimizes the convex loss. These are arithmetic consequences of a model, not estimated performance. They motivate reporting residual dependence, clean-condition losses, and results when quality indications are uninformative or misleading. We retain the simple inverse-error weighting rule as the primary candidate rather than fitting a potentially unstable unrestricted covariance model. The analytical optimum is a diagnostic reference, not a test-time oracle available to either policy.
+
+\section{Materials and experimental design}
+
+\subsection{Data eligibility and outcome construction}
+
+The first candidate is AFFEC, contingent on verified rights and actual pairing of EEG, facial AU and self-report records. AMIGOS remains an alternative only if an eligible joint release can be accessed. A single qualified corpus suffices to address the primary question; cross-corpus transfer is not required. No local participant acquisition is planned.
+
+For AFFEC, the authors' reported acquisition design and label definition \cite{affec2025} motivate a proposed outcome on the original integer scale from 1 to 9, using the felt rather than perceived valence rating. This is ordinal-coded regression: squared loss assigns larger costs to larger differences in rating points but does not establish a psychological interval scale. Analysis on three discretized classes is not interchangeable with this outcome. Sensitivity to ordinal loss will be descriptive.
+
+Each attempt is indexed by participant, session/run and unique trial. Before modeling, the source release, access conditions, event dictionary, signal units, unique key mapping and modality intersection require verification. Matching on stimulus identity alone is insufficient if an item can occur more than once. We require a shared stimulus-onset interval in both streams, with acquisition times mapped to a common clock and an independently defined uncertainty tolerance. The smallest modeled delay must exceed the uncertainty in the reference alignment. Otherwise that contrast is not identifiable. Ambiguous keys, invalid schema, impossible timestamps and absent targets are excluded before the paired fault experiment, with aggregate counts and reasons recorded. These pre-fault exclusions define the eligible reference population and must not be changed after inspection of comparative predictions.
+
+Feature windows end at the verified stimulus offset and precede the rating response. No response cursor, rating-period signal, stimulus identifier, personality score or external emotion label is used as a model feature. Candidate EEG inputs are log band-power summaries over available, verified channels, with a fixed band convention and reference; facial inputs are robust summaries of verified AU intensities over the same interval. Exact band limits, artifact criteria, window-length requirements and the feature dictionary depend on release qualification and are frozen before fitting. Each trial produces one feature vector per modality and one target. The two streams need not share a sample rate; each is summarized on its verified time interval rather than resampled merely to create equal-length arrays.
+
+\subsection{Participant-disjoint design}
+
+The intended three-way split allocates approximately 60\% of eligible participants to model development, 20\% to reliability calibration, and 20\% to a final lockbox. Actual counts and minimum acceptable precision must be assessed after data qualification. The grouping variable is participant identity; every trial, run and replay derived from one individual remains in the same partition. The allocation rule and pseudorandom seed will be recorded before access to test outcomes. If repeated stimulus exposure is shared by participants, the main inference is conditional on the corpus's stimulus set; a new-stimulus analysis must use a separate prespecified item-group partition.
+
+Fit unimodal ridge regressions on development participants only. For modality $m$, minimize
+\[
+ \frac{1}{n}\sum_{p=1}^n\frac{1}{T_p}
+ \sum_{t=1}^{T_p}(Y_{pt}-\beta_{0m}-X_{ptm}^{\mathsf T}\beta_m)^2
+ +\lambda_m\|\beta_m\|_2^2 .
+\]
+This participant-balanced objective prevents a participant with more trials from determining the fitted coefficients disproportionately. Feature scaling and imputation are fitted inside training folds, and $\lambda_m$ is chosen by participant-grouped internal validation. Both fusion policies use the exact same fitted $f_E,f_F$, participant-balanced training-set mean $\mu$, feature standardization, validity masks and prediction clipping. Calibration participants are excluded from training the regressors and final testing.
+
+\subsection{Reliability calibration}
+
+Calibration uses coarse observable quality states rather than a high-capacity neural model. Within the calibration split, estimate each modality's conditional MSE from its residuals in prespecified quality strata. Each stratum must contain independently represented calibration participants; participant-weighted cell means can be shrunk toward the pooled modality MSE when observations are sparse. If a state is not supported, use a prespecified pooled estimate and flag that state as unsupported, rather than estimating reliability from lockbox outcomes. State definitions, shrinkage, minimum support and $\epsilon$ are chosen before the final test.
+
+For rejection, estimate fused loss and fallback loss using calibration predictions in observable joint states (including single-modality availability). To limit optimism in calibration, weights used to estimate these fused losses should be fitted without the calibration participant whose residuals are being scored, using participant-grouped cross-fitting. The final state weights and rejection table are then frozen. The calibration procedure evaluates empirical conditional risk prediction; it makes no claim to distribution-free interval coverage or to perfect confidence calibration. Unseen states and off-support observations are reported separately.
+
+\subsection{Matched fault replay}
+
+Fault conditions are imposed on the eligible paired trials after isolation into the participant splits. Identical realizations are delivered to all policies. The intended mixture contains the following predefined classes (specific durations, levels, mixture weights, seeds and observation rules require M1 freeze after G0):
+\begin{center}
+\begin{tabular}{p{0.22\linewidth}p{0.65\linewidth}}
+\toprule
+State & Experimental operation and observable metadata\\
+\midrule
+Clean & Original qualified simultaneous windows.\\
+Missing & Remove one stream or both; use the shared availability mask.\\
+Delay & Hide the newest part of a stream at the prediction deadline, retaining only earlier eligible observations; record the actual coverage or age, where documented.\\
+Degradation & Perturb feature estimates at prespecified amplitudes relative to development-only scaling; degraded data remain available unless the common validity rule rejects them.\\
+Hidden degradation & Perturb a valid-looking stream without exposing the injected label to the gate; separate stress condition.\\
+\bottomrule
+\end{tabular}
+\end{center}
+An acquisition delay must not introduce samples from after the intended cutoff, even in replay. A delay on a finite isolated stimulus window may reduce coverage rather than create a genuinely stale trial; this distinction is recorded. Noise applied to features measures robustness to a stipulated perturbation, not an actual EEG artifact or a camera-failure rate. Fault rates are experimental weights, independent of the test target, and are not estimates of prevalence in practice. A supplementary stress condition uses severity not represented during calibration; test data cannot determine its parameters.
+
+The primary comparison is equal-weight fusion of available modalities versus the complete reliability-and-rejection policy. A common validity mask must be applied before either prediction; any later model-specific failures remain in the denominator. A secondary ablation retains the reliability weights without the extra rejection step to distinguish reweighting from abstention. Other descriptive comparators are the two unimodal predictors with a common constant fallback, the constant itself, and concatenation with prespecified missing-value handling. A global fixed reliability weight, estimated on calibration data without using per-trial quality, tests whether the benefit comes from dynamic adaptation rather than ordinary static ensemble weighting.
+
+\section{Statistical analysis}
+
+For $P$ eligible held-out participants, let $T_p$ denote eligible trials for participant $p$, and use $K$ prespecified replay conditions with common nonnegative weights $\pi_k$ summing to one. The primary estimand is
+\[
+ \Delta=\frac{1}{P}\sum_{p=1}^{P}\frac{1}{T_p}
+ \sum_{t=1}^{T_p}\sum_{k=1}^{K}\pi_k
+ \left[(\widehat Y_{G,ptk}-Y_{pt})^2-
+       (\widehat Y_{U,ptk}-Y_{pt})^2\right].
+\]
+For a randomized replay condition, inner losses are averaged over a fixed number of seeded replicates before aggregation. Negative $\Delta$ favors the candidate because lower loss is better. The denominator counts the original eligible test trials irrespective of the presence of either modality or acceptance. A failure to produce a sensor-based estimate invokes the common, frozen $\mu$, not removal of the attempt. Non-finite outputs or failure to execute are logged and handled by fallback, with separate failure rates.
+
+A participant bootstrap resamples complete participant-level paired differences, not windows or replay instances. The intended summary is a two-sided 95\% interval with 10,000 resamples and a recorded random seed, conditional on the fixed predictors, calibration split, stimulus set and fault design. Under H1 the interval must exclude zero in the negative direction for a confirmatory claim. If too few independent participants qualify to support meaningful precision, the analysis remains descriptive or not estimable. No minimum effect or sample size will be selected from test performance. A priori precision will be evaluated from development/calibration variability and the eligible participant count; absence of a sensible precision threshold prevents confirmatory interpretation.
+
+Secondary summaries include clean-condition MSE, absolute rating error, state-wise error and availability/acceptance counts, conditional MSE as a function of coverage, and forecast-error calibration by observable risk strata. For each policy, report the number of participants with no accepted prediction and the distribution of participant-specific acceptance rates. Calibration diagnostics compare estimated with observed squared loss in predefined bins, not classification accuracy or a claim of calibrated emotion probabilities. The difference between policies is paired within every participant, including when both fall back. Sensitivity analyses vary fault mixture weights, expose shifted reliability states, and compare the no-rejection ablation. No post hoc selection of the best-performing fault cell will redefine the primary result.
 
 \section{Results}
-No empirical dataset analysis or confirmatory comparison has been completed. The outcomes specified above are planned measures, not observed effects.
-\section{Discussion, limitations and continuation criteria}
-Public dataset may not distribute all modalities; label aggregation and synchronization may make a joint comparison invalid. G0 must confirm licensed paired synchronized streams. Otherwise change dataset/claim before experimental runs. A novel method cannot be asserted solely from a different application domain; comparison against current prior art and reproducibility on an independent setting are required.
-\section{Reproducibility and provenance}
-The original research plan is preserved in \texttt{source\_plan.md}; repository and exact source commit are recorded in \texttt{provenance.json}. No sensitive recordings or private credentials are embedded.
+
+The analytical decomposition demonstrates that an unequal convex weight cannot be guaranteed to improve squared loss without information about conditional residual moments. It provides explicit counterexamples to universal benefit, including equal residual second moments and reversed reliability. This conclusion follows from the equations above, not from recorded sensor data. The empirical comparison remains unperformed: no qualified corpus, frozen split, participant loss, calibration statistic or latency measurement is available. The analysis shall report participant-level contrast, uncertainty, complete attempt accounting and failure-mode breakdown once the eligibility and protocol gates are met.
+
+\section{Discussion and limitations}
+
+A comparison conditional on complete initially eligible recordings deliberately controls the starting information available to both policies, but does not characterize naturally occurring missingness. Real missingness can be related to behavior, device fit or affect itself; an independently injected blank stream does not reproduce such mechanisms. A positive primary contrast would therefore support the policy only for the specified source, eligible participants and chosen fault mixture, not prove general robustness to deployment conditions. If a non-random dropout model is explored, its assumptions and estimand must remain distinct from the primary comparison.
+
+The use of self-report codes permits an interpretable loss in rating-point units, but both subjectivity and measurement error constrain the construct that can be predicted. The facial behavior of a participant is not necessarily a reflection of felt valence, and EEG characteristics may vary with non-affective factors. Restricting windows to the stimulus interval avoids direct response leakage without removing all stimulus, context and person effects. Participant-disjoint evaluation does not establish transfer to new cultures, stimuli, hardware or tasks.
+
+The candidate policy intentionally trades model capacity for auditability: failures can be located in feature availability, predictions, estimated risk or the rejection rule. An observed advantage would not establish a universal superiority over contemporary reconstruction or attention methods. Conversely, an absence of advantage from observable quality is valuable negative evidence about a proposed low-complexity mechanism. Any further comparison with more complex fusion architectures is justified only after the simple matched baseline is reproducible.
+
+\section{Reproducibility and next evidence}
+
+The historical source plan and its provenance remain recorded with this manuscript. Subsequent experiments require a release-level manifest, a verified source clock and trial pairing, documented feature code, group-split manifest, fault seed schedule, model coefficients, and reproducible aggregate output. Restricted recordings and participant identifiers are not part of the repository. The mathematical formulation and prospective analysis do not freeze the research protocol or substitute for data eligibility, ethics/privacy review where applicable, or a publication decision.
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

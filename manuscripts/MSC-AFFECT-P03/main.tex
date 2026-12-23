@@ -6,33 +6,130 @@
 \usepackage[hidelinks]{hyperref}
 \title{Longitudinal Drift-Aware Personal Workload Estimation With Label-Efficient Recalibration}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.2, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Can within-person performance be maintained across sessions with fewer recalibration labels than periodic retraining? The manuscript defines a reproducible research design that tests an explicit methodological contribution against appropriate non-adaptive or low-capacity baselines. All comparisons are prospective; no empirical improvement or validated model performance is claimed at this stage.
+Personal estimation of perceived mental effort from behavioral observations can degrade as skills, task conditions and measurement circumstances change. Requiring a self-report after every task may nevertheless defeat the purpose of an adaptive estimator. This manuscript formulates a chronological evaluation of a ridge predictor with limited recalibration labels. A drift-triggered schedule is compared with periodic recalibration of the same predictor under an equal label allowance, with frozen prediction as a secondary control. The outcome is the participant-weighted absolute error in predicting one specified self-report code; feature shift is not interpreted as evidence that latent workload has changed. An exact analysis of four-session label-allocation scenarios shows that postponing a single recalibration can improve or worsen error, even with equal actual label expenditure. This analysis identifies conditions under which the schedule comparison is estimable from secondary data and motivates evaluation using distinct chronological sessions. No human-data analysis has been conducted; data eligibility, timing, access rights and protocol freeze remain prerequisites.
 \end{abstract}
-\section{Introduction and related methodological problem}
-Can within-person performance be maintained across sessions with fewer recalibration labels than periodic retraining? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favourable synthetic conditions.
-\paragraph{Chronological performance under a label allowance.}
-A change in a feature distribution need not be a change in the target relation; conversely a model can degrade without a large change in any one marginal feature. This distinction in the drift literature (\href{https://doi.org/10.1145/2523813}{Gama et al., 2014}) matters when a controller can request only limited calibration labels. A trigger is a rule for allocating the labelling budget, not a diagnosis of a change in latent workload.
+\noindent\textbf{Keywords:} concept drift, mental effort, online regression, personalized calibration, label budget
 
-\section{Research objectives and hypotheses}
-Evaluation of drift detection and bounded recalibration cost across days for a personalized, nonclinical workload proxy. H1: Chronological participant-mean MAE is lower for drift-triggered than periodic recalibration at the same allowed label budget. H2: Report robustness to prespecified day and task shifts and label availability delays. Both hypotheses are proposals, not tested findings.
+\section{Introduction}
+
+A predictive model trained on one interaction may lose accuracy as tasks become familiar, strategies evolve, or measurement conditions change. Neither performance nor perceived effort need change in the same direction. A personalized estimator intended for repeated interactions should therefore be evaluated chronologically, not by randomly dividing windows from the same session.
+
+Workload is multidimensional, and its subjective components cannot be identified solely from speed or accuracy. The development of NASA-TLX distinguished related aspects of perceived task workload and combined their ratings into an overall index \cite{hart1988}. Here the target is deliberately narrower: one observed rating of effort following a task. It is not a physiological ground truth or the complete NASA-TLX score. Two people may report different perceived effort while achieving comparable performance. The same individual may report different effort at equivalent task difficulty. A predictor of these ratings is therefore a criterion-related estimator, not a direct measure of cognition.
+
+In sequential machine learning, the marginal feature distribution and the relationship between features and target are distinct. A shift in the former can be useful as an indication that a predictor should be checked, but can neither establish nor exclude drift in the latter. Work on active learning for streaming data has addressed the allocation of costly labels in the presence of evolving input--target relationships \cite{zliobaite2011}. The problem of obtaining informative labels from a changing distribution is not new; the present study concerns an auditable, low-capacity instance of this problem in personalized effort estimation.
+
+Cross-session workload estimation also has direct precedents in passive brain--computer interfaces (pBCI). The competition reported by Roy et al.\ \cite{roy2022} compared workload classification pipelines trained on earlier EEG sessions and tested on a later session. COG-BCI subsequently provided a multitask, repeated-session dataset with behavioral and subjective measurements as well as electrophysiology \cite{hinss2023}. The proposed comparison differs in endpoint and evidence: one numerical self-report as the target, behavior-only predictors, a bounded recalibration budget, and a comparison of the timing of updates rather than a new EEG classifier. It does not claim that cross-session adaptation itself is novel.
+
+\section{Objective and hypotheses}
+
+H1: At a common maximum label allowance, drift-triggered recalibration lowers participant-mean chronological prediction MAE relative to periodic recalibration. H2 consists of descriptive robustness analyses under changes of task conditions and session, different label-availability delays and observable shift patterns. The candidate contribution is an investigation of whether a simple observable shift indicator provides enough information to choose a useful recalibration time. The same fitted model family, features, objective, training history rule and label unit must be used by both adaptive policies. A failure to improve the comparator is an informative result, not a reason to replace it retrospectively with an easier baseline.
+
+\section{Measurement model and estimand}
+
+Let $Y_{psc}$ denote an observed self-rating for person $p$, session $s$ and condition or rating-level task unit $c$. Let $X_{psc}$ denote a vector of behavioral summaries from the interval to which that rating refers. Conceptually, a report may depend on underlying experienced effort $W_{psc}$, the person's response behavior and the context:
+\[
+  Y_{psc}=h_p(W_{psc},C_{psc},s)+\eta_{psc}.
+\]
+The function $h_p$ and the residual term $\eta$ need not be identifiable; the equation is a measurement distinction, not a fitted latent model. Task difficulty $C$ is an experimental condition and is not substituted for $Y$. In particular, if feature patterns change with task familiarity, an apparent shift in the regression relation may reflect changes in performance, response mapping, or both.
+
+The intended prediction is issued after the behavioral task is complete but before its rating is revealed to the model. It is a same-task retrospective estimate based on available observations, not a forecast of the person's effort before the task. The scored reference is the observed rating at that granularity. If ratings are ordinal-coded, absolute errors are reported in code units with an explicitly chosen equal-distance loss rather than assuming a latent interval scale.
+
 \section{Materials and data eligibility}
-First seek eligible secondary longitudinal records. The historical one-to-three-person webcam/Leap engineering plan is not the current confirmatory cohort; any new recruitment requires a separately approved precision-based design. EEG is optional only after the licence gate. Data usage requires source licensing, stable event/label definitions, and a documented eligibility gate. Any unavailable or incomparable source must be excluded with an explicit reason.
-\section{Methods and experimental design}
-Pre-register sessions on multiple days; randomized n-back/Stroop/visual search task difficulty, no clinical conclusions. Compare frozen, periodic-retrain and drift-triggered models; chronological forward-chaining tests; label budget matched. Hyperparameters and calibration are selected only from training splits. Evaluation units and confidence intervals must correspond to independent subjects, sessions, devices or scenarios rather than artificially replicated samples.
-\section{Statistical analysis and primary outcomes}
-Use a ridge predictor and a simple feature-distribution drift threshold fitted on development sessions; compare frozen and periodic ridge recalibration with identical allowed label counts and availability delays. Predict each block before accessing its labels; use future labels only after their recorded availability. Set thresholds and the recalibration budget on development records, not test sessions. Use a single prespecified observed task-difficulty or workload rating as a proxy, not latent workload. Separate day, task and practice effects by chronological reporting; aggregate errors per participant and use paired participant intervals only for an independent cohort. For a single existing participant report a descriptive trajectory with dependent-block uncertainty if justified, not population inference. First seek legal secondary longitudinal records; no new recruitment or data collection is authorized. The historical one-to-three-person engineering plan cannot satisfy the current prospective participant-count rule: a separate human cohort design would require at least 20 participants, rounded upward after precision planning and approved before recruitment.
-The primary contrast compares drift-triggered with periodic ridge recalibration on the same chronological labeled test blocks, with an equal maximum label budget. Secondary endpoints: Labels consumed, recovery delay, drift false alarms, frozen baseline error. No test threshold or sample size is selected from outcome-bearing test data.
-\paragraph{Chronological prediction and update.}
-At each held-out block, the prediction would be stored before its reference label becomes available. The score for the triggering block cannot be recomputed after updating on its own labels. Under the same availability delays and label allowance, sustained error and time to recovery would help distinguish a useful scheduling rule from one that exhausts its budget early without lasting benefit. If labels change with task practice, the comparison remains conditional on the specified target and chronology.
+
+\subsection{Candidate source and minimal scope}
+
+The first conditional candidate is MobileStress, whose public protocol and data dictionary describe 20 participants completing four sessions, with neutral and stressed typing conditions and post-task self-assessment \cite{mobilestress}. The conditions include different concurrent demands and are not pure manipulations of time. The chosen candidate target is the documented effort field TLX-5 for the typing task alone; the reported 20-point scale is subject to confirmation of its stored numerical codes. It is one item, not an overall workload index. The nominal design would supply eight ratings per complete participant, not one rating for every key event or image. Data acquisition reports keyboard logging problems in three sessions; actual joinability is unknown. The four session numbers alone do not prove four separate days.
+
+The minimal feature set contains two nonsemantic, session-condition-level aggregates: median interval between consecutive eligible key-down events, and rate of key-down events per unit of independently defined active task duration. No raw text, keys, timestamps of individual events, touch locations, sensor recordings or identifiable trajectories are required by the estimator. Source-side aggregation would be undertaken only within an explicitly authorized environment with appropriate data governance. The candidate model can be evaluated without camera, EEG, eye tracking or physiological measurements. Unknown duration, insufficient eligible events, incomparable units or unresolved session-condition joins cause a documented exclusion before comparisons. The public dictionary permits proposing the calculation but not asserting that the records actually satisfy it.
+
+An alternative is the n-back subset of COG-BCI \cite{hinss2023}, with reaction time and accuracy summaries paired to the corresponding Rating Scale Mental Effort observations. The source describes three sessions spaced one week apart. Its analysis unit must remain at the granularity supported by actual rating and behavioral keys; a rating cannot be copied to multiple behavioral windows to increase sample size. Under conservative session-end disclosure, three sessions offer only one intermediate update opportunity. Consequently this corpus cannot identify an equal-consumption early-versus-late timing contrast. It remains relevant for a separately approved restricted comparison of whether or which labels to use, not a direct replacement for the four-session protocol.
+
+\subsection{Eligibility criteria}
+
+Before fitting, verify the release identity and allowed usage, processing authority, complete chronological session order, presence and unique joinability of rating and behavioral units, measurement units, and the time when ratings could be requested and returned. No source has been qualified at the record level. The source licence alone does not establish institutional authority to process participant information. The protocol is a secondary-data study with no local participant recruitment. An alternative prospective human-cohort design would require a separately approved precision calculation and a sample size of at least 20, rounded upward to multiples of 20 as specified by the current study plan.
+
+\section{Predictor and recalibration schedules}
+
+\subsection{Initial fit and comparable updates}
+
+Let $T_{p,s}^{(a)}$ be the set of labelled task units accessible to policy $a$ before session $s$. For each participant, the initial labelled set comes from the first session; all subsequent predictions are made in order. Fit a small ridge regression
+\[
+  (\widehat{\alpha}_{ps}^{(a)},\widehat{\beta}_{ps}^{(a)})
+  =\arg\min_{\alpha,\beta}\left[
+    \frac{1}{|T_{p,s}^{(a)}|}
+    \sum_{(u,c)\in T_{p,s}^{(a)}}(Y_{puc}-\alpha-Z_{puc}^{\mathsf T}\beta)^2
+    +\lambda\|\beta\|_2^2\right],
+\]
+where the intercept is unpenalized and $Z$ denotes standardized behavioral features. With only two first-session observations per participant, two slopes cannot be estimated reliably without regularization; the design therefore calls for a shared scaling rule and regularization determined from independent development participants, with a personal fit permitted to shrink strongly toward its intercept. No within-person tuning is attempted with two initial labels. A training-only participant-mean predictor provides a descriptive reference.
+
+The scaling parameters are determined by development participants prior to lockbox analysis and applied identically to all policies. The tuning criterion is chronological participant-mean MAE in the development partition, not random record-level cross-validation. Candidate values, treatment of zero variance, output clipping to verified scale limits, and eligibility for updates are frozen before the lockbox is opened. Refit both adaptive models from the first-session labels and their own newly acquired label package. The same observation weighting and regularization apply; no policy silently receives a larger training set.
+
+\subsection{Observable drift indicator}
+
+For the four-session candidate, a single package consists of ratings from the two fixed conditions in one completed session. An alarm after session $s$ depends only on behavioral observations and previously accessible information, not on contemporaneous unrequested ratings. A transparent candidate detector compares condition-matched standardized feature summaries with the first session:
+\[
+ D_{ps}=\frac{1}{|\mathcal C|}\sum_{c\in\mathcal C}
+ \left\|Z_{psc}-Z_{p1c}\right\|_2.
+\]
+The threshold $d_0$ is selected exclusively on independent development sequences. This statistic avoids assigning group-level condition imbalance to time drift when both conditions are present, although it does not eliminate practice effects within conditions. It is a displacement score, not a consistently estimated high-dimensional distribution distance from two observations and not a diagnostic test of cognitive change. If a required condition is absent, the detector state is undefined. A frozen common fallback for such a session is needed before evaluating the protocol; post hoc imputation is not acceptable.
+
+\subsection{Budget and information flow}
+
+Let $B$ be the number of additional labels that may be requested after initialization. For the proposed four-session contrast, $B=2$ permits one complete session package. The labels from the first session are initial resources and are reported separately. An observation can contribute to scoring whether or not its label was requested by a policy; a private replay evaluator can retain all eligible references without exposing them to the learner. The budget counts distinct requested labels, not the number of times a previously obtained label enters a refit. Delayed or missing responses are separately recorded, including the number requested, returned and eligible before the next prediction.
+
+Both adaptive policies predict the second session with their initial models. The periodic policy requests the second-session package and updates before the third session when it is available. The trigger policy requests that same package if $D_{p2}>d_0$; if no alarm occurs, it reserves the budget for the third-session package and requests it before the fourth session. The last request is forced in the primary complete-availability schedule to equalize actual label use. With no valid package available, the nominal maximum remains equal but the realized-cost timing contrast may no longer be identified. Such traces require separately reported validity and label-delay sensitivity, not a silent change of budget or exclusion based on outcomes.
+
+Every prediction is logged before the corresponding label can reach the policy. Scoring uses an immutable record; the model cannot retrospectively replace a previous prediction after learning its rating. Labels from a package may affect only strictly later predictions for which their release and receipt precede the prediction timestamp. For delayed responses, hold the old model until the verified release time, do not request an extra package to compensate, and retain every comparable scored attempt. The frozen control spends no additional labels; it is descriptive, not the primary equal-budget comparator.
+
+\section{Identifiability of the scheduling advantage}
+
+For fixed initial and update rules, write $f_1$ for the initial function, $f_{12}$ for the refit after receiving the second-session package, and $f_{13}$ for the refit after receiving the third-session package instead. Let $L_s(f)$ be the mean absolute rating error of $f$ for the complete task units in session $s$. When both packages are available before their next sessions, the difference between postponing and taking the early package is
+\begin{align}
+ 3\Delta_{\rm late,early}={}&
+ L_3(f_1)-L_3(f_{12})\\
+ &+L_4(f_{13})-L_4(f_{12}).
+\end{align}
+The second-session contribution cancels because both policies use $f_1$ there. Delaying an update sacrifices any immediate gain in the third session but may obtain labels that represent the fourth session more closely. The sign of $\Delta_{\rm late,early}$ is not determined by the observed feature distance alone. If the alarm fires, the primary policies train on identical packages and have identical predictions under deterministic refitting.
+
+Consider intercept-only ridge with equal-weight historical observations. Suppose both conditions have the same rating within each session and the first-session code is 4. With a subsequent sequence of $4,10,10$, an early update retains the estimate 4 for sessions three and four; the later update uses the mean of the initial and third-session ratings, 7, for session four. The respective MAEs across scored sessions are 4 and 3. With the sequence $10,10,10$, early recalibration reduces the error in sessions three and four; the respective MAEs are 4 and 5. Both cases use two additional labels. The ratings are mathematical inputs, not observations.
+
+\section{Evaluation and statistical analysis}
+
+Development participants are used to choose the shared hyperparameters, alarm threshold, missing-state handling, minimum coverage and a precision criterion. A separate set of participants is reserved for final policy evaluation. Each evaluation participant supplies only their own allowed calibration labels to personalize the model; the global tuning process does not use any of their outcomes. Exact split counts depend on confirmed eligibility and adequate precision. With a small candidate dataset, withholding enough persons for final assessment may be infeasible, and the resulting analysis would remain descriptive. Neither a sample size nor an alarm threshold is selected from outcome-bearing test traces.
+
+For participant $p$, let $\mathcal I_p$ be the common set of qualified scored records from the test sessions and let $\widehat Y^{(D)}_{pi}$ and $\widehat Y^{(P)}_{pi}$ be chronological predictions. The primary paired difference is
+\[
+ \widehat\Delta=\frac{1}{P}\sum_{p=1}^{P}
+ \frac{1}{|\mathcal I_p|}\sum_{i\in\mathcal I_p}
+ \left(|Y_{pi}-\widehat Y^{(D)}_{pi}|
+       -|Y_{pi}-\widehat Y^{(P)}_{pi}|\right).
+\]
+Negative values favor the drift-triggered policy. The two-condition complete design weights each of sessions 2--4 equally. Report actual covered records, subjects with undefined estimands and reasons for missingness. The primary estimand is not calculated from only those sessions in which an alarm occurred; they are part of the strategy's consequences. A participant bootstrap of paired differences (proposed 10,000 resamples) gives a conditional interval for a fixed independently tuned algorithm, provided a cohort with adequate precision exists. No session or event-level pseudo-replication is allowed. For one legally available individual's trajectory, results would instead be descriptive, with dependence-aware uncertainty only if supported by that trajectory.
+
+Secondary outcomes include each policy's absolute error, labels requested and returned, time from an observed alarm to the next prediction using newly available labels, and per-session error. A feature alarm is not itself a confirmed concept shift. False alarms and recovery from known drift may be quantified only under explicitly defined synthetic shift conditions or an independent criterion; no true drift labels exist merely because session identifiers change. With only one update, recovery time is bounded by the observation horizon and cannot support conclusions about durable recovery after repeated changes. Sensitivity descriptions stratify by the prespecified task condition and session order and examine delayed-label traces separately. The maximal label allowance remains equal; results with unequal realized costs are reported with cost and coverage, not reinterpreted as pure timing effects.
 
 \section{Results}
-No empirical dataset analysis or confirmatory comparison has been completed. The outcomes specified above are planned measures, not observed effects.
-\section{Discussion, limitations and continuation criteria}
-Practice effects, fatigue, day/time and task difficulty are confounders; label is not latent state truth. Replicated within-person benefit under chronological evaluation and budget-equivalent controls; no population generalization claim. A novel method cannot be asserted solely from a different application domain; comparison against current prior art and reproducibility on an independent setting are required.
-\section{Reproducibility and provenance}
-The original research plan is preserved in \texttt{source\_plan.md}; repository and exact source commit are recorded in \texttt{provenance.json}. No sensitive recordings or private credentials are embedded.
+
+The four-session decomposition implies that an early and a delayed update can both be preferable depending on the subsequent sequence. A deterministic exact-arithmetic check enumerated all 27 triples of subsequent artificial session codes from $\{4,10,16\}$ and two possible alarm branches, using the intercept-only illustration. When the alarm fired, all 27 comparisons tied. When it did not fire, six delayed schedules had lower MAE, nine tied and twelve had higher MAE than the early schedule. The counts describe a finite illustrative grid with no probability law, not expected population performance or a benchmark of behavioral sensors. Importantly, the examples establish that a detector based only on observed features cannot guarantee improvement.
+
+No empirical training, corpus-level performance estimate or confirmatory hypothesis test was completed. Rights, chronology, safe aggregation, rating keys and actual availability remain unresolved.
+
+\section{Discussion and limitations}
+
+A reduced need for self-report is valuable only if the resulting errors and uncertainty remain compatible with the intended use. The primary contrast is between two allocations of the same limited package rather than a demonstration that fewer labels are sufficient in general. The design holds the budget and model structure constant to avoid confounding the result with greater capacity or more supervision.
+
+A four-session corpus supports only a short-horizon comparison of the timing of one update. It cannot characterize sustained adaptation over weeks or multiple regime changes. Moreover, shift in typing dynamics may reflect practice, stimulus content, condition-specific interference, device behavior or a change in effort rating. Neither the alarm nor the prediction error determines the underlying psychological cause. The use of a single self-report component avoids claiming equivalence of different workload scales, but restricts inference to that particular observed criterion.
+
+The small initial label count favors strong regularization and a constant reference. Insufficient precision would make the comparison inconclusive. Any findings remain conditional on the source task, reference scale, feature definitions and chronology.
+
+\section{Reproducibility}
+
+A reproducible implementation will identify source release and safe feature contract, chronological split, model and threshold parameters, label request and receipt logs, immutable predictions, aggregate loss tables and software versions. The deterministic algebraic check accompanying this draft uses no participant data, sensors or stochastic assumptions. The source research plan and provenance remain archived with the article. Qualification and authorization of the empirical benchmark, protocol freeze and publication assessment are separate steps.
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

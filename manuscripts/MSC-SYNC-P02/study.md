@@ -34,3 +34,6 @@ Wybrano kalibrację mediany opóźnienia i kwantyli reszt wobec stałego offsetu
 Źródłowe materiały rozwija publiczny projekt [`arc-mobile-eyetracking`](https://github.com/MatPomGit/arc-mobile-eyetracking); oryginalny identyfikator `F-GAZE-02`.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## T01 — diagnostyka teoretyczna 2026-12-23
+Wyprowadzono ryzyko median warunkowych i dokładnie zsumowano 36 hipotetycznych układów. Przy n=21 na stan rozkład zgodny daje różnicę −17,97 ms, odwrócony +17,97 ms. To ilustracja modelowa, nie wynik benchmarku. Plan przyszłego badania precyzuje niezależny zegar referencyjny, jednostkę sesji i niepewność przypisania, bez zamrażania protokołu.

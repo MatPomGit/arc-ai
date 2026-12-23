@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Counterfactual Evaluation of XR Intervention Policies With Incomplete Interaction Logs}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.2, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -29,10 +29,56 @@ The proposed primary endpoint is Root mean squared estimation error across indep
 \paragraph{Complete-log benchmark and sensitivity.}
 The complete-log benchmark would compare the estimators against the known target-minus-no-adaptation value across independent synthetic logs. The recorded behavior propensities supply the reference for the weighting calculation, while independent held-out logs avoid selecting estimators based on observed estimation errors. Exogenous log deletion is a sensitivity analysis only; conclusions do not extend to decision-induced unobservability addressed separately in POLICY-P02.
 
+
+\section{Relation to previous work and measurement target}
+The immediate outcome of an adaptive interface is not necessarily the long-term usefulness of the interface. In the present setting the adaptation decision is taken only after an unsuccessful or difficult interaction; the comparator leaves the geometry unchanged. The unit is a single subsequent opportunity for recovery, not an entire session. A binary reward records whether that opportunity succeeded; in a later extension a bounded utility could additionally account for disruption. This distinction prevents a reward difference from being interpreted as an improvement of well-being or immersion. FAIR-MR demonstrated the practical relevance of separating pre-decision state, applied geometry, and subsequent recovery: the investigators compared static, precomputed and online strategies, without observing an aggregate superiority of online learning \cite{fair2026}. Their empirical findings motivate the present question but are not used to calibrate the synthetic probabilities. In particular, action-specific reward prediction alone cannot establish that a different action would have produced recovery.
+ 
+The direct method (DM), inverse propensity scoring (IPS) and doubly robust (DR) estimators are established methods in contextual bandits \cite{dudik2011}. Wang et al.\ \cite{wang2017} established risk bounds for IPS and DR under general reward modelling assumptions and proposed a switching estimator. Su et al.\ \cite{su2020} described the finite-sample compromise between variance reduction and bias under importance-weight shrinkage. Our intended contribution is therefore a focused diagnostic of evaluation design for bounded immediate XR outcomes, not a new estimator or a general superiority claim. In particular, well-calibrated reward prediction can reduce weight variation while a badly calibrated model can undo this advantage. The study distinguishes this phenomenon from missing whole events and from lack of support. The latter is not a numerical instability that can be repaired by replacing missing inverse weights with zero.
+
+\section{Formal estimand and estimator contrasts}
+Let $X$ describe the context before an intervention, $A\in\{0,1\}$ the applied choice, and $Y(a)\in[0,1]$ the potential immediate reward under action $a$. Let $e_a(x)=P(A=a\mid X=x)$ denote the recorded probability of that choice. Write $q_a(x)=E[Y(a)\mid X=x]$ and let $\pi(a\mid x)$ be a fixed target policy. For a fixed comparator $\pi_0$, the estimand is
+\[
+ \Delta=E_X\!\left[\sum_a d_a(X)q_a(X)\right], \qquad
+ d_a(x)=\pi(a\mid x)-\pi_0(a\mid x).
+\]
+The conditional quantities are identified by consistency of the recorded intervention, exchangeability conditional on $X$, and $e_a(x)>0$ on the support of $d_a(x)\ne0$. Contexts where the policies agree do not require extrapolation for the contrast itself. A logging probability attached to a recommended action cannot be substituted for the probability of the actually applied action when these differ. The immediate one-decision design deliberately excludes carryover and policies that modify the distribution of subsequent contexts.
+
+For a nuisance reward predictor $m_a(x)$ let $C_m(x)=\sum_a d_a(x)m_a(x)$ and $W=d_A(X)/e_A(X)$. The estimated contrast is an average of one of three scores:
+\[
+ Z_{\rm DM}=C_m(X),\quad Z_{\rm IPS}=WY,\quad
+ Z_{\rm DR}=C_m(X)+W(Y-m_A(X)).
+\]
+For a fixed predictor, $E[Z_{\rm DR}\mid X]=\sum_a d_a(X)q_a(X)$ whenever propensities are correct. Hence its expected value does not require the reward predictor to be correct. The predictor used for each evaluation observation must be trained on other observations. With true logging probabilities, a cross-fitted predictor has the same expectation conditional on its training data; overlapping training folds can nevertheless introduce dependence between scores. Report replicate-level errors instead of assuming independence of all cross-fitted residuals. 
+
+For conditional reward variance $v_a(x)$ and residual mean $r_a(x)=q_a(x)-m_a(x)$, the conditional variance of the DR score is
+\[
+ \operatorname{Var}(Z_{\rm DR}\mid x)=
+ \sum_{a:e_a>0}\frac{d_a(x)^2}{e_a(x)}
+ [v_a(x)+r_a(x)^2]
+ -\left[\sum_a d_a(x)r_a(x)\right]^2.
+\]
+The same expression with $m_a=0$ gives the IPS conditional variance. Both have the same between-context variance of the conditional mean. Thus exact propensities ensure equal expectations, not ordered variances under arbitrary reward misspecification. The formula suggests a scientific design criterion: model quality must be considered in the weighted error geometry of the target contrast, not solely by aggregate prediction accuracy. DM can be precise but biased when the predictor is wrong.
+
+If there is no support for some target action, bounded rewards yield an identified contribution from supported actions and a residual interval. For each unsupported $(x,a)$ with mass $P(X=x)$, add the interval with endpoints $\min(0,d_a(x))P(X=x)$ and $\max(0,d_a(x))P(X=x)$. This establishes the width lost to nonidentification without inventing target rewards. For example, with $P(X=1)=1/2$, no action 1 logged at $X=1$, and target always choosing action 1 versus action 0, the policy contrast interval has width $1/2$. More observations drawn under unchanged zero exploration do not narrow it. 
+
+\section{Prospective benchmark design and analysis}
+A bounded Bernoulli outcome offers a transparent starting point. The proposed primary scenario uses two equally probable difficulty contexts with conditional success probabilities $(.80,.70)$ in the easier context and $(.30,.65)$ in the harder context, in action order $(0,1)$. The target adapts only after high difficulty, and no adaptation is the comparison. A second sensitivity target always adapts, allowing the sign of the value difference to vary with context prevalence. A rare-success regime uses $(.08,.12)$ and $(.03,.15)$ as stress assumptions rather than observations. Use known behavior probabilities for adaptation $e_1\in\{.5,.2,.05\}$, independently across decisions. A separate $e_1=0$ condition in the harder context tests failure of identification, not estimator RMSE. The simulator reference is the exact sum over context/action reward means, independent of all fitted reward models.
+
+A proposed development dataset and an independent evaluation dataset are drawn from different deterministic seed namespaces. For each candidate sample size (200, 1000, and 5000 opportunities) and positive-overlap condition, use 1000 independent evaluation replicates paired across estimators. Report sample sizes as simulation sizes, not participants. The candidate nuisance regression is initially a smoothed cell mean in $(X,A)$, with Laplace smoothing fixed before evaluation to avoid an undefined predictor for absent cells. Compare with a deliberately pooled model that ignores $X$ as a sensitivity case. Use five folds with identical splits for DM and DR; neither the simulator reward table nor exact value is provided to these predictors. Oracle nuisance is only a labelled diagnostic ceiling. IPS has no reward fitting. The target policy is never estimated from the evaluation logs.
+
+For each replication $r$, record $\widehat\Delta_{r,k}$ for estimator $k$; compare root mean squared error, signed bias, and uncertainty width. Confidence intervals are obtained by resampling decision records and refitting the nuisance within each bootstrap sample, maintaining folds by original record identity to avoid leakage from duplicated rows. Bootstrap interval coverage is counted over independent dataset replications; bootstrap variability and approximation limitations are reported. For H1, use paired replicate-level squared-error differences before the square root, with an interval over independent replicate indices. For report precision at $R=1000$, the binomial Monte Carlo standard error of 95\% interval coverage is approximately 0.0069. Report effective sample size separately for each policy's nonnegative importance weights, since signed contrast weights can cancel algebraically without indicating adequate sample support.
+
+The sensitivity arm removes whole events independently with probabilities $0$, $.10$, and $.30$ using the same loss mask for all methods. Conditional on retaining at least one observation, MCAR preserves the one-event distribution; it generally reduces precision rather than changes the policy estimand when the original log generator is unchanged. Empty or unsupported samples are recorded as evaluation failures rather than silently omitted from the denominator. The primary condition retains complete logs and uses unclipped importance weights; clipping may be explored separately as a labelled bias-variance tradeoff. Confounding, unrecorded actions, outcome-dependent loss and repeated within-user decisions are outside the approved benchmark scope. No human logging or real XR intervention is necessary for this methodological study.
+
+\section{Analytical feasibility diagnostic}
+Before any experimental activation, eight elementary outcomes $(X,A,Y)\in\{0,1\}^3$ were enumerated exactly under fixed hypothetical reward probabilities and logging probabilities. Unlike the intended target restricted to the difficult context, this diagnostic used an always-adapt target against an always-static comparator so that both contexts contributed. For each of two reward profiles, three positive propensities and three fixed nuisance choices (oracle, constant $0.5$, constant $0.95$), the accompanying script calculates moments as rational numbers. The expected IPS and DR contrasts equal the exact truth in all 18 cases. The diagnostic evaluates per-record variances, not empirical RMSE of cross-fitted models. At moderate success and balanced logging the variance of IPS was $2.434375$ reward units squared; the oracle DR variance was $0.858125$. In the rare-success setting at balanced logging the high constant predictor produced a DR variance of $3.2616$ versus $0.3736$ for IPS (ratio $8.73$). Across the 18 cases, twelve favoured DR and six favoured IPS; all six IPS-favouring cases had a rare-success distribution with a non-oracle predictor. This is a counterexample to unconditional DR dominance, not evidence against the existing conditional H1. The pre-specified comparison remains a proposed experiment. Under independent records with a fixed nuisance, variance of the sample mean is per-record variance divided by $n$; under MCAR the relevant count is retained $n$, conditional on nonemptiness. The exact enumeration only checks the algebra and feasibility of the planned benchmark; it has not activated T03--T06.
+
 \section{Results}
-The proposed benchmark has not been run; no performance estimates are available.
+The proposed cross-fitted benchmark has not been run; no empirical or XR performance estimates are available. The analytical feasibility diagnostic above is an exact calculation under hypothetical assumptions only.
 \section{Discussion and validity limits}
 IDEA\_UNREVIEWED: no causal claim without positivity and sensitivity analysis; distinguish from MNAR-POLICY-P02. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set or population.
 \section{Conclusions}
 This is a pre-experimental concept manuscript. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol and an approved data or simulation pathway.
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

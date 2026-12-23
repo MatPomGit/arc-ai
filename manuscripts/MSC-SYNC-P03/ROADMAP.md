@@ -31,3 +31,6 @@ Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano prostą bramkę maksymaln
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## T01 — rozbudowa analityczna (2026-12-23, PARTIAL)
+Zweryfikowano rozróżnienie AoI i AoII w pełnych tekstach Yates i in. (2021, sekcja I) oraz Maatouk i in. (2020, sekcje I–II). [Manuskrypt](main.tex) oddziela błędne dopuszczenia od pokrycia poprawnych; [diagnostyka](analysis/age_identity.py) oraz [raport](results/age_identity.json) dokumentują 60 komórek i 300 dokładnych kontroli analitycznych. To nie benchmark HRI, nie GO i nie zamrożenie protokołu. Następne pozostaje T01: audyt prac HRI i odbiór odrębności, następnie ewentualny T02.

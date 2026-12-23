@@ -184,6 +184,10 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 Baza: 7bf885bed1d119144d2267c223d0ecb37ba0890b. Wybrano ridge i prosty detektor dryfu, porównanie z okresową aktualizacją przy identycznym budżecie etykiet. Wynik główny: MAE w predykcji chronologicznej, agregowane w osobie. Najpierw legalne dane wtórne; historyczne N=1–3 nie stanowi próby populacyjnej ani zgody na rekrutację. Nowa próba wymaga osobnego projektu z N zaokrąglonym do 20. Punkt odniesienia: Gama et al. (2014), concept drift adaptation, https://researchportal.ip-paris.fr/en/publications/a-survey-on-concept-drift-adaptation/. Wdrożono spójne rozstrzygnięcie w study.md, study.yaml i main.tex. Nie potwierdzono kompletności literatury, danych, licencji, mocy ani wykonania benchmarku. Następne: M0, kwalifikacja źródeł i odbiór decyzji; M1 po spełnieniu zależności. Nie zmieniono statusów etapów.
 
 
+## Uzupełnienie manuskryptu (2026-12-23, M0 częściowo)
+
+[Manuskrypt 0.1.2](main.tex): konkretna alokacja etykiet, porównanie chronologiczne, identyfikowalność i dowody pełnotekstowe w [raporcie M0](results/P03-evidence.md). [Rachunek 54 przypadków](analysis/p03_timing_cases.py) nie stanowi benchmarku. Bez zmian statusów G0–G4 i M0–M6. Następne: potwierdzenie praw, odrębnych sesji i kluczy bezpiecznych agregatów MobileStress.
+
 ## Ścieżka publikacyjna do zgłoszenia
 
 M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.

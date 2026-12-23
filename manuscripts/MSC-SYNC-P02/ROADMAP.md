@@ -28,3 +28,7 @@ Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano kalibrację mediany opó�
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## T01 — doprecyzowanie modelu (2026-12-23, PARTIAL)
+
+Model median warunkowych, 36 dokładnych konfiguracji rozkładu liczników i diagnostyka przesunięcia rozkładu w `analysis/median_diagnostic.py` oraz `analysis/median_diagnostic.csv`. Odrębność od SYNC-P01: estymand opóźnienia warunkowego, nie dryfu. Brak danych fizycznych i GO, T02–T07 bez zmiany. Zweryfikowano dokumentację Camera2 SENSOR_TIMESTAMP oraz Krafka i in. (2016), pełny tekst, s. 2176–2184.

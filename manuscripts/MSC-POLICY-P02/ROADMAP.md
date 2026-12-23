@@ -31,3 +31,7 @@ Baza 693cb961b3085732322d0394dde3b2e932b47f50. Wybrano częściową identyfikacj
 | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
 | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
 | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+## Dalszy dowód częściowy T01 (2026-12-23)
+
+[Diagnostyka rozkładu](results/finite_sample_bounds.csv), [kod](analysis/finite_sample_bounds.py) i [manuskrypt](main.tex): 18/18 kontroli, dowód konserwatywnego pokrycia całego zbioru identyfikacji. Nie zmieniono bramek, T02 nadal BLOCKED; konieczny odbiór źródeł i metodologii przez właściciela.

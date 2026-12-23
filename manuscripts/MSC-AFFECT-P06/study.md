@@ -37,3 +37,6 @@ Wybrano ograniczony regulator krokowy z martwą strefą i wstrzymaniem aktualiza
 Źródłowe materiały rozwija publiczny projekt [`arc-affective`](https://github.com/MatPomGit/arc-affective); oryginalny identyfikator `P06`.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Uzupełnienie modelu (2026-12-23)
+Model Bernoulliego z exogenous ability, zakłóconym wynikiem okna i osobną flagą jakości. Regulator identyczny poza bramką; niezależne wyniki referencyjne, wspólne losowania egzogeniczne i niezależne ziarna scenariuszy. Warianty stacjonarne, uczenia, skoku, błędów sygnału i jakości. Wstępne parametry i analiza w main.tex, bez freeze. Rachunek lokalny w `analysis/local_gate.py` nie sprawdza H1. M0/M1 PARTIAL; brak GO, wyników trajektorii i danych ludzi.

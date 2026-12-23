@@ -35,3 +35,7 @@ Wybrano częściową identyfikację przy MNAR: przedział [L,L+M] dla wyniku [0,
 Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
 
 Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+## Diagnostyka T01 (2026-12-23, PARTIAL)
+
+Wyprowadzono konserwatywny przedział jednoczesny Hoeffdinga dla znanych ograniczonych wag i niezależnych trajektorii. Ustalono diagnostycznie 18 dokładnie enumerowanych rozkładów liczności, nie zamrożony benchmark; wyniki i kod w results/finite_sample_bounds.csv oraz analysis/finite_sample_bounds.py. H1/H2 i status DEFER bez zmian; propozycja planu w main.tex wymaga decyzji właściciela.

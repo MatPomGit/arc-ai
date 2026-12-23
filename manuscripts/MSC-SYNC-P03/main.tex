@@ -6,16 +6,19 @@
 \usepackage[hidelinks]{hyperref}
 \title{Telemetry Age and Stale-Information Risk in Simulated Humanoid Safety Decisions}
 \author{Scientific owner: Mateusz Pomianek}
-\date{Prospective draft 0.1.1, 13 December 2026}
+\date{Prospective draft 0.1.2, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-What fraction of safety decisions uses stale ROS 2 observations at different pipeline delays? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy and explicit stopping criteria. Results are unavailable; theoretical assumptions and data eligibility must be audited before study activation.
+What fraction of safety decisions uses stale ROS 2 observations at different pipeline delays? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy and explicit stopping criteria. An exact two-state analytical example separates age from incorrect permissions and quantifies the cost of the gate in correct-permit coverage. The proposed transport replay has not been run; the examples do not establish robot safety.
 \end{abstract}
 \section{Research problem}
 What fraction of safety decisions uses stale ROS 2 observations at different pipeline delays? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
 \paragraph{Freshness and the decision oracle.}
 The age of an observation is measured from its generation time, so arrival order can differ from freshness. This creates a distinction between the pipeline's observed history and the current state supplied by an independent oracle. An old observation may still be correct if the state has not changed; counting all old observations as wrong would overstate decision risk.
+
+\subsection{Related work and specific contribution}
+Age of information (AoI) measures time since generation of the freshest received update; Yates et al. distinguish end-to-end freshness from network delay and discuss its relationship to estimation and control \cite{yates2021}. Maatouk et al. introduce age of incorrect information, which depends on the discrepancy between the monitor and source rather than elapsed time alone \cite{maatouk2020}. Accordingly, the concept that old information is not always incorrect already exists. The proposed contribution is narrower: a paired decision-level evaluation, with separate false-permit and correct-permit fractions, under message reorder and stale information in an abstract civilian human--robot interaction replay. It is not a new age metric, a scheduling optimizer, a synchronization algorithm or a general robot control system. The related SYNC papers concern time alignment rather than the asymmetric decision costs. Full evaluation of overlap with HRI decision literature remains necessary at T01.
 
 \section{Hypotheses and anticipated contribution}
 H1: The bounded-age policy has fewer incorrect permitted decisions than latest-arrival processing at the frozen minimum useful correct-permit coverage. H2: Report robustness across prespecified state-change rates and transport disturbances. Neither hypothesis has been tested.
@@ -29,10 +32,40 @@ The proposed primary endpoint is Bounded-age policy minus latest-arrival baselin
 \paragraph{Separating age from decision error.}
 The comparison would present the same virtual state-change and transport trace to each policy. A delayed observation that arrives last illustrates why a latest-arrival rule is not equivalent to a latest-generation rule. Correct authorization decisions and unnecessary holds would be reported alongside erroneous permits, with the minimum useful coverage maintained. These are simulated decision properties, not certification of a physical robot.
 
+\subsection{Analytical model and estimand}
+Let $X_t\in\{0,1\}$ encode a purely abstract eligibility predicate at a scheduled evaluation opportunity. The measurement at generation $u\leq t$ is $X_u$; by design it has no measurement error in this first analytical example. In the future replay, the reference oracle reads $X_t$ independently, never the received message. Denote the age $K=t-u$ in discrete virtual ticks; no observation means a hold and its age is missing, not zero. Define
+\[
+ R_h=\Pr(X_t=0,A_h=1),\qquad C_h=\Pr(X_t=1,A_h=1),
+\]
+where $A_h=\mathbf{1}\{X_u=1,K\leq h\}$; $R_h$ and $C_h$ use all opportunities as denominator. The conditional useful coverage $C_h/\Pr(X_t=1)$ is reported separately so different state occupancies do not masquerade as performance. The primary contrast is the paired difference in $R$ relative to latest arrival; coverage is an independent feasibility gate, not a post hoc objective.
+
+For a stationary two-state Markov source let $a=\Pr(X_{t+1}=1\mid X_t=0)$ and $b=\Pr(X_{t+1}=0\mid X_t=1)$, with $0<a,b<1$. Then $\pi=a/(a+b)$ and $\lambda=1-a-b$. The conditional transition recurrence gives
+\[
+ P_{10}(k)=(1-\pi)(1-\lambda^k),\quad
+ P_{11}(k)=\pi+(1-\pi)\lambda^k .
+\]
+When age is independent of the source trajectory with probability mass $w_k$, the gate obeys
+\[
+ R_h=\sum_{k=0}^h w_k\pi(1-\pi)(1-\lambda^k),\qquad
+ C_h=\sum_{k=0}^h w_k\pi[\pi+(1-\pi)\lambda^k].
+\]
+In particular $R_h+C_h=\pi\Pr(K\leq h)$: discarding older messages removes both correct and incorrect permissions. For $0\leq\lambda<1$ the conditional mismatch given a positive report grows to $1-\pi$. When $\lambda<0$, the risk oscillates with parity rather than increasing monotonically. If delays depend on the source, this factorization is invalid and a joint distribution must be measured or simulated; age by itself is insufficient. Neither expression is a safety guarantee.
+
+\subsection{Prospective replay design}
+After T01 approval, freeze a trace manifest specifying virtual tick, initial stationary or event-driven state, transition-law families, decision schedule, packet generation, delay/reorder/drop distributions and clock eligibility. A reference implementation should separately generate oracle state and transport logs; the evaluation may consume only messages already arrived at each decision tick. Ties use a deterministic generation identifier; conflicting duplicate IDs and negative ages are rejected and logged. Initial missing reports and transport outages remain scheduled opportunities. Latest arrival, latest generation, and maximum-age versions of the same eligibility logic should see identical exogenous traces; comparing age-gated versus latest-generation distinguishes the gate from reorder handling. The point of the analytical example is to check normalization before designing message replay, not to replace validation.
+
+As a prospective reference grid, consider persistent and rapidly changing two-state sources, asymmetric rates, deterministic delay and variable delay, plus explicit reorder and drop conditions. A constant-state control isolates pure staleness from state mismatch. A zero-delay, lossless control should identify the current predicate; deliberately wrong observed labels at zero age separate measurement faults from transport faults. Include timing uncertainty as a separate sensitivity family rather than assuming clock accuracy from a generation timestamp. Report missing first messages and unavailable decisions as holds. Oracle truth is never available to a policy.
+
+Select $h$ on development trajectories subject to a predeclared useful-coverage floor and a fixed tie-breaking rule; if no candidate qualifies, record infeasibility. Evaluate each policy on independent held-out trajectories with equal horizon, report the mean paired $R$ difference, a paired trajectory-level interval and separate coverage intervals. Choose the number of independent trajectories for a predetermined interval half-width using development variability; decision ticks within a trajectory are not independent units. Freeze the coverage floor, weights across scenario families and multiplicity treatment before evaluation; do not choose a favourable scenario retrospectively. For example, an interval spanning zero is inconclusive rather than proof of equivalence. No final numerical threshold or sample size is approved by this draft.
+
 \section{Results}
-The proposed benchmark has not been run; no performance estimates are available.
+The proposed benchmark has not been run; no HRI performance estimates are available.
+\subsection{Exact illustrative analysis}
+The accompanying \texttt{analysis/age\_identity.py} enumerated all binary continuations of a positive observation for ages zero to four and compared the weighted probabilities with the closed-form expressions. Six transition profiles and two independently assigned age distributions were evaluated at five candidate age bounds (60 illustrative cells, 300 exact rational equality checks). All checks passed; the report was reproduced byte-for-byte. This is a finite mathematical diagnostic, not simulated telemetry or an estimate of real fault incidence. For instance, for $a=b=0.1$ and fixed age two, the no-gate false/correct fractions are $0.09$ and $0.41$; at age zero they are $0$ and $0.5$. A gate that rejects all age-two observations removes both fractions, not just the error. A stationary source with $a=b=0.75$ instead has alternating mismatch because $\lambda=-0.5$. These counterexamples motivate reporting coverage and age strata in addition to the error rate. No threshold was selected.
 \section{Discussion and validity limits}
-IDEA\_REVIEW: distinct from general time-sync and AGENT causality, and no claims about physical robot safety. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set or population.
+The analytic result is conditional on stationarity, a binary eligibility state and independence of update age from state. More complex HRI tasks may require multi-dimensional context, continuous latent values, or human-intent estimates; the binary predicate is not a surrogate for these constructs. Transport disruptions correlated with workload or the state may change both the age distribution and mismatch probability. The proposal therefore reports the joint distribution of state and age when applicable, rather than extrapolating the stationary formula. The contribution remains IDEA\_REVIEW, distinct from general time alignment and atomic premise validation; it requires a separate defensible estimand, not a renamed application. No physical actuation, clinical, operational or safety-certification claim follows from these examples.
 \section{Conclusions}
 This is a pre-experimental concept manuscript. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol and an approved data or simulation pathway.
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}
