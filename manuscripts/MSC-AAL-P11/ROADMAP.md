@@ -40,3 +40,14 @@ E4.0 (PR #97, E3-97-01–03; baza recenzji b6e5f19e410ac14594beef26a8f6b8e94374d
 ## E6.0: odbiór zakresu T01 (2026-12-14)
 
 Odrębność od P10 i POLICY-P01: PASS, rekomendacja metodologiczna GO wyłącznie dla przyszłego benchmarku syntetycznego, bez generalizacji empirycznej. Dowody: [PR #97](https://github.com/MatPomGit/arc-ai/pull/97), recenzje E3/E5/E6 (6335339334, 6335411468, 6335435249), [HEAD po naprawie regresji](https://github.com/MatPomGit/arc-ai/tree/a3e0c605c0b0204d2222dc9395fb377932335f60). Definicja estymandu w study.yaml i main.tex zgodna po poprawce. CI poprzedniego HEAD: 299/300 testów, błąd synchronizacji definicji, naprawiony bez modyfikacji testu. [CI naprawionego HEAD](https://github.com/MatPomGit/arc-ai/actions/runs/49342340842): w chwili odbioru struktura, metadane, budżety i granica Pages PASS; pełny wynik i kompilacja niepotwierdzone. Decyzja właściciela o aktywacji IDEA/HOLD nie została udokumentowana, zatem nie deklarować T01 GO ani nie zmieniać deferred. T02–T07 odroczone zgodnie z zależnościami; brak benchmarku i zamrożenia protokołu. Pozostaje integracja zakresu koncepcyjnego po pozytywnych bramkach exact HEAD; nie jest to ukończenie badań.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; nierozróżnialność mieszkańców, rozłączne konfiguracje, błędne adresowanie względem alertu ogólnego. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

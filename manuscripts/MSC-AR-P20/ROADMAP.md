@@ -24,3 +24,14 @@ Baza 75c158ba7ceb295286144bc74fb063cdcc350c5d. Rozstrzygnięto rozbieżność st
 ## Uzupełnienie T01 (2026-12-14, PARTIAL)
 
 Baza e4ef6b4528ab83d08100f9d5265f6a76259ed114. [Dowód: kwalifikacja wkładu i danych](study.md#uzupełnienie-t01-kwalifikacja-wkładu-i-danych-2026-12-14). Odrębność od POLICY-P02 potwierdzona; literatura OPE i najbliższa aplikacja FAIR-MR ograniczają deklarowany wkład do replikacji oraz diagnostyki granic stosowalności. Wybór ścieżki syntetycznej z egzogenicznym MCAR, niezależną prawdą i bez danych uczestników. Rzeczywiste logi niezakwalifikowane; OBD poza domeną XR. Brak zgody na aktywację badania, T02 odroczone do GO. Status concept/deferred pozostaje. Walidacja kompilacji i CI wymagana przed integracją, nie zadeklarowano jej wykonania.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; positivity, rozłączne trajektorie i polityki, obciążenie i pokrycie przy naruszeniach założeń. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

@@ -182,3 +182,12 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 ## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
 
 Baza: 7bf885bed1d119144d2267c223d0ecb37ba0890b. Wybrano obserwowalne jednostki działania twarzy (AU), nie emocje. Główna miara: różnica macro-F1 dla z góry wskazanych AU, przy identycznej retencji i rozłącznych tożsamościach. Landmarki + regresja logistyczna wobec kompaktowego modelu obrazu. Audyt braku utrwalania pikseli nie oznacza anonimizacji. Wdrożono spójne rozstrzygnięcie w study.md, study.yaml i main.tex. Nie potwierdzono kompletności literatury, danych, licencji, mocy ani wykonania benchmarku. Następne: M0, kwalifikacja źródeł i odbiór decyzji; M1 po spełnieniu zależności. Nie zmieniono statusów etapów.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |

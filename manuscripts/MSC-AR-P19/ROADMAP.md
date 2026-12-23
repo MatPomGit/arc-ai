@@ -37,3 +37,14 @@ Baza `e4ef6b4528ab83d08100f9d5265f6a76259ed114`. Przegląd ukierunkowany metadan
 Rozstrzygnięcie: wartość warunkowa polega na osobniczo sparowanej różnicy błędu prognozowania wspólnego celu w dwóch kierunkach, nie na samej zmianie kraju. Ocena przyjemności bodźca, własny stan emocjonalny, obserwowana ekspresja i kategoria odgrywanej emocji nie są zamienne. NAPS może być kandydatem wyłącznie po dopasowaniu konstruktu do protokołu, nie jako domyślny samoopis stanu. Nie mapować kategorii na liczby i nie harmonizować skali przez standaryzację na danych testowych. Pierwotny protokół XR-IDEA-13: UNAVAILABLE (wyszukiwanie identyfikatora w arc-xr bez trafień, odczyt rejestru config/papers-v2.json zwrócił 404); odrębność względem pierwotnego protokołu niepotwierdzona. Rejestr zależności arc-ai nie zawiera wpisów dataset, co nie dowodzi braku danych poza repozytorium.
 
 Decyzja dla obecnego materiału: NO-GO dla uruchomienia benchmarku; estymand NOT_ESTIMABLE przy obecnych dowodach. T01 pozostaje PARTIAL; T02 nie rozpoczynać. Warunek wznowienia: udokumentowane uprawnienia do obu domen, metadane uczestnik–próba–bodziec, zgodne znaczenie i kotwice skali, wspólne obserwowalne cechy oraz niezależność kohort i źródłowy protokół; w razie ich braku utrzymać deferred. Nie wymagano nowej rekrutacji, nie pobierano danych, nie wykonano analiz empirycznych i nie zamrożono protokołu.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; kwalifikacja źródeł i porównywalność bodźców, walidacja bez dostrajania na testach, bez wnioskowania wyłącznie o kulturze. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

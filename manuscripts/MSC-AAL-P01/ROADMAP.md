@@ -54,3 +54,14 @@ Polityka AGENTS.md z 10 grudnia dopuszcza wkład porównawczy lub replikacyjny. 
 - L_service - L_reconciliation = odsetek poprawnych efektów po terminie usługi, lecz do R. Stąd 0 <= L_reconciliation <= L_service <= 1.
 
 Obie miary obejmują odrzucenia bez poprawnego efektu; zachować parowanie i wagi warstw. Przykład analityczny (nie symulacja): zdarzenie w chwili 0, przerwa 60 s, termin 1 s, lokalny efekt po 0,1 s, zdalny po 60,1 s, R = 360 s. Kontrast local minus cloud wynosi -1 dla usługi, 0 dla rekoncyliacji. Naruszenia ujawnienia, błędne i podwójne efekty pozostają odrębnymi naruszeniami kontraktu. Terminy uzasadnić semantyką usługi przed zamrożeniem, nie obserwowanym kontrastem. Właściciel zaakceptował propozycję 2026-12-12 (T01 GO). T02: rewizja protokołu w [PR #87](https://github.com/MatPomGit/arc-ai/pull/87); termin 1 s jest inżynierski, nie kliniczny. E6: T02 PASS (PR), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659167161), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49021505192), SHA 001db36c6186af5d725b8dcd3bc1e69087fa6cb9. E5-P01-01 zamknięta. Bez merge i aktywacji; deferred, protokół niezamrożony.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; sparowane awarie, nieudane realizacje, cenzorowanie odzyskania; twierdzenia ograniczone do zweryfikowanego systemu. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

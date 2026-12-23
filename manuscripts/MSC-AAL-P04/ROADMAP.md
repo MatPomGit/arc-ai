@@ -52,3 +52,14 @@ Baza [514ee4f6a47131bc5a7250a50d0ba9c4eaaea25b](https://github.com/MatPomGit/arc
 T04: [bank, rewizja i dowody](analysis/T04-bank.md), 940 rodzin / 1880 poleceń; schema 2, projekcja wejścia i komparator, 24/24 testy lokalne PASS. Estymand opisowy. Niezależna recenzja NOT_RUN; brak GO.
 
 E3: 2 regresje, [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49357529122). E5: agregacja i pułap pokrycia.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; niezależna kwalifikacja etykiet, zamrożony symulator, porównywalne pokrycie i typy naruszeń. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

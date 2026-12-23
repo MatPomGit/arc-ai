@@ -20,3 +20,14 @@ Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór w
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
 Baza 693cb961b3085732322d0394dde3b2e932b47f50. Wybrano częściową identyfikację przy MNAR: przedział [L,L+M] dla wyniku [0,1] przy spełnionych warunkach identyfikacji leczenia. IPW wyłącznie warunkowo przy MAR i positivity. Główny wynik: pokrycie prawdziwej wartości przedziałem z niepewnością próbkowania; szerokość pomocniczo. Python: cztery uzupełnienia dają granice 0,25 i 0,75. Punkt odniesienia: Manski, partial identification with missing data, https://www.sciencedirect.com/science/article/pii/S0888613X04001124. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; niezależne seedy, nieidentyfikowalność, pokrycie i szerokość granic oraz wrażliwość na założenia. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

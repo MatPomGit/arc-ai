@@ -45,3 +45,14 @@ Decyzja T01: GO metodologiczne do T02, bez zmiany concept/deferred, bez zamroże
 ## T02 / E2 (2026-12-14)
 
 Baza 3f4a215bbb86b8ee51672215a302c9cdb1421ccc, PR #107. Wdrożono propozycję protokołu w study.md, study.yaml i main.tex v0.1.2: trzy jawnie syntetyczne mechanizmy score, koszt i posterior shift rozdzielone czynnikowo, wspólny kalibrator, uczciwy stały próg, orakl, sparowana strata oczekiwana i warunkowy przedział Hoeffdinga. Uzupełniono pięć rekordów literatury na podstawie oficjalnych rekordów wydawców. H2 jako raportowanie wtórne, nie hipoteza testowana. T02 wymaga E3 (spójność, matematyka, kompilacja, CI); T03 po odbiorze. Bez wyników, bez zamrożenia i bez aktywacji.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; stabilność przy zmianie kosztów i niewidziane domeny, granice transferu i pełne mianowniki. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

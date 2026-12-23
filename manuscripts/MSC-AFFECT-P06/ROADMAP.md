@@ -176,3 +176,12 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 Baza 6aab329637b434071901177c39d11097e32f0da6. Wybrano ograniczony regulator krokowy z martwą strefą i wstrzymaniem aktualizacji przy niepewności. Najpierw wyłącznie symulacja: główny wynik to średnie bezwzględne odchylenie okienkowej skuteczności od ustalonego celu, porównanie z identycznym regulatorem bez bramki. Historyczny projekt N-of-1 pozostaje nieaktywowaną alternatywą; nowe badanie ludzi wymaga odrębnego projektu z liczebnością zaokrągloną do wielokrotności 20. Wskazówki dotyczące odrębności projektów jednoosobowych: CENT 2015, https://www.bmj.com/content/350/bmj.h1793. Nie jest to GO ani zatwierdzenie zmiany zakresu empirycznego; pierwotny harmonogram N-of-1 zachowano historycznie. Następne M0: ocena wykonalności modelu reakcji i decyzja o zakresie przed M1.
 
 E4.0 (PR #89, E3-89-04): usunięto niespójny zakres i język sugerujący wyniki, oddzielono aktualne kamienie milowe symulacji od historycznej ścieżki N-of-1. M0/M1 PARTIAL w zakresie audytu, bez zmiany statusów odbioru.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac. Zachować bieżący zakres symulacyjny; historyczna ścieżka N-of-1 wymaga odrębnej decyzji.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |

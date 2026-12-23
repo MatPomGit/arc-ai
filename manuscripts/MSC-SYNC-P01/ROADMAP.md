@@ -17,3 +17,14 @@ Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues
 ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
 Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano korektę afiniczną zegara wobec stałego offsetu, główny wynik: bezwzględny błąd syntetycznego czasu recovery. Offset znika w różnicy tego samego zegara, ale dryf pozostaje. Python potwierdził 6 ms błędu przy 100 ppm i 60 s oraz poprawność korekty afinicznej. Brak danych EEG i pomiarów człowieka. Punkt odniesienia: Lamport (1978), logical versus physical ordering, https://doi.org/10.1145/359545.359563. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+**Bramka wejściowa:** T07; odtwarzalne porównanie map zegarów oraz wpływu na estymowane metryki, symulacja nie jest danymi sprzętowymi. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |

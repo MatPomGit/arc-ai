@@ -166,3 +166,12 @@ Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych ar
 ## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
 
 Baza 6aab329637b434071901177c39d11097e32f0da6. Zachowano goodput na wszystkich zdarzeniach i pomiary rzeczywiste. Minimalna metoda: ograniczona kolejka, odrzucanie znanych nieważnych zdarzeń, usuwanie przeterminowanych i EDF wśród pozostałych (FIFO jako tie-break). Identyczna jakość wejścia i reguły ważności dla wszystkich ramion; nie przypisywać zysku EDF selekcji danych. Wspólny limit kolejki; porównanie główne z bounded FIFO na tym samym węźle i śladzie. Brak pomiaru sprzętowego oznacza wyłącznie dowód symulacyjny. Nie zmieniono istniejących dowodów, statusów etapów, historycznych źródeł ani zamrożenia. Następne: M0, kwalifikacja danych/sprzętu i odbiór decyzji; M1 po spełnieniu zależności.
+
+
+## Ścieżka publikacyjna do zgłoszenia
+
+M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.
+
+| Etap | Czynność i kryterium odbioru | Zależność / stan |
+| --- | --- | --- |
+| PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |
