@@ -13,7 +13,7 @@
 
 ## Warunkowa wykonalność T01
 
-Dwa równoprawdopodobne, nierozróżnialne dla metody stany z różnymi adresatami dają ryzyko błędnej atrybucji 1/2 wśród zaakceptowanych decyzji i c/2 na zdarzenie przy pokryciu c. Wstępny kierunek: wymuszona atrybucja, próg estymowanego posterioru i deterministyczna abstencja przy wielu zgodnych adresatach. Anonimowa trajektoria nie jest tożsamością; alert ogólny pozostaje odrębny. Dowód i kontrola konstrukcyjna w main.tex oraz ROADMAP.md. Brak GO i danych rzeczywistych; protokół niezamrożony.
+Dwa równoprawdopodobne, nierozróżnialne dla metody stany z różnymi adresatami dają ryzyko błędnej atrybucji 1/2 wśród zaakceptowanych decyzji i c/2 na zdarzenie przy pokryciu c. Wstępny kierunek: wymuszona atrybucja, próg estymowanego posterioru i deterministyczna abstencja przy wielu zgodnych adresatach. Anonimowa trajektoria nie jest tożsamością; alert ogólny pozostaje odrębny. Dowód i kontrola konstrukcyjna w main.tex oraz ROADMAP.md. GO właściciela z 2026-12-23 wyłącznie dla benchmarku syntetycznego; brak danych rzeczywistych; protokół niezamrożony.
 
 ## Stanowisko badawcze
 
@@ -45,3 +45,7 @@ Warunkowo rekomendowany syntetyczny benchmark rozłącznych układów z niezale�
 ## E4.0: doprecyzowanie koncepcji
 
 Zbiór idealny wyznacza model obserwacji, zbiór estymowany wyłącznie wspólne obserwacje i parametry rozwojowe. Personalizacja tylko przy jednoelementowym zbiorze; pusty lub wieloelementowy oznacza abstencję. Prawda latentna wyłącznie do ewaluacji. Stały klasyfikator ADL i lista zdarzeń kwalifikowanych, niezależna od predykcji. Główny kontrast: równoważona średnia sparowanych różnic częstości błędnej personalizacji po niezależnych układach; pokrycie również makro. Proponowany przedział t 95% z analizą wrażliwości bootstrap po układach; docelowa połowa szerokości 0,05, liczebność na podstawie SD z niezależnych układów rozwojowych, zaokrąglona w górę do wielokrotności 20, minimum 20. Parametry i reguły szczegółowe w study.yaml oraz main.tex; wymagają odbioru przed zamrożeniem. Nie uruchomiono badania.
+
+## T02: operacjonalizacja (2026-12-23)
+
+Parametry pokrycia, reguła doboru progu, bramka wnioskowania i seed są zapisane kanonicznie w study.yaml. Klasyfikator ADL pozostaje identyczny dla wszystkich polityk; kwalifikacja zdarzeń niezależna od predykcji. Dobór progu wyłącznie na układach rozwojowych. Pokrycie docelowe jest celem projektowym, nie gwarancją osiągnięcia; nie zmieniać generatora po odczycie testu. Protokół wymaga jeszcze specyfikacji generatora, rozłączności strumieni, estymatora posterioru i procedury wyznaczania zbioru zgodnych adresatów. Nie uruchomiono benchmarku.
