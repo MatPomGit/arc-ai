@@ -1,21 +1,21 @@
 # Roadmap: MSC-AAL-P10: Minimalny zestaw sensorów
 
-Wersja 0.1.7, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+Wersja 0.1.8, 2026-12-23. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
 Metodologia: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
 Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
 
 | ID | Zadanie i kryterium odbioru | Zależność | Stan |
 | --- | --- | --- | --- |
-| T01 | Rozstrzygnąć odrębność od P03/P11 i zwykłego feature selection. | brak | PARTIAL |
-| T02 | Uzgodnić warunki identyfikowalności po awarii; protokół. | T01 GO | BLOCKED |
+| T01 | Rozstrzygnąć odrębność od P03/P11 i zwykłego feature selection. | brak | GO_CONDITIONAL |
+| T02 | Uzgodnić warunki identyfikowalności po awarii; protokół. | T01 GO | PARTIAL |
 | T03 | Przygotować klasy równoważności obserwacji i małe instancje kontrolne; testy. | T02 | BLOCKED |
 | T04 | Sprawdzić kontrprzykłady nierozróżnialności i wykonalność optymalizacji; raport. | T03 | BLOCKED |
 | T05 | Zweryfikować konfiguracje na rozłącznych układach i awariach; manifest. | T04 GO i wymagane zgody | BLOCKED |
 | T06 | Udokumentować granice optimum i przypadki niewykonalne; raport. | T05 | BLOCKED |
 | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-Następne zadanie: odbiór T01 na exact HEAD, następnie T02 po zaakceptowaniu warunkowego GO; aktywacja badań wymaga odrębnej zgody. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+Następne zadanie: odbiór projektu T02 po integracji warunkowego GO T01; aktywacja badań wymaga odrębnej zgody. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 ## T01: częściowy audyt identyfikowalności (2026-12-13)
 
@@ -41,6 +41,14 @@ E4.0 (PR #96, E3-96-01–03; baza recenzji `cb5d2ceec6b67514f92d5de802e769590f03
 
 E4.0 (E5-96-01, PR #96): na podstawie [logu CI](https://github.com/MatPomGit/arc-ai/actions/runs/49339315715/job/151829845011) dla `2b18eb05a1da5e5e648c91e36aeffe4559e05b63` uzupełniono wyłącznie zależności wspólnej kompilacji o texlive-latex-extra (csquotes), texlive-bibtex-extra (biblatex APA) i biber wraz z kontrolą ich obecności. Bez zmian uprawnień, triggerów, izolacji, zakresu testów ani kryteriów CI. Skrócono i podzielono akapit literaturowy oraz dodano 1em emergencystretch; brak zmian merytorycznych. Nowy HEAD wymaga pozytywnej kompilacji i CI. T01 PARTIAL, brak aktywacji badań.
 
+
+## T01: odbiór warunkowy (2026-12-23)
+
+Baza odbioru: [exact HEAD d06fff21acc2cf2ac5791a7230d26b54a30652d2](https://github.com/MatPomGit/arc-ai/tree/d06fff21acc2cf2ac5791a7230d26b54a30652d2); ARC research contract na main: success. [PR #89](https://github.com/MatPomGit/arc-ai/pull/89) i [PR #96](https://github.com/MatPomGit/arc-ai/pull/96) scalone. Odrębność estymandu i ograniczony wkład metodologiczny zaakceptowane warunkowo dla skończonej ścieżki syntetycznej. GO nie stanowi zgody na aktywację badań. Kwalifikacja CASAS NOT_RUN, audit-live UNAVAILABLE, #20/#21 otwarte. Odbiór zapisu wymaga CI właściwego PR; lokalne walidatory NOT_RUN.
+
+## T02: projekt protokołu (niezamrożony)
+
+Jednostka analizy: instancja skończonej przestrzeni śladów i konfiguracji sensorów. Zachować definicje i estymand study.yaml. Orakl: dokładna enumeracja; komparator: zachłanny multicover. Separacja bez awarii i po znanej pojedynczej erasure oceniana oddzielnie. Niewykonalność raportować odrębnie od kosztu redundancji; zachować przypadki brzegowe z T01. Projekt wymaga odbioru przed T03. Nie uruchomiono benchmarku, nie pobrano danych, nie zamrożono protokołu. Status concept/deferred bez zmian.
 
 ## Ścieżka publikacyjna do zgłoszenia
 
