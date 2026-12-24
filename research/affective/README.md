@@ -1,6 +1,6 @@
 # Reproducible research methods for MSC-AFFECT-P01 and P08
 
-The `research/affective/` directory preserves software and QA documents from the exact historical Git commit `0ff5f1531f03270c4f9fdcc7f3af6d2e9aca85dd` of [ARC Affective](https://github.com/MatPomGit/arc-affective). The implementation remains under its historical Python package name `arc_affective` for reproducibility and compatibility. The original project is not modified.
+The `research/affective/` directory preserves software and QA documents from the exact historical Git commit `0ff5f1531f03270c4f9fdcc7f3af6d2e9aca85dd` of [ARC Affective snapshot](../../archive/arc-affective/README.md). The implementation remains under its historical Python package name `arc_affective` for reproducibility and compatibility. The original project is not modified.
 
 P01 includes synthetic-only EEG evaluation, participant-grouped validation, montage and provenance audits, event alignment and uncertainty checks. P08 contains deterministic virtual-clock stream and queue scheduling with fault injection. The source package and independent tests are in `src/` and `tests/`; historical QA reports are in `reports/`.
 

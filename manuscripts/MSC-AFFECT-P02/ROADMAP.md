@@ -4,7 +4,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 
 ## Zakres i bramki
 
-**Publication track P02.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P02-robust-fusion.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
+**Publication track P02.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
 Confirm synchronized EEG/video and compatible labels from an actually licensed multimodal corpus BEFORE training.

@@ -4,7 +4,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 
 ## Zakres i bramki
 
-**Publication track P03.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P03-personal-drift.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
+**Publication track P03.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
 N=1 default, N<=3 staff; webcam/Leap minimal baseline, optional legally licensed Muse; use day-held-out evaluation and experimental task labels distinct from latent cognitive state.
