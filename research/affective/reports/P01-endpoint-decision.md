@@ -18,7 +18,7 @@ The original [FACED paper](https://doi.org/10.1038/s41597-023-02650-w) specifies
 
 **Recommendation for scientific review:** Prefer A for FACED's continuous self-reported valence when original label semantics and scoring conditions are confirmed. This prevents unnecessary discretization, but would require new train-only continuous-regression baselines and CCC uncertainty tooling; existing P01 logistic/BA tests are only *software fixtures for B*. The choice cannot be made from observed performance or a search over the held-out data.
 
-For either candidate, reconcile the endpoint in the [canonical roadmap](../../../manuscripts/MSC-AFFECT-P01/ROADMAP.md) and current study plan and manuscript after approval. Historical issue #22 from the source programme was consolidated into [ARC AI issue #22](https://github.com/MatPomGit/arc-ai/issues/22). For candidate A, specify CCC, a prespecified continuous mapping and baseline, and retain BA as a clearly secondary exploratory analysis if scientifically justified.
+For either candidate, reconcile the endpoint in the [canonical roadmap](../../../manuscripts/MSC-AFFECT-P01/ROADMAP.md) and current study plan and manuscript after approval. The migrated M1 task (ARC AI #34) was consolidated administratively into the [former P01 epic, ARC AI #22](https://github.com/MatPomGit/arc-ai/issues/22); the roadmap is now canonical. Neither issue closure established scientific completion. For candidate A, specify CCC, a prespecified continuous mapping and baseline, and retain BA as a clearly secondary exploratory analysis if scientifically justified.
 
 ## Current stop rules
 
