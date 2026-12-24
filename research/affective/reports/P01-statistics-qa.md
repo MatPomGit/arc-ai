@@ -1,6 +1,6 @@
 # P01 participant-cluster uncertainty QA
 
-Version 0.1.0 · 2026-10-30 · Related issues: [#42](https://github.com/MatPomGit/arc-affective/issues/42), [#58](https://github.com/MatPomGit/arc-affective/issues/58).
+Version 0.1.0 · 2026-10-30 · Historical related issues: source #42 ([migrated #46](https://github.com/MatPomGit/arc-ai/issues/46)), source #58 ([migrated #58](https://github.com/MatPomGit/arc-ai/issues/58)).
 
 **E0: statistical software validation only.** New module `src/arc_affective/p01_uncertainty.py` provides paired participant-level percentile bootstrap confidence intervals for *trial-aggregated* Brier scores. It does not read real EEG and cannot establish empirical generalization.
 

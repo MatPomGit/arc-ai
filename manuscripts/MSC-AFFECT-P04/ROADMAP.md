@@ -4,7 +4,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 
 ## Zakres i bramki
 
-**Publication track P04.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P04-private-vision.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
+**Publication track P04.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
 Conditional Aff-Wild2 or qualified DISFA laboratory fallback for reference AU labels; AFEW-VA excluded for the primary endpoint. No eligible corpus yet. Local labelled test only; webcam timing separately authorised; no persisted facial video in the inference path.

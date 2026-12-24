@@ -4,7 +4,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 
 ## Zakres i bramki
 
-**Publication track P06.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P06-adaptive-game.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
+**Publication track P06.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
 Current prospective first phase (2026-12-13): synthetic quality-gated control; the historical N-of-1 crossover tasks below are preserved as a conditional, unactivated human alternative, not current authorization. No human recruitment; any new cohort requires a separately approved precision design and participant count rounded to 20.

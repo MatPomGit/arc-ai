@@ -4,7 +4,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). Nin
 
 ## Zakres i bramki
 
-**Publication track P01.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P01-low-channel-transfer.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
+**Publication track P01.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
 Verify actual access and rights for DEAP, DREAMER and AMIGOS; evaluate grouped LOSO, channel sparseness and corpus shift; never imply Muse-equivalent electrode positions.
