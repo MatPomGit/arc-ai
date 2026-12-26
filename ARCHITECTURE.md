@@ -9,7 +9,7 @@ ARC (strategia, rejestry, publiczny katalog)
   |-- config/papers-v2.json           artykuły i jeden właściciel
   |-- config/dependencies-v2.json     aparatura, dane, app/lib
   |-- manuscripts/MSC-.../             opcjonalne lokalne źródła TeX
-  |-- pages/projects.md               tylko publicznie zatwierdzone wpisy
+  |-- site/projects.md                 tylko publicznie zatwierdzone wpisy
   +-- [opcjonalne git submodules]     źródła projektów, nie kopie
           |-- msc-*                  nauka i strony badań
           +-- starsze repo           migracja kontrolowana
