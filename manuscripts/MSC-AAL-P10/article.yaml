@@ -108,7 +108,7 @@ roadmap:
 
     Wersja 0.1.9, 2026-12-23. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
 
-    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). ROADMAP.md: kanoniczne zadania, statusy i dowody; Issues: usterki, blokady i zależności.
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). article.yaml (roadmap.plan): kanoniczne zadania, statusy i dowody; Issues: usterki, blokady i zależności.
     Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
 
     | ID | Zadanie i kryterium odbioru | Zależność | Stan |
