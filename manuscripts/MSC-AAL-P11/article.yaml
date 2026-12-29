@@ -3,7 +3,7 @@ metadata:
   id: MSC-AAL-P11
   title: Selective Resident Attribution Under Unidentifiable Multi-Occupant ADL Signals
   area: aal
-  research_state: deferred
+  research_state: active
   relation: primary
   owner:
     mode: local
@@ -17,7 +17,7 @@ metadata:
 overview: |
   # MSC-AAL-P11: Selective Resident Attribution Under Unidentifiable Multi-Occupant ADL Signals
 
-  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+  **Stan:** aktywna wyłącznie ścieżka syntetyczna (GO właściciela z 2026-12-23), T01 ukończone, T02 gotowe do opracowania; protokół niezamrożony, benchmark NOT_RUN. Badanie empiryczne pozostaje odroczone.
 
   When should a model withhold identity attribution while retaining reliable activity classification?
 
@@ -80,7 +80,7 @@ study:
 
     ## Warunkowa wykonalność T01
 
-    Dwa równoprawdopodobne, nierozróżnialne dla metody stany z różnymi adresatami dają ryzyko błędnej atrybucji 1/2 wśród zaakceptowanych decyzji i c/2 na zdarzenie przy pokryciu c. Wstępny kierunek: wymuszona atrybucja, próg estymowanego posterioru i deterministyczna abstencja przy wielu zgodnych adresatach. Anonimowa trajektoria nie jest tożsamością; alert ogólny pozostaje odrębny. Dowód i kontrola konstrukcyjna w main.tex oraz ROADMAP.md. GO właściciela z 2026-12-23 wyłącznie dla benchmarku syntetycznego; brak danych rzeczywistych; protokół niezamrożony.
+    Dwa równoprawdopodobne, nierozróżnialne dla metody stany z różnymi adresatami dają ryzyko błędnej atrybucji 1/2 wśród zaakceptowanych decyzji i c/2 na zdarzenie przy pokryciu c. Wstępny kierunek: wymuszona atrybucja, próg estymowanego posterioru i deterministyczna abstencja przy wielu zgodnych adresatach. Anonimowa trajektoria nie jest tożsamością; alert ogólny pozostaje odrębny. Dowód i kontrola konstrukcyjna w main.tex oraz sekcji roadmap.plan. GO właściciela z 2026-12-23 wyłącznie dla benchmarku syntetycznego; brak danych rzeczywistych; protokół niezamrożony.
 
     ## Stanowisko badawcze
 
@@ -179,7 +179,7 @@ roadmap:
 
     ## T01: decyzja właściciela (2026-12-23)
 
-    Właściciel w rozmowie AutoCzat autoryzował aktywację badań po przedstawieniu zakresu benchmarku syntetycznego. GO dotyczy wyłącznie syntetycznych historii i niezależnych układów; nie obejmuje danych empirycznych, publikacji, wdrożeń ani wydatków. Odrębność rozstrzygnięta wcześniej. PR #97 scalony 2026-12-14, merge SHA `0a5fa1f213adad959c44a82193dd6293cf467db6`, zweryfikowany przez GitHub. Baza bieżącej decyzji `d06fff21acc2cf2ac5791a7230d26b54a30652d2`. T01 COMPLETED merytorycznie; T02 READY. Protokół nadal niezamrożony, benchmark NOT_RUN. Aktualizacja katalogu i synchronizacja dokumentów aktywacji wymagają sprawdzenia kontraktu rejestru; nie deklarować ukończenia badań.
+    Właściciel w rozmowie AutoCzat autoryzował aktywację badań po przedstawieniu zakresu benchmarku syntetycznego. GO dotyczy wyłącznie syntetycznych historii i niezależnych układów; nie obejmuje danych empirycznych, publikacji, wdrożeń ani wydatków. Odrębność rozstrzygnięta wcześniej. PR #97 scalony 2026-12-14, merge SHA `0a5fa1f213adad959c44a82193dd6293cf467db6`, zweryfikowany przez GitHub. Baza bieżącej decyzji `d06fff21acc2cf2ac5791a7230d26b54a30652d2`. T01 COMPLETED merytorycznie; T02 READY. Protokół nadal niezamrożony, benchmark NOT_RUN. Status aktywnej ścieżki syntetycznej w metadanych i indeksie programu; nie deklarować ukończenia badań.
   todo: null
   results_plan: null
 publication:
