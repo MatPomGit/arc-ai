@@ -19,3 +19,12 @@ results/private/
 *.pem
 *.p12
 *.key
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.xml
+*.gz
