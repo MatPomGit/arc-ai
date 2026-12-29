@@ -1,0 +1,184 @@
+schema_version: 1
+metadata:
+  id: MSC-SYNC-P03
+  title: Telemetry Age and Stale-Information Risk in Simulated Humanoid Safety Decisions
+  area: temporal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-SYNC-P03/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-SYNC-P03/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-SYNC-P03: Telemetry Age and Stale-Information Risk in Simulated Humanoid Safety Decisions
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  What fraction of safety decisions uses stale ROS 2 observations at different pipeline delays?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Generate deterministic simulator event traces with timestamped state changes, queue delays and packet reordering.
+
+  **Wynik główny:** Rate of stale observations that lead to incorrect simulated safety decisions.
+
+  **Bramka samodzielności:** IDEA_REVIEW: distinct from general time-sync and AGENT causality, and no claims about physical robot safety.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-SYNC-P03
+    study_type: simulation
+    research_question: How does telemetry age affect incorrect simulated humanoid decisions, and can a bounded-age policy reduce them at useful decision coverage?
+    hypotheses:
+    - id: H1
+      statement: The bounded-age policy has fewer incorrect permitted decisions than latest-arrival processing at the frozen minimum useful correct-permit coverage.
+      status: proposed
+    - id: H2
+      statement: Report robustness across prespecified state-change rates and transport disturbances.
+      status: proposed
+    design:
+      type: prospective paired synthetic benchmark; conditional feasibility
+      unit_of_analysis: independent paired simulated HRI state trajectory
+      population: synthetic timestamped state transitions and delayed/reordered telemetry
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired incorrect permitted-decision fraction difference
+        unit: proportion
+        definition: Bounded-age policy minus latest-arrival baseline over all prespecified decision opportunities; require minimum useful correct-permit coverage.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Age of information quantiles, stale-observation rate, correct permit coverage, unnecessary abstention
+    analysis:
+      methods:
+      - 'Define age as decision reference time minus generation time of the newest usable observation, not arrival delay; common virtual time is required. Use an independent deterministic current-state oracle to define whether an action is permitted. Compare latest-arrival, latest-generation and a simple maximum-age gate with identical action logic. Distinguish old-but-still-correct observations from errors: count incorrect permitted decisions against true state on all scheduled opportunities, and report abstention and correct-permit coverage separately; require a frozen minimum useful coverage so rejecting everything cannot pass. Generate state transitions, transport delay, reordering and drops independently where applicable; vary state-change rates as well as delay. Select maximum age on development traces only, then evaluate held-out seed trajectories and report paired intervals. This is age-induced decision risk, not the general atomic premise validation studied in AGENT-P01. No physical
+        actuation, real humanoid safety claims or sensor validation.'
+      - 'Prospective T01 analytical diagnostic: separate false and correct permissions over all scheduled opportunities, also report conditional correct-permit coverage. Compare gate to latest-generation in addition to latest-arrival; constant-state, zero-delay, wrong-label and clock-uncertainty controls. No frozen threshold or benchmark run.'
+      validation: Disjoint development and evaluation traces; paired contrasts and frozen manifest; no human acquisition or physical actuation.
+  description: |
+    # MSC-SYNC-P03 — Wiek telemetrii ROS 2 a błędy aktualności decyzji bezpieczeństwa humanoida
+
+    **Program:** `arc-ai` · **obszar:** `multimodal-temporal-alignment` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_REVIEW`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Wiek telemetrii ROS 2 a błędy aktualności decyzji bezpieczeństwa humanoida.
+
+    - **Proponowany wynik główny:** Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i niezależny orakl stanu. Główny wynik: błędne dopuszczenia na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Oddzielono stare, lecz nadal poprawne dane od błędu. Brak sterowania robotem.
+    - **Zakres i odrębność:** Wyłącznie HRI i strumienie sensorów humanoida; nie ogólny algorytm synchronizacji dla każdej modalności.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-SYNC-P04`, `MSC-SYNC-P01`, `MSC-SYNC-P02`.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i niezależny orakl stanu. Główny wynik: błędne dopuszczenia na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Oddzielono stare, lecz nadal poprawne dane od błędu. Brak sterowania robotem. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-00`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-hri-console`** (`APP-ARC-08`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-ros`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Doprecyzowanie analityczne (2026-12-23, T01 PARTIAL)
+    W modelu pomocniczym $R$ i $C$ mają wspólny mianownik wszystkich okazji; warunkowe pokrycie $C/P(X=1)$ raportuje się osobno. Model Markowa z niezależnym wiekiem ma wyłącznie funkcję kontroli rachunkowej. Dalszy replay porównuje także latest-generation, kontrolę zerowego opóźnienia i stałego stanu; progi, scenariusze i liczba niezależnych trajektorii pozostają niezamrożone. [Raport](results/age_identity.json) nie jest dowodem działania ROS 2 ani aparatury.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-SYNC-P03: Wiek telemetrii ROS 2
+
+    Wersja 0.1.2, 2026-12-01. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21); [aparatura #18](https://github.com/MatPomGit/arc-ai/issues/18) tylko dla ewentualnych wspólnych kontraktów czasu. Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć odrębność od SYNC-P01/P02/P04 i AGENT-P01. | brak | PARTIAL |
+    | T02 | Uzgodnić definicję wieku, progi i orakl stanu; protokół. | T01 GO | BLOCKED |
+    | T03 | Przygotować replay ROS 2 z testami opóźnień i kolejności zdarzeń. | T02 | BLOCKED |
+    | T04 | Sprawdzić zegary, jednostki i kontrprzykłady; raport. | T03 | BLOCKED |
+    | T05 | Wykonać zamrożone scenariusze HRI w symulacji; manifest. | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Rozdzielić błędy wieku i modelu, ograniczyć wnioski do symulacji; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano prostą bramkę maksymalnego wieku obserwacji (Age of Information) i niezależny orakl stanu. Główny wynik: błędne dopuszczenia na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Oddzielono stare, lecz nadal poprawne dane od błędu. Brak sterowania robotem. Punkt odniesienia: Related AGENT-P01 and SYNC-P01/P02; full AoI and HRI literature review pending.. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; zamrożone scenariusze HRI, rozdzielenie błędu wieku od błędu modelu, tylko symulacyjne wnioski. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+    ## T01 — rozbudowa analityczna (2026-12-23, PARTIAL)
+    Zweryfikowano rozróżnienie AoI i AoII w pełnych tekstach Yates i in. (2021, sekcja I) oraz Maatouk i in. (2020, sekcje I–II). [Manuskrypt](main.tex) oddziela błędne dopuszczenia od pokrycia poprawnych; [diagnostyka](analysis/age_identity.py) oraz [raport](results/age_identity.json) dokumentują 60 komórek i 300 dokładnych kontroli analitycznych. To nie benchmark HRI, nie GO i nie zamrożenie protokołu. Następne pozostaje T01: audyt prac HRI i odbiór odrębności, następnie ewentualny T02.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-SYNC-P03
+
+    1. IEEE Internet of Things Journal
+    2. Information Fusion
+    3. Journal of Systems Architecture
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-SYNC-P03
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-SYNC-P03). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.2 — 2026-12-23
+  Uzupełniono model ryzyka i pokrycia, przegląd AoI/AoII i plan replay. Diagnostyka analityczna 60 przypadków, bez aktywacji badań.

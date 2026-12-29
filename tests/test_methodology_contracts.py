@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 import math
 import unittest
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from article_metadata import read_study
 
 
 class MethodologyContracts(unittest.TestCase):
@@ -56,7 +59,7 @@ class MethodologyContracts(unittest.TestCase):
     @staticmethod
     def _plan(paper):
         folder = Path(__file__).resolve().parents[1] / "manuscripts" / paper
-        return json.loads((folder / "study.yaml").read_text(encoding="utf-8")), (folder / "main.tex").read_text(encoding="utf-8")
+        return read_study(folder), (folder / "main.tex").read_text(encoding="utf-8")
 
     def test_p09_primary_is_validation_selected(self):
         plan, tex = self._plan("MSC-AAL-P09")

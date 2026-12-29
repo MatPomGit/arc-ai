@@ -1,0 +1,212 @@
+schema_version: 1
+metadata:
+  id: MSC-AAL-P05
+  title: Continual Routine Learning Under Drift and Missing Smart-Home Events
+  area: aal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AAL-P05/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AAL-P05/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AAL-P05: Continual Routine Learning Under Drift and Missing Smart-Home Events
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  Does constrained online adaptation preserve ADL inference under legitimate routine shifts without uncontrolled forgetting?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Benchmark frozen, periodic retraining and drift-triggered incremental models on chronological home-disjoint sequences.
+
+  **Wynik główny:** Post-drift performance recovery with matched label budget and forgetting score.
+
+  **Bramka samodzielności:** IDEA_HOLD: must separate real routine drift from sensor failure and data-selection bias.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AAL-P05
+    study_type: methods
+    research_question: Does drift-triggered adaptation improve post-shift ADL prediction under a matched label budget without excessive forgetting?
+    hypotheses:
+    - id: H1
+      statement: Drift-triggered updates reduce post-shift balanced error compared with periodic updates at equal label budget, conditional on the frozen forgetting limit.
+      status: proposed
+    - id: H2
+      statement: Assess separate observation failures and routine shifts in held-out trajectories.
+      status: proposed
+    design:
+      type: prospective paired benchmark; conditional feasibility
+      unit_of_analysis: independent household or synthetic household trajectory
+      population: proposed fully synthetic chronological household trajectories; real CASAS data excluded from current pathway pending independent eligibility and authorization
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired post-drift balanced error difference
+        unit: proportion
+        definition: Drift-triggered incremental classifier minus periodic update, equal allowed label budgets over a fixed post-drift horizon; class-balanced error with predefined supported classes.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Pre-drift forgetting on a frozen reference set, labels consumed, recovery delay, false drift alarms
+    analysis:
+      methods:
+      - Use a simple regularized multinomial logistic classifier with sliding-window updates and a fixed-size replay buffer. Compare frozen, periodic and drift-triggered versions with identical feature schema, label allowance and label-release times. A sensor outage is an observation shift, not automatically a routine change; inject them independently in synthetic trajectories with known change points. Use test-before-train chronological replay, never future labels or test-derived drift thresholds. Fix the horizon, class set, label budget and a maximum acceptable forgetting margin during development; if the margin is breached report the primary result without a successful adaptation claim. Hold out entire households, use paired household differences and resample independent homes or synthetic trajectories, not windows. Real routine-change conclusions require eligible independently labeled homes; synthetic results only establish behavior under the specified generator.
+      validation: 'Conditional synthetic-only pathway: disjoint development/calibration/test trajectories; independently specified latent routine shifts and observation masks; paired contrasts; no participant records or acquisition. Real data require separate eligibility and authorization. Construction feasibility only, no generator qualification or research activation.'
+  description: |
+    # MSC-AAL-P05 — Uczenie ciągłe indywidualnych rutyn ADL przy dryfie i brakach danych czujników
+
+    **Program:** `arc-ai` · **obszar:** `continual-learning-adl` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_UNVERIFIED_IDEA`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Uczenie ciągłe indywidualnych rutyn ADL przy dryfie i brakach danych czujników.
+
+    - **Proponowany wynik główny:** Wybrano chronologiczne test-before-train, regresję logistyczną i ograniczony bufor replay. Wynik główny: błąd zbalansowany po zmianie rutyny przy równym budżecie etykiet; zapominanie kontrolowane odrębnym progiem. Awarię czujnika i rzeczywisty dryf generować niezależnie.
+    - **Zakres i odrębność:** Odrębność porównawcza rozstrzygnięta pozytywnie w T01; kwalifikacja realizacji pozostaje warunkowa.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-AAL-P03`.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Wybrano chronologiczne test-before-train, regresję logistyczną i ograniczony bufor replay. Wynik główny: błąd zbalansowany po zmianie rutyny przy równym budżecie etykiet; zapominanie kontrolowane odrębnym progiem. Awarię czujnika i rzeczywisty dryf generować niezależnie. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+
+    ## Rozstrzygnięcie odrębności i kwalifikacja źródeł T01 (2026-12-14)
+
+    Odrębność naukowa: GO dla ograniczonego wkładu porównawczego (bez aktywacji badania). P03 mierzy wykrywanie oznaczonych anomalii (recall przy porównywalnym obciążeniu fałszywymi alarmami); P05 mierzy błąd klasyfikacji znanych klas po zmianie rutyny przy równym budżecie etykiet i ograniczeniu zapominania. POLICY-P02 dotyczy identyfikacji wartości polityki przy brakach zależnych od interwencji, a nie predykcyjnej adaptacji. P05 nie estymuje efektu interwencji, nie traktuje dryfu jako anomalii klinicznej i nie wykorzystuje etykiet alarmów jako ADL. Porównanie z Chua et al. (2022), DOI 10.3390/s22218458, oraz Hiremath i Plötz (2024), DOI 10.1109/ABC61795.2024.10651685, potwierdza istniejące badania adaptacji i retencji. Wkład P05 zawęża się do kontrolowanego porównania harmonogramu aktualizacji w stałym słowniku klas przy rozłącznych mechanizmach dryfu i braków. Nie twierdzimy, że brak identycznego badania został dowiedziony systematycznie.
+
+    Kandydat danych: CASAS, wersja z mapowanymi czujnikami, DOI 10.5281/zenodo.15708568, opis 189 domów; [NLM Dataset Catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002113090) wskazuje CC BY 4.0. [Katalog CASAS](https://casas.wsu.edu/datasets/) wykazuje częściową anotację wielu serii. Metadane sprawdzono 14.12.2026; bez pobierania rekordów. Bezpośredni odczyt rekordu Zenodo niedostępny w użytym narzędziu. Niepotwierdzone: kompletność etykiet, niezależne znaczniki zmian rutyny i awarii, pochodzenie adnotacji, liczba kwalifikowanych domów, warunki prywatności i zgoda na przetwarzanie. Licencja katalogowa nie zastępuje tych wymagań. Dane rzeczywiste: NOT_VERIFIED; nie przypisuje się im przyczyn braków na podstawie samych luk ani zmian rutyny na podstawie predykcji ocenianego modelu.
+
+    Najkrótsza metodologicznie poprawna ścieżka: po właściwej autoryzacji kontrolowany eksperyment na całkowicie syntetycznych trajektoriach, bez nowych aplikacji i bez danych uczestników; źródło rzeczywiste pozostaje opcjonalnym rozszerzeniem po pełnej kwalifikacji. Protokół, generator i ewaluacja pozostają niewykonane. Status concept/deferred i decyzja o aktywacji pozostają bez zmian.
+
+    ### Wykonalność konstrukcyjna ścieżki syntetycznej
+
+    Bez pobierania danych można zdefiniować skończony strumień ukrytych klas ADL, cech czujnikowych i masek obserwacji. Przykład wyłącznie analityczny: dwie klasy o równych prawdopodobieństwach, jedna cecha binarna z P(X=1|Y=0)=0,2 i P(X=1|Y=1)=0,8; po zadanym punkcie zmiany zamienić te prawdopodobieństwa. Niezależnie można wprowadzić maskę braków o zadanym harmonogramie, która nie zmienia ukrytej klasy ani generatora pełnych cech. To przykład istnienia rozdzielnych mechanizmów, nie finalny generator ani wynik symulacji. W czterech warunkach (brak obu zakłóceń, sam dryf, same braki, oba) możliwe jest porównanie chronologiczne na wspólnych realizacjach i z niezależnym znacznikiem zdarzeń dostępnym wyłącznie ocenie. Właściwe parametry, budżet faktycznie udostępnionych etykiet, harmonogramy i próg zapominania pozostają do ustalenia w T02 po GO. Nie zakłada się, że dryf i awarię zawsze da się zidentyfikować z samych obserwacji. Wykonalność konstrukcyjna: warunkowo TAK; realizacja, kwalifikacja generatora i autoryzacja aktywacji: niepotwierdzone. CASAS pozostaje poza bieżącą ścieżką, bez zmiany concept/deferred.
+
+    ## Decyzja GO (2026-12-14)
+
+    Właściciel naukowy zaakceptował kontynuację metodologiczną dla wyłącznie syntetycznej ścieżki (PR #94; rejestr decyzji w ROADMAP.md). T02 obejmuje opracowanie protokołu przed kwalifikacją generatora. Nie potwierdzono wyników, nie zamrożono protokołu i nie uruchomiono eksperymentu. Dane rzeczywiste poza bieżącym zakresem.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-AAL-P05: Uczenie rutyn ADL
+
+    Wersja 0.1.5, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21); [dane #19](https://github.com/MatPomGit/arc-ai/issues/19) tylko w zakresie stosowalnych wspólnych mechanizmów, nie jako dowód dostępu do danych tej pracy. Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć odrębność od P03 i POLICY-P02. | brak | GO (decyzja właściciela 2026-12-14) |
+    | T02 | Uzgodnić rozdzielenie dryfu, awarii i zapominania; protokół. | T01 GO | NOT_RUN (gotowe do prac metodologicznych) |
+    | T03 | Przygotować chronologiczny replay z kontrolą budżetu etykiet; testy. | T02 | BLOCKED |
+    | T04 | Sprawdzić generator dryfu i brak dostępu do przyszłych etykiet; raport. | T03 | BLOCKED |
+    | T05 | Wykonać zamrożoną ewaluację chronologiczną; manifest. | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Ocenić wrażliwość na błędną detekcję dryfu i zapominanie; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Następne zadanie: T02 (opracowanie protokołu syntetycznego, bez uruchamiania badania). Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 03f1862a31e4dba9857a7e381e555a918085cb85. Wybrano chronologiczne test-before-train, regresję logistyczną i ograniczony bufor replay. Wynik główny: błąd zbalansowany po zmianie rutyny przy równym budżecie etykiet; zapominanie kontrolowane odrębnym progiem. Awarię czujnika i rzeczywisty dryf generować niezależnie. Punkt odniesienia: Gama et al. (2014), https://researchportal.ip-paris.fr/en/publications/a-survey-on-concept-drift-adaptation/ Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+
+    ## Odbiór częściowy T01 (2026-12-14)
+
+    Baza: 92ac0687fb837130c5a729d1232c115d4d6f265f. Kryterium odrębności od P03 i POLICY-P02 rozstrzygnięto pozytywnie dla ograniczonego wkładu porównawczego; porównano literaturę Gama (2014), Chua (2022), Hiremath i Plötz (2024). Dowód: [study.md](article.yaml), [main.tex](main.tex), [references.bib](references.bib) w tym samym zapisie. Wstępna kwalifikacja CASAS: DOI 10.5281/zenodo.15708568, CC BY 4.0 według NLM; kompletność i niezależność etykiet zmian/awarii niepotwierdzone. Nie pobierano danych. Preferowana jest ścieżka wyłącznie syntetyczna po właściwej zgodzie; nie wymaga ona empirycznej kwalifikacji CASAS, ale nie jest zatwierdzonym eksperymentem. T01 pozostaje PARTIAL ze względu na brak potwierdzonej ścieżki realizacji i GO dla aktywacji. T02 i dalsze zadania odroczone zgodnie z zależnościami; nie zmieniono concept/deferred.
+
+    ## E3: spójność i wykonalność konstrukcyjna (2026-12-14)
+
+    Baza `4baf29daeba5bfda5eada4a39c84758de20cc2ae`, [CI PASS bazy](https://github.com/MatPomGit/arc-ai/actions/runs/49337448027). Ujednolicono opis, formalny plan i manuskrypt: wyłącznie proponowana ścieżka syntetyczna, rzeczywiste dane poza bieżącym zakresem. Analityczny przykład rozdzielnych mechanizmów w [study.md](article.yaml) potwierdza warunkową wykonalność konstrukcyjną, nie kwalifikację generatora. T01 PARTIAL do decyzji GO; T02 nie rozpoczęto. Nie pobierano danych, nie uruchamiano benchmarku, nie zmieniono statusu. CI nowego HEAD wymaga potwierdzenia.
+
+    ## Decyzja właściciela T01 (2026-12-14)
+
+    Właściciel naukowy wydał decyzję GO dla warunkowej ścieżki całkowicie syntetycznej i kontynuacji metodologicznej MSC-AAL-P05 w rozmowie dotyczącej PR #94 (polecenie „Daję go”). Podstawa: [exact HEAD przed zapisem](https://github.com/MatPomGit/arc-ai/commit/45906776d00f854dbf445dbf0019766dae870571), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49370048948), analiza wykonalności w study.md. T01 GO; T02 dopuszczalne. Nie oznacza zamrożenia protokołu, kwalifikacji generatora, aktywacji benchmarku, zgody na dane rzeczywiste, publikację ani zmianę statusu concept/deferred. Wspólne wymagania pozostają obowiązujące.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; rozdzielona ewaluacja chronologiczna, generator dryfu bez przyszłych etykiet, wrażliwość na detekcję i zapominanie. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-AAL-P05
+
+    1. IEEE Internet of Things Journal
+    2. Expert Systems with Applications
+    3. Sensors
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AAL-P05
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AAL-P05). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-14: manuskrypt 0.1.2
+
+  T01: porównanie odrębności, zweryfikowane odwołania literaturowe, wstępna kwalifikacja metadanych CASAS oraz wybór warunkowej ścieżki syntetycznej. Bez aktywacji, zamrożenia protokołu, danych, wyników lub zmiany statusu publikacji. Tymczasowy styl autor-rok w istniejącym szkicu LaTeX; pełne dostosowanie APA 7 pozostaje elementem redakcji końcowej.
+
+  ## 2026-12-14: manuskrypt 0.1.3
+
+  T01: ujednolicenie warunkowej ścieżki syntetycznej w planie formalnym i opisie, analityczne uzasadnienie rozdzielności mechanizmów dryfu i braków. Bez generatora, danych, wyników, zmiany statusu i decyzji GO.
+
+  ## 2026-12-14: decyzja T01 GO
+
+  Zarejestrowano zgodę właściciela na kontynuację metodologiczną ścieżki syntetycznej. Bez zmiany źródła LaTeX, wersji manuskryptu 0.1.3, statusu concept/deferred, wyników ani aktywacji benchmarku.

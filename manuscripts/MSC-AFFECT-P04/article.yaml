@@ -1,0 +1,328 @@
+schema_version: 1
+metadata:
+  id: MSC-AFFECT-P04
+  title: Privacy-Preserving Facial Behaviour Estimation on Commodity RGB Cameras
+  area: edge-privacy
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AFFECT-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AFFECT-P04/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AFFECT-P04: Privacy-Preserving Facial Behaviour Estimation on Commodity RGB Cameras
+
+  **Status badań:** planowana praca (concept). **Wyniki empiryczne:** brak potwierdzonej analizy.
+
+  Pytanie badawcze: What performance and system costs remain when facial pixels are never persisted?
+
+  Własny [manuskrypt LaTeX](main.tex) określa metodę, hipotezy, porównania, wyniki planowane i ograniczenia. [Plan badań](article.yaml) zawiera sprawdzalny kontrakt. [Historyczny plan](source_plan.md) zachowano z oryginalnego repozytorium w wersji 0ff5f1531f03. [Metadane pochodzenia](provenance.json) wskazują dokładny blob Git oraz licencję źródła.
+
+  Zgoda na wykorzystanie danych, walidacja eksperymentów i decyzja o zgłoszeniu publikacji wymagają odrębnych dowodów. Nie należy utożsamiać syntetycznych testów oprogramowania z wynikami badawczymi.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AFFECT-P04
+    study_type: methods
+    research_question: What is the utility difference between ephemeral facial-landmark and compact RGB system configurations under the same non-persistence contract?
+    hypotheses:
+    - id: H1
+      statement: Landmark-only inference is expected to have lower or comparable held-out action-unit macro-F1 than compact image inference; estimate the signed utility contrast without a noninferiority claim unless a margin is frozen.
+      status: proposed
+    - id: H2
+      statement: Report retention audit and latency as distinct outcomes; no anonymity hypothesis.
+      status: proposed
+    design:
+      type: prospective paired benchmark; unfrozen
+      unit_of_analysis: held-out source identity (clips nested within identity)
+      population: licensed facial action unit annotations with identity metadata
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired macro-F1 difference for predefined action units
+        unit: proportion
+        definition: Landmark-only minus compact image baseline, macro-F1 over predeclared action units on the same held-out labelled frames; failed detections yield all-negative predictions and are reported separately.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Per-AU F1, valid output fraction, p95 latency, peak RSS, retention audit
+    analysis:
+      methods:
+      - 'Choose observable facial action units rather than inferred emotion as primary labels. Use normalized ephemeral landmarks and regularized one-vs-rest logistic models; compare a compact legally usable image model and training-prevalence baseline, with identical annotation and identity-disjoint folds. Fix action units and decision thresholds from development labels; count failed detections as absent predictions (positive labels therefore contribute false negatives); report failures separately and never treat unlabeled frames as negatives. Macro-F1 is computed on pooled held-out labels for the prespecified AUs; use identity-block paired bootstrap on a fixed test cohort, with undefined AU cases disclosed. Both pipelines prohibit pixel persistence and egress; test logs, caches and temporary outputs using synthetic images before any permitted data. No claim of anonymity or actual privacy guarantee from landmarks. If no eligible action-unit corpus or permitted image model exists, stop empirical
+        comparison; hardware timing may be performed separately without human acquisition. Conditional candidates: MediaPipe FaceMesh V2 plus logistic regression and randomly initialized MobileNetV3-Small; qualify complete model artifacts before use. Aff-Wild2 conditional, DISFA conditional laboratory fallback, AFEW-VA excluded for the primary AU endpoint. No remote evaluation or feature egress. Asymmetric pretraining and model capacity limit the contrast to whole system configurations; no isolated representation effect. Derived-feature non-persistence applies to inference; any trained weights require separate dataset permission and authorized storage.'
+      validation: Eligible licensed sources only; frozen disjoint splits, paired comparisons, source and configuration manifest. No new human measurements.
+  description: |
+    # MSC-AFFECT-P04 — Nieutrwalająca obrazu twarzy analiza zachowań na urządzeniu
+
+    **Program:** `arc-ai` · **obszar:** `privacy-ml` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Nieutrwalająca obrazu twarzy analiza zachowań na urządzeniu.
+
+    - **Proponowany wynik główny:** Wybrano obserwowalne jednostki działania twarzy (AU), nie emocje. Główna miara: różnica macro-F1 dla z góry wskazanych AU, przy identycznej retencji i rozłącznych tożsamościach. Landmarki + regresja logistyczna wobec kompaktowego modelu obrazu. Audyt braku utrwalania pikseli nie oznacza anonimizacji.
+    - **Zakres i odrębność:** Wstępny przegląd i kwalifikacja kandydatów w [P04-evidence.md](results/P04-evidence.md); wkład porównawczy warunkowy, bez twierdzenia o pierwszeństwie.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Rozstrzygnięcie metodologiczne (2026-12-13)
+
+    Wybrano obserwowalne jednostki działania twarzy (AU), nie emocje. Główna miara: różnica macro-F1 dla z góry wskazanych AU, przy identycznej retencji i rozłącznych tożsamościach. Landmarki + regresja logistyczna wobec kompaktowego modelu obrazu. Audyt braku utrwalania pikseli nie oznacza anonimizacji. Szczegóły estymandu i walidacji w main.tex oraz study.yaml. Wykonalność, prawa i zamrożenie protokołu pozostają do weryfikacji; brak wyników.
+
+    ## Kwalifikacja M0 (2026-12-14)
+
+    Aff-Wild2 warunkowo, DISFA jako laboratoryjny wariant rezerwowy, AFEW-VA wykluczony z głównego estymandu AU. Kandydaci: FaceMesh V2 i regresja logistyczna wobec MobileNetV3-Small bez wag zewnętrznych. Porównanie całych konfiguracji, nie izolowanego efektu reprezentacji. Wymagane prawa, lokalne etykiety, rozłączność osób i licencje kompletnych artefaktów pozostają niepotwierdzone. Szczegóły w dowodzie M0; brak GO, zamrożenia protokołu i wyników.
+
+    ## Stanowisko badawcze
+
+    **`ST-02`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Kanoniczny projekt prowadzi ARC AI. [Zachowany plan źródłowy P04](source_plan.md) stanowi zapis dawnego programu ARC Affective; odnośniki w tym pliku mają charakter historyczny. [Archiwum dokumentacji](../../archive/arc-affective/README.md) zawiera mapę migracji.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AFFECT-P04
+
+    Plan kanoniczny, 2026-12-01. [Protokół](article.yaml), [manuskrypt](main.tex). Niniejsza roadmapa jest jedynym rejestrem kolejności, statusów i dowodów M0–M6. Issues służą wyłącznie konkretnym usterkom, blokadom lub wspólnym zależnościom. Status początkowy: NOT_VERIFIED (brak potwierdzenia pełnego odbioru, nie cofa wcześniejszego postępu). Przed pracą sprawdzić aktualne dowody i wymagane zgody. Nowe raporty w results/, kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Wymagania naukowe pozostają bez zmian. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap M0–M6; aktualizować checklistę, status i odnośnik do dowodu na exact SHA w tym samym PR.
+
+    ## Zakres i bramki
+
+    **Publication track P04.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
+
+    ### Scope & dataset/instrumentation gate
+    Conditional Aff-Wild2 or qualified DISFA laboratory fallback for reference AU labels; AFEW-VA excluded for the primary endpoint. No eligible corpus yet. Local labelled test only; webcam timing separately authorised; no persisted facial video in the inference path.
+
+    ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
+    - [ ] JRA-1: Audit video datasets and privacy requirements
+    - [ ] JRA-2: Build landmarks-only local pipeline without frame storage
+    - [ ] JRA-3: Compare full-frame vs landmarks under restrictions
+    - [ ] JRA-4: Audit retention and report performance with CIs
+
+    ### Acceptance / G0–G4 publication gates
+    Accuracy/latency/retention trade-off and technical privacy tests, realistic light and occlusion; no mind-reading claims.
+
+    **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+
+    ## M0
+
+    Status: PARTIAL. Dowód częściowy: [P04-evidence.md](results/P04-evidence.md), [commit](https://github.com/MatPomGit/arc-ai/commit/da6c8021904182795ec8e4b7f8b6e677d276d62f), 2026-12-14. Przegląd celowany wskazuje wkład porównawczy, Aff-Wild2 warunkowo, DISFA rezerwowo; AFEW-VA nie dostarcza referencyjnych AU. Model zagrożeń opracowany, testy niewykonane. E3: [dowód](https://github.com/MatPomGit/arc-ai/commit/b01fb989fe490948314ff59a74dfd40a254909d6): warunki dostępu potwierdzone, treść EULA UNAVAILABLE, oficjalny test wymaga egress; FaceMesh V2 Apache 2.0, proponowany MobileNetV3-Small bez wag zewnętrznych. Benchmark odroczony; brak praw, splitu i pełnej kwalifikacji pakietu. E4: ujednolicono manuskrypt, study.md, study.yaml i bibliografię z dowodem M0; bez zmiany estymandu. Następne: walidacja techniczna i CI dokładnego HEAD; M1 dopiero po odbiorze M0. Bez GO i pomiarów.
+
+    ### Paper milestone P04-M0 · Feasibility, novelty and evidence audit
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** privacy-preserving facial behavior inference with no image retention. **Prospective local participants:** public video for utility + optional N=1 on-device performance.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Determine uniqueness of ephemeral video/landmark affect inference.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Review recent affect-in-the-wild and privacy-preserving computer vision baselines
+    - [ ] Audit Aff-Wild2, AFEW-VA and alternatives for video/landmark/label permissions
+    - [x] Build threat model including re-identification from landmarks and leaked embeddings
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `results/P04-evidence.md` plus threat model. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    No assumption that landmarks are anonymous or that facial movement proves emotion.
+
+    ### Dependencies
+    Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) lawful face video access, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) privacy threat model, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) measurement.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M1
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    ### Paper milestone P04-M1 · Pre-registered experimental protocol
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** privacy-preserving facial behavior inference with no image retention. **Prospective local participants:** public video for utility + optional N=1 on-device performance.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Freeze utility/retention/latency endpoints and data protocol.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Choose affect CCC where annotations allow, AU F1 and p95/99 device latency
+    - [ ] Define participant-disjoint official or auditable splits and illumination/occlusion bins
+    - [ ] Specify memory/video logging prohibition and explicit allowed derived features
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `study.md` and privacy retention checklist. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Permissions and test partitions approved before model tuning.
+
+    ### Dependencies
+    Previous publication gate P04-M0 (tracked in this roadmap). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) lawful face video access, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) privacy threat model, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) measurement.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M2
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    ### Paper milestone P04-M2 · Dataset, instrument and quality-assurance pipeline
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** privacy-preserving facial behavior inference with no image retention. **Prospective local participants:** public video for utility + optional N=1 on-device performance.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Implement frame-ephemeral RGB inference.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Build local camera input, time-stamped landmark extraction and video-free transient buffers
+    - [ ] Disable persistent face frame logs, debug snapshots, CI output and cloud transfer
+    - [ ] Add automated mocks verifying no image bytes written to disk
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    src/ webcam prototype and privacy tests. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Privacy tests pass; live input works locally without storing face pixels.
+
+    ### Dependencies
+    Previous publication gate P04-M1 (tracked in this roadmap). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) lawful face video access, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) privacy threat model, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) measurement.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ### Consolidation after issue creation
+    - [ ] Visual inference details: transient frame buffers only, retention failure injection and audit of all debug/snapshot paths.
+
+    Canonical M2 stage; subsequent milestones refer to M2.
+
+    ## M3
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P04-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) audit.
+
+    ### Work units
+    - [ ] Train appropriately licensed public-data frame/landmark models on legal person-disjoint splits
+    - [ ] Contrast landmark-only, simple temporal and compact frame-based inference under matched resources
+    - [ ] Report CCC/AU F1 as applicable, occlusion groups, p95 latency and privacy limitations
+    - [ ] Commit scripts, fixed splits/seeds and test logs in a reviewable PR
+
+    **Deliverables:** `results/P04-baselines.md`, `configs/` and reproducible evaluation code; keep large/personal/licensed data outside Git.
+
+    **Acceptance / gate:** Demonstrate measured privacy-utility baseline under consistent dataset splits. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
+
+    ## M4
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P04-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+
+    ### Reviewable JRA sub-units
+    - [ ] Implement transient temporal landmark aggregation and confidence masking
+    - [ ] Add explicit TTL and no-persistence to derived feature buffers/logging
+    - [ ] Compare throughput/memory with compact frame model under identical test conditions
+    - [ ] Add deterministic unit/fault tests and implementation documentation; link PR and comparison to M3
+
+    **Deliverables:** method implementation in `src/` or `apps/`, `results/P04-method.md`, versioned configs and minimal synthetic test cases.
+
+    **Acceptance:** Auditable no-raw-frame policy and accurate accounting of residual identifying risk. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
+
+    ## M5
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P04-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
+
+    ### Validation sub-units (independently verifiable JRA)
+    - [ ] Test low light, partial face occlusion, sensor dropout, frame jitter and dataset identity shift
+    - [ ] Ablate landmarks vs pixel model and feature retention, quantify on-device RAM/p95 latency
+    - [ ] Pen-test accidental frame/log persistence and document non-anonymity of embeddings/landmarks
+    - [ ] Document frozen protocol deviations and verify test set was not used for iterative model choices
+    - [ ] Publish only safe aggregated tables/figures and reproducible test commands; cite exact code SHA
+
+    **Deliverables:** `results/P04-results.md` including statistical unit, confidence intervals, uncertainty, negative controls, ablations, counterexamples and literature comparison.
+
+    **Go/no-go:** No raw frame retention on intended local path; performance effects measured with participant-disjoint CIs. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
+
+    ## M6
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P04-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
+
+    ### Deliverables (JRA units)
+    - [ ] Describe architecture and tested threat/retention model without claiming formal anonymity
+    - [ ] Show participant-disjoint accuracy, low-light/occlusion robustness, RAM and p95 latency
+    - [ ] Publish permitted code/aggregates; verify face-video/embedding license and IEEE references
+    - [ ] Freeze final main manuscript, sources/bibliography, tables/figures with axes and units, funding/data/AI-use disclosure as required
+    - [ ] Re-run code and tests independently from instructions; record exact version and protocol deviations
+    - [ ] Verify author contributions, target journal requirements and ethics/data governance; record submission DOI/ID **only if actually submitted**
+
+    **Location:** `main.tex` (or manuscript source directory), `results/P04-reproducibility.md`, `results/P04-evidence.md`.
+
+    **Acceptance:** Explicitly state residual privacy risk of landmarks/embeddings. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+    ## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+    Baza: 7bf885bed1d119144d2267c223d0ecb37ba0890b. Wybrano obserwowalne jednostki działania twarzy (AU), nie emocje. Główna miara: różnica macro-F1 dla z góry wskazanych AU, przy identycznej retencji i rozłącznych tożsamościach. Landmarki + regresja logistyczna wobec kompaktowego modelu obrazu. Audyt braku utrwalania pikseli nie oznacza anonimizacji. Wdrożono spójne rozstrzygnięcie w study.md, study.yaml i main.tex. Nie potwierdzono kompletności literatury, danych, licencji, mocy ani wykonania benchmarku. Następne: M0, kwalifikacja źródeł i odbiór decyzji; M1 po spełnieniu zależności. Nie zmieniono statusów etapów.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Potencjalne czasopisma dla MSC-AFFECT-P04
+
+    1. IEEE Transactions on Information Forensics and Security
+    2. Pattern Recognition Letters
+    3. Computer Vision and Image Understanding
+
+    Dobór jest wstępny, bez potwierdzenia aktualnych limitów, zakresu tematycznego, opłat ani zaproszenia redakcyjnego. Przed zgłoszeniem potrzebna jest kontrola nowości, praw do danych i polityki czasopisma.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AFFECT-P04
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AFFECT-P04). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

@@ -1,0 +1,341 @@
+schema_version: 1
+metadata:
+  id: MSC-AFFECT-P02
+  title: Calibrated Multimodal Affect Fusion Under Asynchrony and Missing Sensors
+  area: multimodal
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AFFECT-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AFFECT-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AFFECT-P02: Calibrated Multimodal Affect Fusion Under Asynchrony and Missing Sensors
+
+  **Status badań:** planowana praca (concept). **Wyniki empiryczne:** brak potwierdzonej analizy.
+
+  Pytanie badawcze: Does calibrated reliability-gated fusion degrade more safely than naive concatenation on synchronized multimodal corpora?
+
+  Własny [manuskrypt LaTeX](main.tex) określa metodę, hipotezy, porównania, wyniki planowane i ograniczenia. [Plan badań](article.yaml) zawiera sprawdzalny kontrakt. [Historyczny plan](source_plan.md) zachowano z oryginalnego repozytorium w wersji 0ff5f1531f03. [Metadane pochodzenia](provenance.json) wskazują dokładny blob Git oraz licencję źródła.
+
+  Zgoda na wykorzystanie danych, walidacja eksperymentów i decyzja o zgłoszeniu publikacji wymagają odrębnych dowodów. Nie należy utożsamiać syntetycznych testów oprogramowania z wynikami badawczymi.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AFFECT-P02
+    study_type: methods
+    research_question: Does reliability-gated late fusion reduce prediction loss under sensor faults compared with matched ungated late fusion?
+    hypotheses:
+    - id: H1
+      statement: The participant-weighted all-trial MSE is lower for reliability-gated than ungated late fusion under the frozen sensor-fault mixture.
+      status: proposed
+    - id: H2
+      statement: Report clean and held-out fault performance, coverage and calibration descriptively.
+      status: proposed
+    design:
+      type: prospective paired benchmark; unfrozen
+      unit_of_analysis: held-out participant
+      population: eligible paired EEG and facial-feature trials with continuous self-reported valence
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired participant-mean MSE difference under predefined faults
+        unit: squared rating units
+        definition: Gated minus ungated late fusion, all eligible attempted trials, same predefined fault mixture; use training-mean fallback on abstention.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Selective risk and coverage, clean MSE, latency, calibration
+    analysis:
+      methods:
+      - Use unimodal ridge predictors and a fixed reliability-weighted mean of their predictions, with nonnegative weights calibrated only on training participants. Compare ungated equal-weight late fusion as primary, unimodal and concatenated ridge as secondary. Abstention triggers the training-mean fallback for the all-trial MSE; never discard difficult cases. Inject missingness, delay and corruption at fixed trial-level rates independent of test labels; preserve shared trials and group splits. Use subject-disjoint training, calibration and test, one trial prediction per self-report. Report equal-participant paired MSE contrast and participant bootstrap on a fixed independent test cohort; risk-coverage curves and calibration are secondary. If paired synchronized self-report streams cannot be legally obtained, the empirical contrast is not estimable. No deep attention model is required.
+      - 'Prospective specification 0.1.2: compare same clipped unimodal regressors and availability masks, calibrated inverse conditional MSE weights, and rejection versus participant-balanced training-mean fallback. Fit calibration state risks with held-out-calibration participant cross-fitting; preserve all attempts. Planned split approximately 60/20/20 by participant; observable quality states, fault rates/severities, seed schedule, sample precision and calibration support remain unfrozen. Fault labels are not input features. Paired participant-level bootstrap conditional on fixed fitted policies; 10,000 resamples planned. Use ordinal-coded 1–9 ratings if qualified AFFEC; no claim of interval psychometric measurement.'
+      validation: Eligible licensed sources only; frozen disjoint splits, paired comparisons, source and configuration manifest. No new human measurements.
+  description: |
+    # MSC-AFFECT-P02 — Fuzja afektu z kalibracją pewności przy awarii modalności
+
+    **Program:** `arc-ai` · **obszar:** `representation-learning` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Fuzja afektu z kalibracją pewności przy awarii modalności.
+
+    - **Proponowany wynik główny:** Wybrano ridge jednomodalny i prostą późną fuzję z wagami wiarygodności. Wynik główny: sparowana różnica MSE na wszystkich próbach, z predykcją średniej treningowej po odmowie. Rozłączne osoby w treningu, kalibracji i teście; brak legalnych zsynchronizowanych danych oznacza brak estymowalności.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Rozstrzygnięcie metodologiczne (2026-12-13)
+
+    Wybrano ridge jednomodalny i prostą późną fuzję z wagami wiarygodności. Wynik główny: sparowana różnica MSE na wszystkich próbach, z predykcją średniej treningowej po odmowie. Rozłączne osoby w treningu, kalibracji i teście; brak legalnych zsynchronizowanych danych oznacza brak estymowalności. Szczegóły estymandu i walidacji w main.tex oraz study.yaml. Wykonalność, prawa i zamrożenie protokołu pozostają do weryfikacji; brak wyników.
+
+    ## Rozwinięcie metodologiczne (2026-12-23)
+
+    [Manuskrypt 0.1.2](main.tex) określa stratę kwadratową fuzji, warunki przyrostu i kontrprzykłady, proponowany podział grupowy, kalibrację stanu jakości (cross-fitting na osobach kalibracyjnych), kontrolę metadanych i parowany replay bez etykiety awarii w predyktorach. Nie zmieniono głównego estymandu MSE, statusów G0/M0–M6 ani bramki G0. Parametry i precyzja pozostają do zamrożenia po kwalifikacji źródła. Nie wykonano pomiarów.
+
+    ## Stanowisko badawcze
+
+    **`ST-01`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `SIGNAL_SOURCE`, decyzja `DEVICE_RIGHTS`; status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+    - **`app-eye-desktop`** (`APP-ARC-05`): rola `SIGNAL_SOURCE`, decyzja `DEVICE_RIGHTS`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`, `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-sig`**: status `RENAMED_PARTIAL_CORE`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-eye-desktop`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Kanoniczny projekt prowadzi ARC AI. [Zachowany plan źródłowy P02](source_plan.md) stanowi zapis dawnego programu ARC Affective; odnośniki w tym pliku mają charakter historyczny. [Archiwum dokumentacji](../../archive/arc-affective/README.md) zawiera mapę migracji.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AFFECT-P02
+
+    Plan kanoniczny, 2026-12-01. [Protokół](article.yaml), [manuskrypt](main.tex). Niniejsza roadmapa jest jedynym rejestrem kolejności, statusów i dowodów M0–M6. Issues służą wyłącznie konkretnym usterkom, blokadom lub wspólnym zależnościom. Status początkowy: NOT_VERIFIED (brak potwierdzenia pełnego odbioru, nie cofa wcześniejszego postępu). Przed pracą sprawdzić aktualne dowody i wymagane zgody. Nowe raporty w results/, kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Wymagania naukowe pozostają bez zmian. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap M0–M6; aktualizować checklistę, status i odnośnik do dowodu na exact SHA w tym samym PR.
+
+    ## Zakres i bramki
+
+    **Publication track P02.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
+
+    ### Scope & dataset/instrumentation gate
+    Confirm synchronized EEG/video and compatible labels from an actually licensed multimodal corpus BEFORE training.
+
+    ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
+    - [ ] JRA-1: Audit access to paired EEG/video data
+    - [ ] JRA-2: Implement masked fusion and quality-weighted abstention
+    - [ ] JRA-3: Inject asynchronous dropout and compare strong baselines
+    - [ ] JRA-4: Reproduce and draft IEEE-style paper
+
+    ### Acceptance / G0–G4 publication gates
+    Unimodal/naive vs quality-gated fusion, missingness/delay ablations, calibration/abstention and grouped uncertainty; go/no-go if streams unavailable.
+
+    **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+
+    ## M0
+
+    Status: NOT_VERIFIED (częściowy postęp 2026-12-14). Dowody: [przegląd wkładu](results/P02-evidence.md), [audyt parowania](results/P02-pairing-audit.md), commity `41ebd94258a663a38ab03453168fb580c678187c` i `ffb1f45ebe4b9b7e0382623d307be2e658cc099d`. AFFEC v2: manifest, etykieta f_emotion_v (ocena 1–9) i ryzyka parowania potwierdzone dokumentacyjnie; rozbieżność CC0/CC BY 4.0, słowniki UNAVAILABLE, faktyczne zegary i kwalifikacja par niepotwierdzone. G0 niezaliczone. Pozostałe: autoryzowane zbiorcze QA, potwierdzenie praw i dostępnych słowników; nie rozpoczynać M1 przed G0 i zależnościami #19/#20.
+
+    ### Paper milestone P02-M0 · Feasibility, novelty and evidence audit
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** calibrated multimodal affect inference with missing and asynchronous streams. **Prospective local participants:** licensed public synchronized data, N=0.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Prove feasibility of synchronized, licensed multimodal labels.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [x] Review 2022–2026 fusion/uncertainty/selective-prediction literature
+    - [ ] Verify accessible paired streams (EEG+video or equivalent), actual sample clocks and aligned target annotations
+    - [x] Assess alternatives if AMIGOS/MAHNOB-HCI modalities are unavailable
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `results/P02-evidence.md` and `results/P02-pairing-audit.md`. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Real legally available paired data and valid target timing confirmed; STOP if absent, do not substitute invented synchrony.
+
+    ### Dependencies
+    Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) paired-data evidence mandatory; [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M1
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    ### Paper milestone P02-M1 · Pre-registered experimental protocol
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** calibrated multimodal affect inference with missing and asynchronous streams. **Prospective local participants:** licensed public synchronized data, N=0.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Pre-register missingness and abstention claims.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Freeze main CCC/RMSE or classification metric matching dataset labels
+    - [ ] Specify modality-split, subject-disjoint train/test and calibration held-out folds
+    - [ ] Define synthetic missing-at-random and structured sensor dropout, delay, skew and corrupted-input regimes
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `study.md` and corruption policy. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    No information from test set used to learn thresholds, calibration or missingness regimes.
+
+    ### Dependencies
+    Previous publication gate P02-M0 (tracked in this roadmap). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) paired-data evidence mandatory; [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M2
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    ### Paper milestone P02-M2 · Dataset, instrument and quality-assurance pipeline
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** calibrated multimodal affect inference with missing and asynchronous streams. **Prospective local participants:** licensed public synchronized data, N=0.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Build aligned multimodal loader with quality masks.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Implement timestamp alignment with explicit windowing and missingness flags
+    - [ ] Retain provenance, intersensor offset estimates, dropped-window logs and separate train/cal/test splits
+    - [ ] Test mismatched labels, missing timestamps, off-by-one offsets and modality silencing
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    src/ multimodal loader and tests for fault-injected pairing. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Verified pairing and synchronization, with reproducible synthetic time-shift failures.
+
+    ### Dependencies
+    Previous publication gate P02-M1 (tracked in this roadmap). Common prerequisites: [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) paired-data evidence mandatory; [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ### Consolidation after issue creation
+    - [ ] Synchronization details: fail closed on missing paired timestamps/label timing; explicit clock drift, corrupt stream and no-peek QA.
+
+    Canonical M2 stage; subsequent milestones refer to M2.
+
+    ## M3
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P02-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) audit.
+
+    ### Work units
+    - [ ] Train EEG-only and video-only baselines on exactly aligned paired examples
+    - [ ] Compare simple concatenation and feasible strong late-fusion model with matching train/test groups
+    - [ ] Report ECE/Brier or regression calibration, prediction risk/coverage and p95 inference latency
+    - [ ] Commit scripts, fixed splits/seeds and test logs in a reviewable PR
+
+    **Deliverables:** `results/P02-baselines.md`, `configs/` and reproducible evaluation code; keep large/personal/licensed data outside Git.
+
+    **Acceptance / gate:** Baseline groups, labels, windows and calibration folds identical; no unavailable paired modalities. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
+
+    ## M4
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P02-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+
+    ### Reviewable JRA sub-units
+    - [ ] Implement sensor-quality masks and modality-specific uncertainty estimates
+    - [ ] Calibrate selective risk threshold exclusively on held-out validation folds
+    - [ ] Provide deterministic fallback for absent, late or contradictory modalities
+    - [ ] Add deterministic unit/fault tests and implementation documentation; link PR and comparison to M3
+
+    **Deliverables:** method implementation in `src/` or `apps/`, `results/P02-method.md`, versioned configs and minimal synthetic test cases.
+
+    **Acceptance:** All-zero available modalities abstain; model not silently confident under corruption. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
+
+    ## M5
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P02-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
+
+    ### Validation sub-units (independently verifiable JRA)
+    - [ ] Inject missingness, modality delay/clock skew, corruption and degraded stream quality
+    - [ ] Ablate quality masks, fusion, abstention, calibration and missingness training
+    - [ ] Report subject-grouped uncertainty, ECE/Brier, risk-coverage and p95 latency under failure
+    - [ ] Document frozen protocol deviations and verify test set was not used for iterative model choices
+    - [ ] Publish only safe aggregated tables/figures and reproducible test commands; cite exact code SHA
+
+    **Deliverables:** `results/P02-results.md` including statistical unit, confidence intervals, uncertainty, negative controls, ablations, counterexamples and literature comparison.
+
+    **Go/no-go:** Graceful degradation and explicit abstention demonstrated against paired baselines, no label/time leakage. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
+
+    ## M6
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P02-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
+
+    ### Deliverables (JRA units)
+    - [ ] Prepare paired-data synchronization diagram and selective risk/coverage plots
+    - [ ] Document ablation of quality masks, clock alignment, failure injection and calibration
+    - [ ] Provide rights metadata and independently reproducible code, novelty/journal check
+    - [ ] Freeze final main manuscript, sources/bibliography, tables/figures with axes and units, funding/data/AI-use disclosure as required
+    - [ ] Re-run code and tests independently from instructions; record exact version and protocol deviations
+    - [ ] Verify author contributions, target journal requirements and ethics/data governance; record submission DOI/ID **only if actually submitted**
+
+    **Location:** `main.tex` (or manuscript source directory), `results/P02-reproducibility.md`, `results/P02-evidence.md`.
+
+    **Acceptance:** Claims limited to actual synchronized modalities and observed degradation. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+    ## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+    Baza: 7bf885bed1d119144d2267c223d0ecb37ba0890b. Wybrano ridge jednomodalny i prostą późną fuzję z wagami wiarygodności. Wynik główny: sparowana różnica MSE na wszystkich próbach, z predykcją średniej treningowej po odmowie. Rozłączne osoby w treningu, kalibracji i teście; brak legalnych zsynchronizowanych danych oznacza brak estymowalności. Punkt odniesienia: Baltrusaitis et al., multimodal taxonomy, https://pubmed.ncbi.nlm.nih.gov/29994351/. Wdrożono spójne rozstrzygnięcie w study.md, study.yaml i main.tex. Nie potwierdzono kompletności literatury, danych, licencji, mocy ani wykonania benchmarku. Następne: M0, kwalifikacja źródeł i odbiór decyzji; M1 po spełnieniu zależności. Nie zmieniono statusów etapów.
+
+
+    ## Uzupełnienie manuskryptu (2026-12-23, M0 PARTIAL)
+
+    W [main.tex](main.tex) 0.1.2 doprecyzowano model błędu i granice korzyści ważenia, kalibrację, sparowane awarie oraz analizę wszystkich prób. [Dowody pełnotekstowe i kontrola rachunku](results/P02-evidence.md). G0 niezaliczone; M1 pozostaje otwarte i niezamrożone. Następne: potwierdzenie praw, słownika zdarzeń, parowania i osi czasu.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Potencjalne czasopisma dla MSC-AFFECT-P02
+
+    1. Information Fusion
+    2. IEEE Transactions on Affective Computing
+    3. Pattern Recognition
+
+    Dobór jest wstępny, bez potwierdzenia aktualnych limitów, zakresu tematycznego, opłat ani zaproszenia redakcyjnego. Przed zgłoszeniem potrzebna jest kontrola nowości, praw do danych i polityki czasopisma.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AFFECT-P02
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AFFECT-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.2 (2026-12-23)
+
+  Rozwinięto teorię, matematyczny model straty, kontrprzykłady, kalibrację i projekt analizy. Dodano pięć pozycji sprawdzonych w pełnych tekstach. Bez zmiany statusu, danych, protokołu i decyzji publikacyjnej.

@@ -1,0 +1,191 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P19
+  title: Cross-Cultural Transfer of Affective Models Between Polish and Sri Lankan Contexts
+  area: domain-transfer
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P19/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AR-P19/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AR-P19: Cross-Cultural Transfer of Affective Models Between Polish and Sri Lankan Contexts
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  Does an affective representation retain calibration across independently sourced cultural and language contexts?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Audit language and stimulus compatibility before grouped external-validation experiments; compare within-domain, transfer and adaptation settings.
+
+  **Wynik główny:** Change in calibration and predictive quality under held-out cultural-domain transfer.
+
+  **Bramka samodzielności:** IDEA_UNREVIEWED: no empirical cross-cultural inference without data rights and construct equivalence.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P19
+    study_type: methods
+    research_question: How much does continuous valence prediction degrade under bidirectional external transfer between eligible Polish and Sri Lankan domains?
+    hypotheses:
+    - id: H1
+      statement: Source-only prediction is expected to incur a positive MSE transfer penalty relative to the within-target comparator; estimate each transfer direction separately, without causal attribution to culture.
+      status: proposed
+    - id: H2
+      statement: Report calibration and heterogeneity for each target domain; no pooled culture effect.
+      status: proposed
+    design:
+      type: prospective paired benchmark; conditional feasibility
+      unit_of_analysis: independent held-out participant within each target domain
+      population: licensed, harmonized self-report valence in both domains
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired target-domain MSE transfer penalty
+        unit: squared common rating units
+        definition: Source-only ridge minus target-development ridge on identical independent target participants and harmonized valence scale; report each direction separately.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Calibration intercept and slope, absolute MSE versus mean predictor, domain-specific missingness
+    analysis:
+      methods:
+      - Use a shared observable feature set, fixed scale harmonization and regularized linear regression, with identical training-size budget across source and target-development comparators if feasible. Separate all people and stimulus families across development and test where supported; otherwise restrict the inference to familiar stimuli. Document translation, response scale, elicitation protocol, devices and target construct before any model fit. For multi-item scales assess relevant measurement equivalence; for a single rating do not claim latent invariance from a rescaling. Evaluate Poland-to-Sri Lanka and reverse separately; one direction cannot rescue the other. Pair participant-level MSE on each fixed target test cohort; bootstrap participants conditional on trained models. Report transfer versus within-target and mean baseline; no causal claim about culture because country, site, language and stimulus may be confounded. No eligible data in both domains or incompatible constructs
+        means not estimable. No new human recruitment; if later separately authorized, calculate sample size and round each planned independent cohort upward to a multiple of 20.
+      validation: Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition.
+  description: |
+    # MSC-AR-P19 — Międzykulturowy transfer modeli afektu Polska–Sri Lanka
+
+    **Program:** `arc-ai` · **obszar:** `domain-generalization` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Międzykulturowy transfer modeli afektu Polska–Sri Lanka.
+
+    - **Proponowany wynik główny:** Wybrano dwukierunkowy transfer ridge ze sparowaną różnicą MSE na tych samych uczestnikach domeny docelowej wobec modelu uczonego lokalnie. Brak równoważności konstruktu lub danych obu krajów oznacza NOT_ESTIMABLE; nie przypisywać różnic przyczynowo kulturze. Nowa rekrutacja wyłącznie po odrębnej zgodzie.
+    - **Zakres i odrębność:** Wymaga odrębnego przeglądu nowości i porównania ze źródłowym protokołem.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Wybrano dwukierunkowy transfer ridge ze sparowaną różnicą MSE na tych samych uczestnikach domeny docelowej wobec modelu uczonego lokalnie. Brak równoważności konstruktu lub danych obu krajów oznacza NOT_ESTIMABLE; nie przypisywać różnic przyczynowo kulturze. Nowa rekrutacja wyłącznie po odrębnej zgodzie. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-unity`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`OptiCore`**: status `PRIVATE_REPOSITORY_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `XR-IDEA-13`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-AR-P19: Międzykulturowy transfer afektu
+
+    Wersja 0.1.2, 2026-12-01. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21); [dane #19](https://github.com/MatPomGit/arc-ai/issues/19) tylko w zakresie stosowalnych wspólnych mechanizmów, nie jako dowód dostępu do danych tej pracy. Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć równoważność konstruktu i dostęp do danych obu domen. | brak | PARTIAL |
+    | T02 | Uzgodnić harmonizację etykiet i kierunki transferu; protokół. | T01 GO | BLOCKED |
+    | T03 | Przygotować adapter danych i kontrolę rozłączności osób; testy. | T02 | BLOCKED |
+    | T04 | Sprawdzić pokrycie klas i porównywalność bodźców; raport. | T03 | BLOCKED |
+    | T05 | Wykonać zatwierdzoną walidację zewnętrzną bez dostrajania na testach; manifest. | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Ocenić wrażliwość na język i bodźce, bez przypisywania różnic wyłącznie kulturze; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 75c158ba7ceb295286144bc74fb063cdcc350c5d. Wybrano dwukierunkowy transfer ridge ze sparowaną różnicą MSE na tych samych uczestnikach domeny docelowej wobec modelu uczonego lokalnie. Brak równoważności konstruktu lub danych obu krajów oznacza NOT_ESTIMABLE; nie przypisywać różnic przyczynowo kulturze. Nowa rekrutacja wyłącznie po odrębnej zgodzie. Punkt odniesienia: Putnick and Bornstein (2016), https://pubmed.ncbi.nlm.nih.gov/27942093/. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+    ## T01: kwalifikacja źródeł i odrębności (2026-12-14, PARTIAL)
+
+    Baza `e4ef6b4528ab83d08100f9d5265f6a76259ed114`. Przegląd ukierunkowany metadanych i publikacji (bez pobierania danych uczestników; zapytania: Sri Lanka/Poland, valence/arousal, self-report, affective pictures, emotion dataset, intercultural affect recognition). Nie jest to przegląd systematyczny ani dowód nieistnienia korpusu.
+
+    | Źródło | Dowód i ograniczenie | Kwalifikacja do estymandu T01 |
+    | --- | --- | --- |
+    | [NAPS, Marchewka i in. (2014)](https://doi.org/10.3758/s13428-013-0379-1), [warunki dostępu](https://lobi.nencki.edu.pl/research/8/), [opis próby](https://pmc.ncbi.nlm.nih.gov/articles/PMC12308228/) | 1356 obrazów; 204 oceniających, w tym 123 Polaków. Oceny walencji bodźca; dostęp naukowy na wniosek. Nie potwierdzono indywidualnych rekordów z identyfikatorem osoby, narodowością, wspólnymi cechami ani prawa użycia w tym projekcie. | Warunkowy kandydat PL; normy zagregowane nie wystarczą. |
+    | [Riegel i in. (2017)](https://doi.org/10.3389/fpsyg.2017.00274) | 170 wspólnych obrazów, 39 Europejczyków i 40 Irańczyków, anglojęzyczna procedura i zmodyfikowana skala SAM; znaczenie treści bodźców. | Precedens metodologiczny, nie domena Sri Lanki. |
+    | [Dissanayake i in. (2020)](https://doi.org/10.4038/ouslj.v15i1.7455) | 54 osoby ze Sri Lanki, kwestionariusz częstości i ekspresji emocji w kontekstach społecznych. Licencja artykułu nie potwierdza praw do danych. | Inny konstrukt niż walencja konkretnej próby. |
+    | [Pathirana i in. (2024), sekcja 3.2](https://www.researchgate.net/publication/384090054_A_Reinforcement_Learning-Based_Approach_for_Promoting_Mental_Health_Using_Multimodal_Emotion_Recognition) | Ekspresje aktorów, wypowiedzi odgrywające emocje, pięć kategorii; DASS-21 jako odrębny wynik. | Brak porównywalnego samoopisu walencji i potwierdzonych praw. |
+    | [EmoTa, karta zbioru](https://huggingface.co/datasets/aaivu-labs/EmoTa) | 936 wypowiedzi, 22 osoby, pięć kategorii emocji, dostęp po akceptacji licencji. | Nie zastępować ciągłej walencji kategoriami ani nie przyjmować warunków dostępu bez uprawnienia. |
+    | [Mathur i in. (2022), preprint](https://arxiv.org/abs/2208.00344) | Międzykulturowe rozpoznawanie afektu w sześciu kulturach; porównuje modele wewnątrz- i międzykulturowe. Transfer sam w sobie nie jest nowym problemem. | Precedens obliczeniowy; brak dowodu kwalifikacji pary PL–LK do samoopisu. |
+
+    Rozstrzygnięcie: wartość warunkowa polega na osobniczo sparowanej różnicy błędu prognozowania wspólnego celu w dwóch kierunkach, nie na samej zmianie kraju. Ocena przyjemności bodźca, własny stan emocjonalny, obserwowana ekspresja i kategoria odgrywanej emocji nie są zamienne. NAPS może być kandydatem wyłącznie po dopasowaniu konstruktu do protokołu, nie jako domyślny samoopis stanu. Nie mapować kategorii na liczby i nie harmonizować skali przez standaryzację na danych testowych. Pierwotny protokół XR-IDEA-13: UNAVAILABLE (wyszukiwanie identyfikatora w arc-xr bez trafień, odczyt rejestru config/papers-v2.json zwrócił 404); odrębność względem pierwotnego protokołu niepotwierdzona. Rejestr zależności arc-ai nie zawiera wpisów dataset, co nie dowodzi braku danych poza repozytorium.
+
+    Decyzja dla obecnego materiału: NO-GO dla uruchomienia benchmarku; estymand NOT_ESTIMABLE przy obecnych dowodach. T01 pozostaje PARTIAL; T02 nie rozpoczynać. Warunek wznowienia: udokumentowane uprawnienia do obu domen, metadane uczestnik–próba–bodziec, zgodne znaczenie i kotwice skali, wspólne obserwowalne cechy oraz niezależność kohort i źródłowy protokół; w razie ich braku utrzymać deferred. Nie wymagano nowej rekrutacji, nie pobierano danych, nie wykonano analiz empirycznych i nie zamrożono protokołu.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; kwalifikacja źródeł i porównywalność bodźców, walidacja bez dostrajania na testach, bez wnioskowania wyłącznie o kulturze. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-AR-P19
+
+    1. Pattern Recognition
+    2. IEEE Transactions on Affective Computing
+    3. Expert Systems with Applications
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P19
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AR-P19). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

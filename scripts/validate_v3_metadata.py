@@ -7,6 +7,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from _generator_io import safe_target
 from validate_registry_v2 import file_inside
+from article_metadata import read_paper
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,16 +24,15 @@ def validate(root: Path = ROOT) -> int:
     if len({p["id"] for p in papers}) != len(papers):
         raise ValueError("Duplicate paper IDs")
     local = {p["id"]: p for p in papers if p["owner"]["mode"] == "local"}
-    paths = sorted(root.glob("manuscripts/MSC-*/paper.json"))
-    if {p.parent.name for p in paths} != set(local):
+    paths = sorted({p.parent for pattern in ("manuscripts/MSC-*/paper.json", "manuscripts/MSC-*/article.yaml") for p in root.glob(pattern)})
+    if {p.name for p in paths} != set(local):
         raise ValueError("Local v3 paper inventory does not match local registry records")
     for path in paths:
-        record = load(path.relative_to(root))
+        record = read_paper(path)
         validator.validate(record)
-        if record["id"] != path.parent.name:
+        if record["id"] != path.name:
             raise ValueError("V3 paper ID does not match package: " + str(path))
-        for key in ("owner", "relation", "publication_stage", "research_state",
-                    "public_listing", "manuscript", "study_plan"):
+        for key in local[record["id"]]:
             if record[key] != local[record["id"]][key]:
                 raise ValueError(f"V3 registry mismatch: {record['id']} / {key}")
         for rel in (record["study_plan"], (record["manuscript"] or {}).get("path")):

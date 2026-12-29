@@ -1,0 +1,325 @@
+schema_version: 1
+metadata:
+  id: MSC-AFFECT-P08
+  title: Deadline-Aware Multimodal Stream Scheduling Under Sensor Faults on Edge Nodes
+  area: edge-privacy
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AFFECT-P08/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AFFECT-P08/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AFFECT-P08: Deadline-Aware Multimodal Stream Scheduling Under Sensor Faults on Edge Nodes
+
+  **Status badań:** szkic manuskryptu (draft). **Wyniki empiryczne:** brak potwierdzonej analizy.
+
+  Pytanie badawcze: What workload-aware scheduling policy achieves reliable p95/p99 deadlines during sensor faults on desktop and Raspberry Pi class devices?
+
+  Własny [manuskrypt LaTeX](main.tex) określa metodę, hipotezy, porównania, wyniki planowane i ograniczenia. [Plan badań](article.yaml) zawiera sprawdzalny kontrakt. [Historyczny plan](source_plan.md) zachowano z oryginalnego repozytorium w wersji 0ff5f1531f03. [Metadane pochodzenia](provenance.json) wskazują dokładny blob Git oraz licencję źródła.
+
+  Zgoda na wykorzystanie danych, walidacja eksperymentów i decyzja o zgłoszeniu publikacji wymagają odrębnych dowodów. Nie należy utożsamiać syntetycznych testów oprogramowania z wynikami badawczymi.
+
+  ## Pełny roboczy manuskrypt
+
+  Plik [main.tex](main.tex) kompiluje cztery merytoryczne sekcje ([introduction](sections/introduction.tex), [methods](sections/methods.tex), [results](sections/results.tex), [discussion](sections/discussion.tex)) oraz [bibliografię](references.bib). Rozwinięte źródła przeniesiono z historycznego szkicu IEEE, zachowując ich treść naukową i cytowania. Zmieniono tylko warstwę składu na standardową klasę `article`, aby umożliwić niezależną kompilację bez wymuszania docelowego czasopisma. Wszystkie historyczne pliki pozostają niezmienione w [original/](original/); wskazany wynik `Pending` nie jest wynikiem badania.
+
+  ## Implementacja badań i kontrola odtwarzalności
+
+  [Pinned research code and QA](../../research/affective/README.md) contains the source evaluation methods, synthetic-only regression tests and documented limitations of the experimental pipeline. The code is kept byte-for-byte from the historical source; use the [manifest](../../research/affective/source_manifest.json) for exact Git blob provenance. This does not establish authorisation to analyse raw EEG or an empirical hardware benchmark.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AFFECT-P08
+    study_type: methods
+    research_question: What workload-aware scheduling policy achieves reliable p95/p99 deadlines during sensor faults on desktop and Raspberry Pi class devices?
+    hypotheses:
+    - id: H1
+      statement: Bounded deadline-first scheduling is expected to increase on-time valid-output goodput relative to bounded FIFO at matched capacity and inference path under the frozen workload distribution.
+      status: proposed
+    - id: H2
+      statement: Any improvement remains reproducible under independently held-out evaluation and explicit uncertainty estimates.
+      status: proposed
+    design:
+      type: prospective reproducible methodological comparison
+      unit_of_analysis: independent paired execution run on a specified physical node
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: On-time valid-output goodput
+        unit: fraction of attempted input events
+        definition: Fraction of attempted input events yielding an on-time valid output; paired policy comparison under the same seeded fault-injection workloads on real hardware, pending protocol freeze.
+      secondary:
+      - name: p50/p95/p99 end-to-end latency
+        unit: milliseconds
+        definition: Latency conditional on processed events, always accompanied by goodput and drop accounting.
+      - name: Drop and deadline-miss fraction
+        unit: fraction of attempted input events
+        definition: All attempted events accounted for; separate admission drops, evictions and invalid events.
+    analysis:
+      methods:
+      - Paired deadline-first versus bounded FIFO at equal queue capacity, common validity rule and fixed inference/fallback; use development traces for freeze and independent paired runs for uncertainty.
+      - Baseline and ablation comparison
+      - Uncertainty intervals and negative controls
+      validation: Require independent validation, source rights and no participant leakage.
+  description: |
+    # MSC-AFFECT-P08 — Niezawodne wnioskowanie multimodalne Edge przy selektywnym braku sensorów
+
+    **Program:** `arc-ai` · **obszar:** `edge-inference` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `DRAFT`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Niezawodne wnioskowanie multimodalne Edge przy selektywnym braku sensorów.
+
+    - **Proponowany wynik główny:** goodput, czyli odsetek wszystkich prób wejściowych zakończonych ważnym wynikiem przed terminem; sparowana różnica EDF minus bounded FIFO.
+    - **Zakres i odrębność:** Odporność i sterowanie zmiennym obciążeniem, nie tylko pomiar stałego kosztu RGB/LWIR.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Decyzja metodologiczna (2026-12-13)
+
+    Zachowano goodput na wszystkich zdarzeniach i pomiary rzeczywiste. Minimalna metoda: ograniczona kolejka, odrzucanie znanych nieważnych zdarzeń, usuwanie przeterminowanych i EDF wśród pozostałych (FIFO jako tie-break). Identyczna jakość wejścia i reguły ważności dla wszystkich ramion; nie przypisywać zysku EDF selekcji danych. Wspólny limit kolejki; porównanie główne z bounded FIFO na tym samym węźle i śladzie. Brak pomiaru sprzętowego oznacza wyłącznie dowód symulacyjny.
+
+    ## Stanowisko badawcze
+
+    **`ST-05`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `SIGNAL_SOURCE`, decyzja `DEVICE_RIGHTS`; status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+    - **`app-eye-desktop`** (`APP-ARC-05`): rola `SIGNAL_SOURCE`, decyzja `DEVICE_RIGHTS`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`, `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-eye-desktop`. Brak potwierdzonej integracji.
+    - **`lib-sig`**: status `RENAMED_PARTIAL_CORE`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-eye-desktop`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Kanoniczny projekt prowadzi ARC AI. [Zachowany plan źródłowy P08](source_plan.md) stanowi zapis dawnego programu ARC Affective; odnośniki w tym pliku mają charakter historyczny. [Archiwum dokumentacji](../../archive/arc-affective/README.md) zawiera mapę migracji.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: '# Proposed study; no preregistration or results.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AFFECT-P08
+
+    Plan kanoniczny, 2026-12-01. [Protokół](article.yaml), [manuskrypt](main.tex). Niniejsza roadmapa jest jedynym rejestrem kolejności, statusów i dowodów M0–M6. Issues służą wyłącznie konkretnym usterkom, blokadom lub wspólnym zależnościom. Status początkowy: NOT_VERIFIED (brak potwierdzenia pełnego odbioru, nie cofa wcześniejszego postępu). Przed pracą sprawdzić aktualne dowody i wymagane zgody. Nowe raporty w results/, kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Wymagania naukowe pozostają bez zmian. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap M0–M6; aktualizować checklistę, status i odnośnik do dowodu na exact SHA w tym samym PR.
+
+    ## Zakres i bramki
+
+    **Publication track P08.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
+
+    ### Scope & dataset/instrumentation gate
+    One real compute node minimum; existing workstation/RPi5 optional; no human sample; use synthetic and licensed replay with no raw recordings committed.
+
+    ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
+    - [ ] JRA-1: Implement replay and monotonic timing/profiling manifest
+    - [ ] JRA-2: Compare FIFO/latest-first bounded queue under load
+    - [ ] JRA-3: Run real-node dropout/CPU fallback benchmarks
+    - [ ] JRA-4: Quantify p95/p99 & reproducibility, write paper
+
+    ### Acceptance / G0–G4 publication gates
+    p95/p99 measured real latency and deadline misses under queue/backpressure/fallback ablations, repeatable metadata and performance baseline.
+
+    **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+
+    ## M0
+
+    Status: PARTIAL (2026-12-14). Dowód częściowy: [kwalifikacja literatury, kodu i sprzętu](results/P08-evidence.md). Kontrprzykłady EDF/FIFO: w raporcie; kwalifikacja węzła i odbiór M0 nadal otwarte.
+
+    ### Paper milestone P08-M0 · Feasibility, novelty and evidence audit
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** edge inference under deadlines, sensor faults and backpressure. **Prospective local participants:** benchmarks with replay, N=0; optional N=1 local stream.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Audit real-time multimodal scheduling and benchmarking novelty.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Review 2022–2026 sensor fusion edge latency, queueing and deadline scheduling methods
+    - [ ] Inventory already available Raspberry Pi 5 and workstation CPU/GPU, actual software versions
+    - [x] Define meaningful gap beyond simple FIFO/latest-frame without paid hardware/service (wkład replikacyjny, nie deklaracja nowego EDF; dowód w results/P08-evidence.md)
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `results/P08-evidence.md` and hardware feasibility matrix. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Strong contemporary scheduling baseline and a real physical benchmark node available.
+
+    ### Dependencies
+    Common prerequisites: [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema and replay, [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) sensor verification only for real-device demos.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M1
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    ### Paper milestone P08-M1 · Pre-registered experimental protocol
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** edge inference under deadlines, sensor faults and backpressure. **Prospective local participants:** benchmarks with replay, N=0; optional N=1 local stream.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Freeze benchmark scenarios and deadline endpoints.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Choose a predeclared set of sensor rates, loads, queue depths, deadline thresholds and seeds
+    - [ ] Define end-to-end measured latency p50/p95/p99, deadline misses, loss and model-output freshness
+    - [ ] Specify timebase, reproducible cold/warm conditions and no synthetic-to-real latency conflation
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `study.md` and benchmark matrix. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Deadlines and hardware configurations fixed before algorithm comparison.
+
+    ### Dependencies
+    Previous publication gate P08-M0 (tracked in this roadmap). Common prerequisites: [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event schema and replay, [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) sensor verification only for real-device demos.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M2
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication:** niniejsza roadmapa. **Milestone:** P08-M2, reproducible data/instrument layer. **Depends on:** M1 (M1) and common [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) where relevant.
+
+    ### Implementation (each checkbox a reviewable JRA)
+    - [ ] Implement deterministic synthetic/licensed data replay, timestamp/timebase normalization and queue telemetry
+    - [ ] Instrument p50/p95/p99 processing latency, missed deadlines, memory, loss and overload counters
+    - [ ] Include dropped, duplicated, reordered and delayed events with seedable fault injection; benchmark on an actual available machine
+    - [ ] Add user-run commands, reproducible QA and local tests to a focused PR
+
+    ### Deliverables
+    Versioned code and test fixtures in `src/`, `tests/`, `configs/` or `apps/` and a results/QA design in `results/P08-data-qa.md`.
+
+    ### Acceptance / go-no-go
+    Benchmark harness with traceable hardware/software versions and repeatable measured timestamps. Document provenance, measured (not assumed) sensor compatibility, time semantics and missingness. Only approved, licensed sources; N<=3 prospective staff; never commit sensitive raw signals. No paid dependencies. **Do not close with documentation alone where working software is required.**
+
+    ## M3
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P08-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) audit.
+
+    ### Work units
+    - [ ] Run FIFO, latest-only, bounded queue and fixed batching on a physical node
+    - [ ] Instrument real p50/p95/p99 latency, memory, missed deadlines and queue loss under equal replay loads
+    - [ ] Archive software/hardware versions, seeds, warmup and repeated-run distributions
+    - [ ] Commit scripts, fixed splits/seeds and test logs in a reviewable PR
+
+    **Deliverables:** `results/P08-baselines.md`, `configs/` and reproducible evaluation code; keep large/personal/licensed data outside Git.
+
+    **Acceptance / gate:** Real timing measurements available; no synthetic-only latency claim. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
+
+    ## M4
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P08-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+
+    ### Reviewable JRA sub-units
+    - [ ] Implement bounded admission, stale-event dropping and quality-aware scheduling
+    - [ ] Add CPU-only fallback with watchdog and finite memory ceiling
+    - [ ] Quantify scheduler overhead and fairness against equal-load baselines
+    - [ ] Add deterministic unit/fault tests and implementation documentation; link PR and comparison to M3
+
+    **Deliverables:** method implementation in `src/` or `apps/`, `results/P08-method.md`, versioned configs and minimal synthetic test cases.
+
+    **Acceptance:** No unbounded queue; degraded behavior measurable and safe under overload. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
+
+    ## M5
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P08-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
+
+    ### Validation sub-units (independently verifiable JRA)
+    - [ ] Benchmark queue policies under overload, CPU/GPU fallback, restart and lost/delayed modalities
+    - [ ] Collect hardware CPU/RAM, p50/p95/p99, missed deadlines, output age and drops with repeats
+    - [ ] Check confidence intervals, overhead and cross-device transfer only where second node available
+    - [ ] Document frozen protocol deviations and verify test set was not used for iterative model choices
+    - [ ] Publish only safe aggregated tables/figures and reproducible test commands; cite exact code SHA
+
+    **Deliverables:** `results/P08-results.md` including statistical unit, confidence intervals, uncertainty, negative controls, ablations, counterexamples and literature comparison.
+
+    **Go/no-go:** At least one real physical node timing measured; distinguish actual vs synthetic timing and report null results. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
+
+    ## M6
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P08-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
+
+    ### Deliverables (JRA units)
+    - [ ] Report hardware/software versions and real p95/p99/deadline/queue ablation tables with units
+    - [ ] Provide replay benchmark and repeat scripts for one real physical node minimum
+    - [ ] Write IEEE manuscript and select target journal after current novelty/fit scan
+    - [ ] Freeze final main manuscript, sources/bibliography, tables/figures with axes and units, funding/data/AI-use disclosure as required
+    - [ ] Re-run code and tests independently from instructions; record exact version and protocol deviations
+    - [ ] Verify author contributions, target journal requirements and ethics/data governance; record submission DOI/ID **only if actually submitted**
+
+    **Location:** `main.tex` (or manuscript source directory), `results/P08-reproducibility.md`, `results/P08-evidence.md`.
+
+    **Acceptance:** Only real measurements treated as measured edge latency, not mock-replay inference. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+    ## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+    Baza 6aab329637b434071901177c39d11097e32f0da6. Zachowano goodput na wszystkich zdarzeniach i pomiary rzeczywiste. Minimalna metoda: ograniczona kolejka, odrzucanie znanych nieważnych zdarzeń, usuwanie przeterminowanych i EDF wśród pozostałych (FIFO jako tie-break). Identyczna jakość wejścia i reguły ważności dla wszystkich ramion; nie przypisywać zysku EDF selekcji danych. Wspólny limit kolejki; porównanie główne z bounded FIFO na tym samym węźle i śladzie. Brak pomiaru sprzętowego oznacza wyłącznie dowód symulacyjny. Nie zmieniono istniejących dowodów, statusów etapów, historycznych źródeł ani zamrożenia. Następne: M0, kwalifikacja danych/sprzętu i odbiór decyzji; M1 po spełnieniu zależności.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Potencjalne czasopisma dla MSC-AFFECT-P08
+
+    1. IEEE Internet of Things Journal
+    2. Future Generation Computer Systems
+    3. Journal of Systems Architecture
+
+    Dobór jest wstępny, bez potwierdzenia aktualnych limitów, zakresu tematycznego, opłat ani zaproszenia redakcyjnego. Przed zgłoszeniem potrzebna jest kontrola nowości, praw do danych i polityki czasopisma.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AFFECT-P08
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AFFECT-P08). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

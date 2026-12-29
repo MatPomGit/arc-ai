@@ -1,0 +1,213 @@
+schema_version: 1
+metadata:
+  id: MSC-AAL-P11
+  title: Selective Resident Attribution Under Unidentifiable Multi-Occupant ADL Signals
+  area: aal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AAL-P11/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AAL-P11/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AAL-P11: Selective Resident Attribution Under Unidentifiable Multi-Occupant ADL Signals
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  When should a model withhold identity attribution while retaining reliable activity classification?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Measure class-conditional attribution uncertainty in simulated multi-occupant and licensed labeled household data; compare forced attribution and selective abstention.
+
+  **Wynik główny:** Incorrectly addressed alerts per event at fixed minimum attribution coverage.
+
+  **Bramka samodzielności:** NEW_CROSS_PROGRAM_IDEA_HOLD: safety-critical unpersonalized alerts remain a separate channel.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AAL-P11
+    study_type: methods
+    research_question: When should named resident attribution be withheld when multiple residents generate observationally equivalent ADL histories?
+    hypotheses:
+    - id: H1
+      statement: At comparable named acceptance coverage, estimate whether compatible-recipient abstention reduces incorrect named alerts relative to a simple estimated-posterior threshold; no universal superiority is predicted over a true-posterior oracle.
+      status: proposed
+    - id: H2
+      statement: Assess held-out layout robustness only after eligibility and protocol freeze.
+      status: proposed
+    design:
+      type: prospective methods benchmark; conditional feasibility
+      unit_of_analysis: independent household layout; trajectories/events nested within layouts
+      population: Synthetic multi-resident histories only under owner GO 2026-12-23; empirical evaluation deferred.
+      sample_size: null
+    outcomes:
+      primary:
+        name: Incorrect named alerts per planned eligible event at matched named acceptance coverage
+        unit: proportion
+        definition: 'For each layout, wrong named alerts divided by all planned eligible events. Primary contrast: equally weighted paired layout mean of set-policy minus estimated-posterior-threshold error rates. Named acceptance coverage is the equally weighted layout mean of all named alerts divided by eligible events. Correct coverage and conditional risk reported separately; conditional risk undefined at zero acceptance.'
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Correct named coverage, selective conditional error, correct activity classification, ambiguity class frequency; generic alerts separately.
+    analysis:
+      methods:
+      - 'Scope: synthetic identifiability fixture only, owner GO 2026-12-23. No human acquisition, empirical generalization or deployment. Independent layouts, 200 planned eligible events each, 20 initial development layouts. Each layout independently draws pi~Uniform(0.35,0.65), q~Uniform(0.60,0.80), s~Uniform(0.50,0.85). Each event draws R~Bernoulli(pi), ADL class uniformly from three abstract classes independently of R, and anchor availability Bernoulli(q). Available anchors are verified with probability 0.85, otherwise noisy. Verified cue equals R; noisy cue equals R with probability 0.95; unanchored cue equals R with probability s. Shared observations: anchor type, binary cue, perfect ADL class. No latent labels or layout parameters available to operational policies at inference. All generated events have exactly one latent recipient; eligibility fixed before prediction. This is not a realistic household simulator or ADL accuracy benchmark.'
+      - 'Policies: compatible set singleton for verified anchors, both recipients otherwise; abstain on nonsingleton or empty set. Simple estimated posterior uses pooled development-only Laplace-smoothed counts conditional on anchor type and cue, including verified anchors. Semantics-aware comparator overrides verified-anchor posterior to exact identity; mandatory robustness control. Forced attribution uses estimated argmax, full coverage only. Posterior threshold policies accept highest confidence, calibrate threshold and independent boundary tie probability on development to match set-policy macro coverage. Resolve argmax ties by independent seeded fair draws. True-posterior oracle uses actual layout parameters and Bayes rule, non-operational reference only. Hidden truth used for development fitting and evaluation, never inference. No test tuning.'
+      - 'Primary contrast: paired equally weighted layout mean of wrong named alerts per planned eligible event, set minus simple estimated posterior. Both selective policies must achieve macro coverage >=0.50 and absolute difference <=0.02; 0.70 is aspirational only, expected set coverage 0.595. Otherwise descriptive reporting only. Superiority requires upper endpoint of paired two-sided 95% Student t interval below zero and coverage gates passing. Zero variance: degenerate descriptive interval, no inferential superiority claim. Report correct named coverage, conditional error (undefined at zero acceptance), ADL accuracy, ambiguity frequency and generic alerts separately. Report semantics-aware comparator separately; disappearance of advantage indicates comparator misspecification, not intrinsic set advantage. Exact verified anchors structurally yield zero set error; equality is expected when comparators select only verified anchors.'
+      - 'Precision: estimate paired difference SD on independent development layouts; choose smallest multiple of 20 test layouts, minimum 20, satisfying t(0.975,L-1)*SD/sqrt(L)<=0.05. If SD zero or unavailable use conservative bound 1 for differences in [-1,1], or defer if infeasible. No test generation before sample size and protocol freeze. Master seed 20261223; independent NumPy SeedSequence child streams for development, test, tie decisions and 10000 paired layout bootstrap resamples; separate scenario streams. No shared layout realizations.'
+      - 'Analytical controls: perfect-anchor generator (all available anchors verified); symmetric anchor-free fixture pi=s=0.5 with paired permutations. Equal latent priors and identical observations imply conditional wrong-recipient risk 1/2 and wrong alerts per event c/2; true posterior argmax with highest maximum posterior acceptance is optimal at fixed coverage for equal error costs. Anonymous tracks are not identity anchors.'
+      - 'Sensitivity: one factor at a time, verified-anchor error probabilities 0.01 and 0.05 (observed verified flag retained, operational set deliberately misspecified; ideal set includes both recipients), availability bands [0.30,0.50] and [0.80,0.95], unanchored cue reliability bands [0.50,0.60] and [0.85,0.95]. Apply frozen primary policies without retuning; oracle uses actual likelihood. Report separately, no pooled superiority claims. All parameters provisional pending development feasibility and protocol freeze.'
+      validation: Independent finite analytical fixtures and disjoint development/test layouts; no human acquisition.
+  description: |
+    # MSC-AAL-P11 — Przypisanie aktywności konkretnemu mieszkańcowi przy nierozstrzygalności sygnałów ADL
+
+    **Program:** `arc-ai` · **obszar:** `multi-resident-adl-identifiability` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Przypisanie aktywności konkretnemu mieszkańcowi przy nierozstrzygalności sygnałów ADL.
+
+    - **Proponowany wynik główny:** Błędne alerty personalizowane na wszystkie kwalifikowane zdarzenia, przy porównywalnym pokryciu wszystkimi alertami personalizowanymi (poprawnymi i błędnymi). Poprawne pokrycie i ryzyko warunkowe raportowane osobno.
+    - **Zakres i odrębność:** Atrybucja osoby, a nie obserwowalność aktywności przez zestaw czujników.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-AAL-P03`, `MSC-AAL-P05`, `MSC-POLICY-P01`, `MSC-AAL-P10`.
+
+    ## Warunkowa wykonalność T01
+
+    Dwa równoprawdopodobne, nierozróżnialne dla metody stany z różnymi adresatami dają ryzyko błędnej atrybucji 1/2 wśród zaakceptowanych decyzji i c/2 na zdarzenie przy pokryciu c. Wstępny kierunek: wymuszona atrybucja, próg estymowanego posterioru i deterministyczna abstencja przy wielu zgodnych adresatach. Anonimowa trajektoria nie jest tożsamością; alert ogólny pozostaje odrębny. Dowód i kontrola konstrukcyjna w main.tex oraz ROADMAP.md. GO właściciela z 2026-12-23 wyłącznie dla benchmarku syntetycznego; brak danych rzeczywistych; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    Porównanie przy zamrożonym minimalnym pokryciu akceptacją, celu i tolerancji; przy niespełnieniu warunku brak wniosku o przewadze. Przy równych kosztach błędu próg prawdziwego posterioru jest optymalny przy ustalonym pokryciu; nie zakłada się uniwersalnej przewagi nad nim. Wymuszona atrybucja jest punktem odniesienia pełnego pokrycia.
+
+    ## Kwalifikacja T01 (2026-12-14)
+
+    Warunkowo rekomendowany syntetyczny benchmark rozłącznych układów z niezależnym wzorcem prawdy. Dane rzeczywiste nie są warunkiem wstępnej oceny metody, lecz są konieczne do wniosków o generalizacji empirycznej. Kwalifikację źródeł i ograniczenia licencji/etykiet zapisano w ROADMAP.md. Zdarzenia wspólne bez jednoznacznego adresata należy wyłączyć z głównego estymandu według zamrożonej reguły niezależnej od predykcji. Nie utożsamiać roli scenariuszowej ani anonimowej trajektorii z kotwicą tożsamości. Nie aktywowano badania.
+
+    ## E4.0: doprecyzowanie koncepcji
+
+    Zbiór idealny wyznacza model obserwacji, zbiór estymowany wyłącznie wspólne obserwacje i parametry rozwojowe. Personalizacja tylko przy jednoelementowym zbiorze; pusty lub wieloelementowy oznacza abstencję. Prawda latentna wyłącznie do ewaluacji. Stały klasyfikator ADL i lista zdarzeń kwalifikowanych, niezależna od predykcji. Główny kontrast: równoważona średnia sparowanych różnic częstości błędnej personalizacji po niezależnych układach; pokrycie również makro. Proponowany przedział t 95% z analizą wrażliwości bootstrap po układach; docelowa połowa szerokości 0,05, liczebność na podstawie SD z niezależnych układów rozwojowych, zaokrąglona w górę do wielokrotności 20, minimum 20. Parametry i reguły szczegółowe w study.yaml oraz main.tex; wymagają odbioru przed zamrożeniem. Nie uruchomiono badania.
+
+    ## T02: operacjonalizacja (2026-12-23)
+
+    Parametry pokrycia, reguła doboru progu, bramka wnioskowania i seed są zapisane kanonicznie w study.yaml. Klasyfikator ADL pozostaje identyczny dla wszystkich polityk; kwalifikacja zdarzeń niezależna od predykcji. Dobór progu wyłącznie na układach rozwojowych. Pokrycie docelowe jest celem projektowym, nie gwarancją osiągnięcia; nie zmieniać generatora po odczycie testu. Protokół wymaga jeszcze specyfikacji generatora, rozłączności strumieni, estymatora posterioru i procedury wyznaczania zbioru zgodnych adresatów. Nie uruchomiono benchmarku.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-AAL-P11: Atrybucja mieszkańca
+
+    Wersja 0.1.8, 2026-12-23. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć odrębność od P10 i POLICY-P01. | brak | COMPLETED (GO właściciela dla benchmarku syntetycznego) |
+    | T02 | Uzgodnić rozdzielenie atrybucji od klasyfikacji czynności; protokół. | T01 GO | READY |
+    | T03 | Przygotować wieloosobowe sceny z permutacjami tożsamości; testy orakla. | T02 | BLOCKED |
+    | T04 | Sprawdzić przypadki nierozróżnialne i niezależność gospodarstw; raport. | T03 | BLOCKED |
+    | T05 | Ocenić rozłączne układy mieszkańców; manifest. | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Sprawdzić błędne adresowanie i odrębność alertu ogólnego; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Następne zadanie: T02, przygotowanie i zamrożenie protokołu syntetycznego po autoryzacji właściciela z 2026-12-23 i potwierdzonym scaleniu PR #97; nie powtarzać rozstrzygnięcia odrębności bez nowych przesłanek. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+    ## T01: częściowy audyt atrybucji (2026-12-13)
+
+    Baza: [exact SHA 6f3c4b2ba278e3f288a481fee9af01f47e1cf26f](https://github.com/MatPomGit/arc-ai/tree/6f3c4b2ba278e3f288a481fee9af01f47e1cf26f). P10 dotyczy doboru infrastruktury dla rozróżnienia aktywności, POLICY-P01 transferu abstencji przy zmiennych kosztach, P11 natomiast rozróżnienia anonimowego śladu aktywności od tożsamości adresata. Atrybucja zdarzeń mieszkańcom jest istniejącym problemem ([Crandall i Cook, 2009](https://doi.org/10.3233/AIS-2009-0041); [sMRT](https://pmc.ncbi.nlm.nih.gov/articles/PMC7423766/)), nie nowością samą w sobie. Potencjalny wkład: granica błędnego adresowania przy permutacyjnie nierozróżnialnej tożsamości i porównanie selektywnej polityki z prostym progiem posterioru. Przegląd ukierunkowany, nie systematyczny.
+
+    Kontrprzykład: dwa równoprawdopodobne stany A i B dają identyczną całą historię dostępną metodzie, lecz wymagają różnych adresatów. Dowolna decyzja personalizująca, także losowa niezależnie od prawdy, ma warunkowe ryzyko 1/2. Jeżeli pokrycie atrybucją w tej klasie to c, błędnie adresowane alerty na zdarzenie wynoszą c/2; odmowa usuwa błędne adresowanie kosztem zerowego pokrycia. Kontrola Python: decyzja A, B lub abstencja na dwóch równoważnych stanach; odpowiednio (pokrycie, błąd na zdarzenie) = (1, 0.5), (1, 0.5), (0, 0); wszystkie trzy asercje zgodne z granicą. Nie jest to empiryczny benchmark ani twierdzenie o częstości tych stanów. Dla nierównych priorów granica warunkowa to 1 minus największe prawdopodobieństwo posterioru; symetria musi dotyczyć całego wejścia i dostępnych kotwic tożsamości. Identyfikator anonimowej trajektorii nie jest potwierdzoną tożsamością osoby.
+
+    Rekomendowany minimalny kierunek: jawny zbiór zgodnych adresatów i abstencja przy niejednoznaczności, wymuszona atrybucja oraz prosty skalibrowany próg posterioru jako komparatory, niezależna prawda symulacyjna. Alert ogólny pozostaje oddzielnym kanałem, nie wliczać go jako poprawnego alertu personalizowanego. Dane z CASAS i dokładność etykiet tożsamości wymagają sprawdzenia praw i niezależności gospodarstw; nie zakładać, że anonimowe etykiety ścieżek są tożsamością. T01 PARTIAL, brak decyzji GO i aktywacji; T02 dopiero po odbiorze.
+
+    E4.0 (PR #89, E3-89-02): ujednolicono estymand pokrycia akceptacją, pokrycie poprawne i ryzyko warunkowe oraz ograniczono hipotezę wobec progu estymowanego posterioru. Próg prawdziwego posterioru jest oraklem, a wymuszona atrybucja referencją pełnego pokrycia. T01 PARTIAL; kwalifikacja danych i precyzja przed zamrożeniem.
+
+    ## T01: kwalifikacja wkładu i danych (2026-12-14)
+
+    Baza: [exact SHA 92ac0687fb837130c5a729d1232c115d4d6f265f](https://github.com/MatPomGit/arc-ai/tree/92ac0687fb837130c5a729d1232c115d4d6f265f). P10 optymalizuje zestaw czujników dla rozróżnienia klas ADL; POLICY-P01 estymuje zmianę straty przy transferze progu kosztowego. P11 przy ustalonej infrastrukturze i warunkach obserwacji estymuje błędne personalizacje na kwalifikowane zdarzenie przy porównywalnym pokryciu. Odrębność uzasadniona. Crandall i Cook (2009), sMRT oraz [Franc, Prusa i Voracek (2023)](https://www.jmlr.org/papers/v24/21-0048.html) ustanawiają wcześniejsze metody asocjacji i optymalnej abstencji; nie przypisywać pracy nowości reguły Bayesa ani śledzenia. Wkład warunkowy: jawna identyfikowalność adresata, ryzyko personalizacji przy permutacjach i rozdzielenie kanału ogólnego.
+
+    Kwalifikacja wyłącznie na podstawie publicznych metadanych (bez pobrania zdarzeń): [CASAS scripted multi-resident, v1, DOI 10.5281/zenodo.15713378](https://doi.org/10.5281/zenodo.15713378), CC BY 4.0, 26 par/52 uczestników według rekordu Zenodo, jedno stanowisko, plik planu Chinook, czynności indywidualne i wspólne. [Katalog CASAS](https://casas.wsu.edu/datasets/) podaje 40 uczestników i nazwę Kyoto dla historycznego wpisu; nie utożsamiać nazw stanowiska, wersji ani liczebności bez manifestu. Role A/B przypisane w scenariuszu nie są automatycznie tożsamością dostępną metodzie. Dopuszczalność jedynie do pomocniczej walidacji w obrębie stanowiska, po kwalifikacji etykiet, par i zgód. Wspólne czynności bez pojedynczego adresata nie stanowią zdarzeń kwalifikowanych do głównego estymandu; regułę wyłączenia ustalić przed oceną, niezależnie od predykcji. Nie używać tożsamości z etykiet testowych jako kotwic wejściowych. [CASAS free living, DOI 10.5281/zenodo.15708568](https://doi.org/10.5281/zenodo.15708568), CC BY 4.0, liczne domy, nie potwierdzono niezależnych etykiet adresata dla zdarzeń. [sMRT](https://pmc.ncbi.nlm.nih.gov/articles/PMC7423766/) opisuje anotacje asocjacji zdarzeń w dwóch lokalizacjach, ale nie potwierdza niezależnego wzorca prawdy adresata ani licencji tych konkretnych anotacji. Brak kwalifikowanego zbioru do potwierdzającego testu między gospodarstwami.
+
+    Rekomendacja metodologiczna GO warunkowe dla autonomicznego benchmarku syntetycznego z rozłącznymi układami i niezależnym generatorem prawdy; NO-GO dla twierdzeń o generalizacji empirycznej bez dodatkowego kwalifikowanego materiału. Nie zmieniać statusu deferred ani uruchamiać badania. T01 pozostaje PARTIAL do przeglądu exact HEAD i rozstrzygnięcia warunków GO; przed zamrożeniem określić precyzję na poziomie niezależnego układu, pokrycie minimalne i tolerancję. Brak danych, benchmarku i zgód; pełny audit-live i kompilacja NOT_RUN.
+
+    E4.0 (PR #97, E3-97-01–03; baza recenzji b6e5f19e410ac14594beef26a8f6b8e94374d981): formalizacja zbioru idealnego i estymowanego, wspólne wejścia i abstencja przy pustym/wieloelementowym zbiorze; sparowany makro-estymand po niezależnych układach, proponowana precyzja i procedura liczebności; bibliografia 7 pozycji i rozbieżność Kyoto/Chinook. Definicje w main.tex i study.yaml. Brak benchmarku, aktywacji i zamrożenia. T01 PARTIAL do walidacji E5.0; T02 pozostaje warunkowe.
+
+    ## E6.0: odbiór zakresu T01 (2026-12-14)
+
+    Odrębność od P10 i POLICY-P01: PASS, rekomendacja metodologiczna GO wyłącznie dla przyszłego benchmarku syntetycznego, bez generalizacji empirycznej. Dowody: [PR #97](https://github.com/MatPomGit/arc-ai/pull/97), recenzje E3/E5/E6 (6335339334, 6335411468, 6335435249), [HEAD po naprawie regresji](https://github.com/MatPomGit/arc-ai/tree/a3e0c605c0b0204d2222dc9395fb377932335f60). Definicja estymandu w study.yaml i main.tex zgodna po poprawce. CI poprzedniego HEAD: 299/300 testów, błąd synchronizacji definicji, naprawiony bez modyfikacji testu. [CI naprawionego HEAD](https://github.com/MatPomGit/arc-ai/actions/runs/49342340842): w chwili odbioru struktura, metadane, budżety i granica Pages PASS; pełny wynik i kompilacja niepotwierdzone. Decyzja właściciela o aktywacji IDEA/HOLD nie została udokumentowana, zatem nie deklarować T01 GO ani nie zmieniać deferred. T02–T07 odroczone zgodnie z zależnościami; brak benchmarku i zamrożenia protokołu. Pozostaje integracja zakresu koncepcyjnego po pozytywnych bramkach exact HEAD; nie jest to ukończenie badań.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; nierozróżnialność mieszkańców, rozłączne konfiguracje, błędne adresowanie względem alertu ogólnego. Publikacja pozostaje odroczona; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+    ## T01: decyzja właściciela (2026-12-23)
+
+    Właściciel w rozmowie AutoCzat autoryzował aktywację badań po przedstawieniu zakresu benchmarku syntetycznego. GO dotyczy wyłącznie syntetycznych historii i niezależnych układów; nie obejmuje danych empirycznych, publikacji, wdrożeń ani wydatków. Odrębność rozstrzygnięta wcześniej. PR #97 scalony 2026-12-14, merge SHA `0a5fa1f213adad959c44a82193dd6293cf467db6`, zweryfikowany przez GitHub. Baza bieżącej decyzji `d06fff21acc2cf2ac5791a7230d26b54a30652d2`. T01 COMPLETED merytorycznie; T02 READY. Protokół nadal niezamrożony, benchmark NOT_RUN. Aktualizacja katalogu i synchronizacja dokumentów aktywacji wymagają sprawdzenia kontraktu rejestru; nie deklarować ukończenia badań.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-AAL-P11
+
+    1. IEEE Internet of Things Journal
+    2. Expert Systems with Applications
+    3. Sensors
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AAL-P11
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AAL-P11). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
