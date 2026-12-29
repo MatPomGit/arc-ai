@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import shutil
 import subprocess
 import sys
 import importlib.util
@@ -10,6 +11,8 @@ import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
 from pathlib import Path
+
+PDF = b"%PDF-1.4\n" + b"x" * 1500 + b"\n%%EOF\n"
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "compile_arc_ai_manuscripts.py"
 spec = importlib.util.spec_from_file_location("arc_ai_compile", SCRIPT)
@@ -140,13 +143,15 @@ class InventoryTests(unittest.TestCase):
 
     def test_local_manuscript_pdf_build_is_repeatable(self):
         root, target = self._local_build_fixture()
-        def fake_latex(*args, **kwargs):
+        def fake_latex(command, **kwargs):
+            if command[0] != "latexmk":
+                return SimpleNamespace(returncode=0)
             self.assertTrue(kwargs["cwd"].is_relative_to(root / "build"))
-            (kwargs["cwd"] / "main.pdf").write_bytes(b"%PDF-1.4" + b"x" * 1500)
+            (kwargs["cwd"] / "main.pdf").write_bytes(PDF)
             return SimpleNamespace(returncode=0, stdout="", stderr="")
         with patch.object(module, "ROOT", root), patch.object(module.shutil, "which", return_value="tool"), patch.object(module.subprocess, "run", side_effect=fake_latex):
             self.assertEqual(module.main(["--update-manuscript-pdfs"]), 0)
-            self.assertEqual(target.read_bytes(), b"%PDF-1.4" + b"x" * 1500)
+            self.assertEqual(target.read_bytes(), PDF)
             self.assertEqual(module.main(["--update-manuscript-pdfs"]), 0)
         self.assertEqual(list((root / "build").glob("pdfs-*")), [])
         self.assertFalse((self.package / "main.pdf").exists())
@@ -170,28 +175,76 @@ class InventoryTests(unittest.TestCase):
             {"id": second.name, "manuscript": {"path": "manuscripts/MSC-TEST-P02/main.tex"},
              "owner": {"mode": "local"}}
         ]}), encoding="utf-8")
-        def fake_latex(*args, **kwargs):
+        def fake_latex(command, **kwargs):
+            if command[0] != "latexmk":
+                return SimpleNamespace(returncode=0)
             self.assertTrue(kwargs["cwd"].is_relative_to(root / "build"))
             if kwargs["cwd"].name.startswith("MSC-TEST-P01-"):
                 return SimpleNamespace(returncode=1, stdout="", stderr="failure")
-            (kwargs["cwd"] / "main.pdf").write_bytes(b"%PDF-1.4" + b"x" * 1500)
+            (kwargs["cwd"] / "main.pdf").write_bytes(PDF)
             return SimpleNamespace(returncode=0, stdout="", stderr="")
         with patch.object(module, "ROOT", root), patch.object(module.shutil, "which", return_value="tool"), patch.object(module.subprocess, "run", side_effect=fake_latex):
             self.assertEqual(module.main(["--update-manuscript-pdfs"]), 1)
         self.assertEqual(target.read_bytes(), b"previous PDF")
-        self.assertEqual(second_pdf.read_bytes(), b"%PDF-1.4" + b"x" * 1500)
+        self.assertEqual(second_pdf.read_bytes(), PDF)
 
     def test_locked_pdf_preserves_previous_pdf_and_candidate(self):
         root, target = self._local_build_fixture()
-        def fake_latex(*args, **kwargs):
-            (kwargs["cwd"] / "main.pdf").write_bytes(b"%PDF-1.4" + b"x" * 1500)
+        def fake_latex(command, **kwargs):
+            if command[0] != "latexmk":
+                return SimpleNamespace(returncode=0)
+            (kwargs["cwd"] / "main.pdf").write_bytes(PDF)
             return SimpleNamespace(returncode=0, stdout="", stderr="")
-        with patch.object(module, "ROOT", root), patch.object(module.shutil, "which", return_value="tool"), patch.object(module.subprocess, "run", side_effect=fake_latex), patch.object(module.os, "replace", side_effect=PermissionError("locked")):
+        replace = module.os.replace
+        def lock_final(src, dst):
+            if dst == target:
+                raise PermissionError("locked")
+            replace(src, dst)
+        with patch.object(module, "ROOT", root), patch.object(module.shutil, "which", return_value="tool"), patch.object(module.subprocess, "run", side_effect=fake_latex), patch.object(module.os, "replace", side_effect=lock_final):
             self.assertEqual(module.main(["--update-manuscript-pdfs"]), 1)
         self.assertEqual(target.read_bytes(), b"previous PDF")
         candidates = list((root / "build").glob("pdfs-*/MSC-TEST-P01.pdf"))
         self.assertEqual(len(candidates), 1)
-        self.assertEqual(candidates[0].read_bytes(), b"%PDF-1.4" + b"x" * 1500)
+        self.assertEqual(candidates[0].read_bytes(), PDF)
+
+    def test_staging_rename_failure_preserves_previous_pdf_without_candidate(self):
+        root, target = self._local_build_fixture()
+        def fake_latex(command, **kwargs):
+            if command[0] == "latexmk":
+                (kwargs["cwd"] / "main.pdf").write_bytes(PDF)
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        with patch.object(module, "ROOT", root), patch.object(module.shutil, "which", return_value="tool"), patch.object(module.subprocess, "run", side_effect=fake_latex), patch.object(module.os, "replace", side_effect=OSError("staging failed")):
+            self.assertEqual(module.main(["--update-manuscript-pdfs"]), 1)
+        self.assertEqual(target.read_bytes(), b"previous PDF")
+        self.assertEqual(list((root / "build").glob("pdfs-*")), [])
+
+    def test_invalid_generated_pdf_never_replaces_previous(self):
+        root, target = self._local_build_fixture()
+        for data, parse_status in ((b"x" * 1600, 0), (b"%PDF-" + b"x" * 1600, 0), (PDF, 1)):
+            def fake_latex(command, **kwargs):
+                if command[0] == "latexmk":
+                    (kwargs["cwd"] / "main.pdf").write_bytes(data)
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+                return SimpleNamespace(returncode=parse_status)
+            with self.subTest(data=data[:5], parse_status=parse_status), patch.object(module, "ROOT", root), patch.object(module.shutil, "which", return_value="tool"), patch.object(module.subprocess, "run", side_effect=fake_latex), patch.object(module.os, "replace") as replace:
+                self.assertEqual(module.main(["--update-manuscript-pdfs"]), 1)
+                replace.assert_not_called()
+            self.assertEqual(target.read_bytes(), b"previous PDF")
+            self.assertEqual(list((root / "build").glob("pdfs-*")), [])
+
+    def test_missing_pdfinfo_blocks_local_install_before_build(self):
+        root, target = self._local_build_fixture()
+        with patch.object(module, "ROOT", root), patch.object(module.shutil, "which", side_effect=lambda name: None if name == "pdfinfo" else "tool"), patch.object(module.subprocess, "run") as run:
+            self.assertEqual(module.main(["--update-manuscript-pdfs"]), 2)
+            run.assert_not_called()
+        self.assertEqual(target.read_bytes(), b"previous PDF")
+        self.assertFalse((root / "build").exists())
+
+    @unittest.skipUnless(shutil.which("pdfinfo"), "Poppler is not installed")
+    def test_pdfinfo_rejects_malformed_file_with_header_and_eof(self):
+        path = self.package / "malformed.pdf"
+        path.write_bytes(PDF)
+        self.assertFalse(module.valid_pdf(path, shutil.which("pdfinfo")))
 
     def test_export_cannot_target_public_site(self):
         with patch.object(module, "ROOT", self.root.parent):

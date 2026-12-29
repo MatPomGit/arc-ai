@@ -87,12 +87,33 @@ def main(argv=None) -> int:
     papers = [p for p in records if p["owner"]["mode"] == "local"]
     validate_inventory(papers, ROOT / "manuscripts")
     if args.update_manuscript_pdfs:
-        return update_manuscript_pdfs(papers, export)
+        pdfinfo = shutil.which("pdfinfo")
+        if pdfinfo is None:
+            print("pdfinfo (Poppler) is required on PATH for local PDF updates.", file=sys.stderr)
+            return 2
+        return update_manuscript_pdfs(papers, export, pdfinfo)
     with tempfile.TemporaryDirectory(prefix="arc-ai-pdf-export-") as staging:
         return compile_papers(papers, Path(staging), export)
 
 
-def update_manuscript_pdfs(papers: list[dict], export: Path) -> int:
+def valid_pdf(path: Path, pdfinfo: str) -> bool:
+    """Check the complete generated file before replacing a local PDF."""
+    if path.is_symlink() or not path.is_file():
+        return False
+    with path.open("rb") as stream:
+        if stream.read(5) != b"%PDF-":
+            return False
+        stream.seek(max(0, path.stat().st_size - 1024))
+        if not stream.read().rstrip().endswith(b"%%EOF"):
+            return False
+    result = subprocess.run(
+        [pdfinfo, str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        timeout=30, check=False,
+    )
+    return result.returncode == 0
+
+
+def update_manuscript_pdfs(papers: list[dict], export: Path, pdfinfo: str) -> int:
     """Build in an isolated directory on the same volume as each local PDF."""
     export.mkdir(parents=True, exist_ok=False)
     failures = 0
@@ -109,7 +130,10 @@ def update_manuscript_pdfs(papers: list[dict], export: Path) -> int:
                 if compile_paper(paper, dst) != 0:
                     failures += 1
                     continue
-                shutil.copyfile(dst / "main.pdf", candidate)
+                pdf = dst / "main.pdf"
+                if not valid_pdf(pdf, pdfinfo):
+                    raise ValueError("Invalid generated PDF")
+                os.replace(pdf, candidate)
             os.replace(candidate, target)
             print("PDF updated:", target)
         except (OSError, ValueError, subprocess.TimeoutExpired) as error:

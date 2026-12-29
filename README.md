@@ -10,9 +10,9 @@ Badania obejmują reprezentacje sygnałów EEG, uczenie multimodalne, odpornoś�
 
 ## Budowanie PDF
 
-Na Windows uruchom `build-pdfs.bat` z katalogu repozytorium (lub z Eksploratora). Wymagania: Python 3.10+, LaTeX z `latexmk`, `pdflatex`, `biber` i pakietami APA w PATH. Na pozostałych systemach: `python3 scripts/compile_arc_ai_manuscripts.py --update-manuscript-pdfs`.
+Na Windows uruchom `build-pdfs.bat` z katalogu repozytorium (lub z Eksploratora). Wymagania: Python 3.10+, LaTeX z `latexmk`, `pdflatex`, `biber` i pakietami APA oraz `pdfinfo` (Poppler) w PATH. Na pozostałych systemach: `python3 scripts/compile_arc_ai_manuscripts.py --update-manuscript-pdfs`.
 
-Każda lokalna praca jest kompilowana osobno, w nowym katalogu pod `build/pdfs-<identyfikator>/`. Po udanej kompilacji skrypt atomowo zastępuje jej `manuscripts/MSC-*/MSC-*.pdf`. Nieudana kompilacja pozostawia poprzedni PDF bez zmian i nie przerywa pozostałych prac. Plik zablokowany przez przeglądarkę PDF zachowuje poprzednią wersję, a nowy kandydat pozostaje w build/. Skrypt zwraca niezerowy kod, jeśli choć jedna praca nie została zaktualizowana. Nie modyfikuje źródeł, nie tworzy commitów, nie publikuje na Pages. Domyślne wywołanie kompilatora bez opcji nadal służy wyłącznie walidacji CI.
+Każda lokalna praca jest kompilowana osobno, w nowym katalogu pod `build/pdfs-<identyfikator>/`. Po udanej kompilacji i walidacji PDF przez `pdfinfo` skrypt atomowo zastępuje jej `manuscripts/MSC-*/MSC-*.pdf`. Nieudana kompilacja pozostawia poprzedni PDF bez zmian i nie przerywa pozostałych prac. Plik zablokowany przez przeglądarkę PDF zachowuje poprzednią wersję, a nowy kandydat pozostaje w build/. Skrypt zwraca niezerowy kod, jeśli choć jedna praca nie została zaktualizowana. Nie modyfikuje źródeł, nie tworzy commitów, nie publikuje na Pages. Domyślne wywołanie kompilatora bez opcji nadal służy wyłącznie walidacji CI.
 
 ## Linie badawcze
 
