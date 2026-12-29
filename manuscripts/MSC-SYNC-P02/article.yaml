@@ -1,0 +1,180 @@
+schema_version: 1
+metadata:
+  id: MSC-SYNC-P02
+  title: Uncertain Android Camera Latency in Mobile Gaze-to-Game Alignment
+  area: temporal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-SYNC-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-SYNC-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-SYNC-P02: Uncertain Android Camera Latency in Mobile Gaze-to-Game Alignment
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  Can explicit camera-latency uncertainty improve temporal attribution of gaze to 2D game events?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Use reference LED/visual timing markers and controlled frame buffering to quantify exposure-to-timestamp latency.
+
+  **Wynik główny:** Absolute timing error and coverage of uncertainty intervals for gaze-to-stimulus alignment.
+
+  **Bramka samodzielności:** IDEA_HOLD: do not duplicate the same synchronization method proposed under MSC-SYNC-P01.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-SYNC-P02
+    study_type: simulation
+    research_question: Can calibrated camera acquisition-latency intervals improve uncertainty-aware temporal alignment relative to a constant-offset baseline?
+    hypotheses:
+    - id: H1
+      statement: Condition-specific latency calibration reduces alignment MAE relative to a pooled constant offset when observable acquisition conditions have different latency distributions.
+      status: proposed
+    - id: H2
+      statement: Report interval coverage and width on independent held-out traces; physical calibration requires a verified reference.
+      status: proposed
+    design:
+      type: prospective paired synthetic benchmark; conditional feasibility
+      unit_of_analysis: independent device-session trace (sessions nested within device)
+      population: synthetic camera latency traces; physical reference-marker sessions only after authorization
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired absolute reference-event alignment error difference
+        unit: milliseconds
+        definition: Calibrated latency correction minus constant-offset baseline, averaged per independent trace or session on identical externally referenced event times.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Empirical interval coverage and width, frame-drop fraction, gaze-event attribution ambiguity
+    analysis:
+      methods:
+      - 'Separate sensor exposure timestamp, readout, callback arrival, inference completion and display presentation. Android Camera2 SENSOR_TIMESTAMP denotes first-row exposure start; timestamp-source compatibility must be established before comparing it with other clocks. A callback timestamp alone cannot identify acquisition latency. Use pooled calibration median offset as baseline and condition-specific calibration medians and residual quantiles for prespecified observable camera mode/buffering state as candidate. Pool sparse strata by development-only rule; no point improvement assumed if pooled. Affine clock mapping is ancillary only for distinct timebases. Hold out complete sessions and devices as available, no test recalibration. Use a known optical reference marker with documented independent timebase for physical validation; without it only synthetic alignment can be evaluated. Compare constant offset and calibrated latency correction on identical synthetic reference times; report
+        paired session MAE, interval coverage and width, and ambiguous assignments when uncertainty overlaps adjacent game events. No raw gaze or human acquisition; a marker is not a measurement of gaze accuracy. Avoid duplicating SYNC-P01: this study concerns variable acquisition/processing delay, not affine clock skew.'
+      - 'T01 diagnostic only: derive oracle median risk and enumerate expected finite-calibration risk in 36 two-state configurations, including reversal; no benchmark activation. Future session-level prediction-interval assessment includes state-specific coverage, width, assignment accuracy conditional on assignment and ambiguity; separate device-level and session-level uncertainty.'
+      validation: Disjoint development and evaluation traces; paired contrasts and frozen manifest; no human acquisition or physical actuation.
+  description: |
+    # MSC-SYNC-P02 — Niepewność opóźnienia kamery Android w synchronizacji spojrzenia ze zdarzeniami gry 2D
+
+    **Program:** `arc-ai` · **obszar:** `multimodal-temporal-alignment` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Niepewność opóźnienia kamery Android w synchronizacji spojrzenia ze zdarzeniami gry 2D.
+
+    - **Proponowany wynik główny:** Wybrano kalibrację mediany opóźnienia i kwantyli reszt wobec stałego offsetu. Oddzielono ekspozycję, odczyt, callback, inferencję i wyświetlenie. Główny wynik: MAE wyrównania względem niezależnej referencji, pokrycie przedziału pomocniczo. Bez referencji optycznej tylko symulacja, bez twierdzeń o dokładności spojrzenia.
+    - **Zakres i odrębność:** Mobilna kamera i rejestr zdarzeń gry; nie badanie zegarów EEG ani bezpieczeństwa robota.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-SYNC-P04`, `MSC-SYNC-P01`, `MSC-SYNC-P03`.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Wybrano kalibrację mediany opóźnienia i kwantyli reszt wobec stałego offsetu. Oddzielono ekspozycję, odczyt, callback, inferencję i wyświetlenie. Główny wynik: MAE wyrównania względem niezależnej referencji, pokrycie przedziału pomocniczo. Bez referencji optycznej tylko symulacja, bez twierdzeń o dokładności spojrzenia. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-00`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eye-mobile`** (`APP-ARC-04`): rola `SIGNAL_SOURCE`, decyzja `CROSS_PLATFORM`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eye-mobile`. Brak potwierdzonej integracji.
+    - **`lib-eye`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-eye-mobile`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-eye-mobile`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-mobile-eyetracking`](https://github.com/MatPomGit/arc-mobile-eyetracking); oryginalny identyfikator `F-GAZE-02`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## T01 — diagnostyka teoretyczna 2026-12-23
+    Wyprowadzono ryzyko median warunkowych i dokładnie zsumowano 36 hipotetycznych układów. Przy n=21 na stan rozkład zgodny daje różnicę −17,97 ms, odwrócony +17,97 ms. To ilustracja modelowa, nie wynik benchmarku. Plan przyszłego badania precyzuje niezależny zegar referencyjny, jednostkę sesji i niepewność przypisania, bez zamrażania protokołu.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-SYNC-P02 — Niepewność opóźnienia kamery Android w synchronizacji spojrzenia ze zdarzeniami gry 2D
+
+    Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](article.yaml). article.yaml (roadmap.plan) jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt nowości, wykonalności i pokrewnych prac dla MSC-SYNC-P02 | Macierz źródeł, luka, decyzja GO/NO-GO | brak | PARTIAL |
+    | T02 | Rozdzielić opóźnienie akwizycji, renderowania i timestampów; kalibrować opóźnienie kamery względem niezależnego zdarzenia referencyjnego. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | BLOCKED |
+    | T03 | Zweryfikować dostępność narzędzi, danych, licencji i wymaganych zgód z protokołu; przygotować minimalny reprodukowalny pipeline | Manifest wersji, test syntetyczny lub uzasadnienie braku potrzeby | T02 | BLOCKED |
+    | T04 | Pilotaż lub symulacja kontrastu T02, ocena wykonalności i precyzji | Raport z kryteriami GO/NO-GO, bez traktowania symulacji jako danych empirycznych | T03 | BLOCKED |
+    | T05 | Wykonać zatwierdzony protokół z kontrolą jakości | Manifest danych i log wykonania albo jawna blokada | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Analiza główna, niepewność i wrażliwość dla kontrastu T02 | Odtwarzalny skrypt Python, wyniki i ograniczenia | T05 | BLOCKED |
+    | T07 | Redakcja i audyt manuskryptu | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T06 | BLOCKED |
+
+    Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues). Wszystkie stany początkowe są niezweryfikowane; nie oznaczają cofnięcia wcześniejszego postępu. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano kalibrację mediany opóźnienia i kwantyli reszt wobec stałego offsetu. Oddzielono ekspozycję, odczyt, callback, inferencję i wyświetlenie. Główny wynik: MAE wyrównania względem niezależnej referencji, pokrycie przedziału pomocniczo. Bez referencji optycznej tylko symulacja, bez twierdzeń o dokładności spojrzenia. Punkt odniesienia: Android Camera2 CaptureResult SENSOR_TIMESTAMP, https://developer.android.com/reference/android/hardware/camera2/CaptureResult.html. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; osobne pomiary latencji rzeczywistej kamery, niepewność dopasowania czasowego i ograniczenia. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+    ## T01 — doprecyzowanie modelu (2026-12-23, PARTIAL)
+
+    Model median warunkowych, 36 dokładnych konfiguracji rozkładu liczników i diagnostyka przesunięcia rozkładu w `analysis/median_diagnostic.py` oraz `analysis/median_diagnostic.csv`. Odrębność od SYNC-P01: estymand opóźnienia warunkowego, nie dryfu. Brak danych fizycznych i GO, T02–T07 bez zmiany. Zweryfikowano dokumentację Camera2 SENSOR_TIMESTAMP oraz Krafka i in. (2016), pełny tekst, s. 2176–2184.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-SYNC-P02
+
+    1. IEEE Internet of Things Journal
+    2. Information Fusion
+    3. Journal of Systems Architecture
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+
+    23.12.2026: oficjalne wytyczne [IEEE IoT Journal](https://ieee-iotj.org/guidelines-for-authors/) wskazują format dwukolumnowy, abstrakt 150–250 słów i obowiązkową opłatę za strony ponad osiem stron publikacji. Dopasowanie wymaga istotnego wkładu w systemy IoT i dowodów, a nie samego szkicu o grze. Obecny manuskrypt nie jest pakietem zgłoszeniowym; PUB1 nadal BLOCKED.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-SYNC-P02
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-SYNC-P02). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.2 — 2026-12-23
+  Rozbudowano model opóźnienia, niepewność przypisania zdarzeń i plan porównania; dokładna diagnostyka transferu median. Brak aktywacji badań i nowych danych empirycznych.

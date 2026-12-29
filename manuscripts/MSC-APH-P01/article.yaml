@@ -1,0 +1,159 @@
+schema_version: 1
+metadata:
+  id: MSC-APH-P01
+  title: Uncertainty-Aware Multimodal AI for Communication Support in Aphasia
+  area: multimodal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-APH-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-APH-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-APH-P01: Uncertainty-Aware Multimodal AI for Communication Support in Aphasia
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (MatPomGit).
+
+  Repozytorium kanoniczne: `MatPomGit/arc-ai`. Status: `IDEA_HOLD`. Wersja koncepcji 0.1.0, 2026-12-16.
+
+  Wspomaganie komunikacji osób z afazją przez multimodalną AI i LLM
+
+  Does uncertainty-aware multimodal language assistance preserve intended meaning more reliably than text-only suggestions?
+
+  The method addresses assistive intent preservation, not diagnosis or treatment. The user must confirm the intended message; no autonomous sending or reinterpretation of consent. Distinct from MSC-APH-P02, which concerns naming practice.
+
+  [Manuskrypt](main.tex) · [Plan badania](article.yaml) · [Plan realizacji](article.yaml) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-APH-P01
+    study_type: methods
+    research_question: Does uncertainty-aware multimodal language assistance preserve intended meaning more reliably than text-only suggestions?
+    hypotheses:
+    - id: H1
+      statement: At comparable suggestion coverage, multimodal assistance with explicit confirmation reduces intent-mismatch errors relative to a text-only baseline.
+      status: proposed
+    design:
+      type: Offline benchmark with matched communication scenarios, ambiguous inputs and an explicit clarification option; compare text-only and multimodal suggestions with the same available task information. Start with synthetic scenarios; qualify licensed data and human ratings separately.
+      unit_of_analysis: Independent communication scenario; variants nested within scenario
+      population: Synthetic communication scenarios; later eligible, consented aphasia data if approved
+      sample_size: null
+    outcomes:
+      primary:
+        name: Incorrect interpretation per eligible scenario at matched suggestion coverage
+        unit: proportion
+        definition: Number of accepted suggestions inconsistent with a prespecified intent reference divided by eligible scenarios; report coverage and abstention separately.
+      secondary:
+      - name: Clarification rate, latency and semantic adequacy
+        unit: null
+        definition: Prespecify separate definitions and reporting in the protocol.
+    analysis:
+      methods:
+      - Paired scenario-level error differences and uncertainty intervals; report coverage-error curves with thresholds fixed on development cases. Independent clinical and linguistic review of the reference rubric.
+      - 'Dedicated estimator-specific sensitivity design: see study.md.'
+      validation: Confirm scientific contribution, dataset rights, reference rubric and decision thresholds before freezing the protocol.
+  description: |
+    # Prospective study plan: MSC-APH-P01
+
+    scientific_owner: Mateusz Pomianek (MatPomGit)
+
+    Status: IDEA_HOLD; no frozen protocol or results.
+
+    ## Research question
+
+    Does uncertainty-aware multimodal language assistance preserve intended meaning more reliably than text-only suggestions?
+
+    ## Proposed hypothesis H1
+
+    At comparable suggestion coverage, multimodal assistance with explicit confirmation reduces intent-mismatch errors relative to a text-only baseline.
+
+    ## Design and population
+
+    Offline benchmark with matched communication scenarios, ambiguous inputs and an explicit clarification option; compare text-only and multimodal suggestions with the same available task information. Start with synthetic scenarios; qualify licensed data and human ratings separately.
+
+    Synthetic communication scenarios; later eligible, consented aphasia data if approved
+
+    Unit of analysis: Independent communication scenario; variants nested within scenario. Sample size is not yet determined.
+
+    ## Primary outcome
+
+    Incorrect interpretation per eligible scenario at matched suggestion coverage (proportion). Number of accepted suggestions inconsistent with a prespecified intent reference divided by eligible scenarios; report coverage and abstention separately.
+
+    ## Secondary outcomes
+
+    Clarification rate, latency and semantic adequacy.
+
+    ## Analysis and limitations
+
+    Paired scenario-level error differences and uncertainty intervals; report coverage-error curves with thresholds fixed on development cases. Independent clinical and linguistic review of the reference rubric.
+
+    The method addresses assistive intent preservation, not diagnosis or treatment. The user must confirm the intended message; no autonomous sending or reinterpretation of consent. Distinct from MSC-APH-P02, which concerns naming practice.
+
+    Protocol and ethics: Unverified; no recruitment or data collection is authorized by this plan. Machine-readable plan: [study.yaml](article.yaml).
+
+    ## Dedicated sensitivity analysis (E1.19)
+
+    The four E1.18 GLMM calibrations target binary clinical tasks, not the matched-coverage benchmark. Simulate paired policies within scenario families, with family sizes 5 and 10, varying baseline mismatch risk (0.10, 0.20, 0.30), within-pair discordance, family heterogeneity and modality loss. Reproduce threshold selection on independent calibration scenarios, then test the paired family-cluster bootstrap on separate evaluation scenarios. Report achieved coverage, mismatch risk, Monte Carlo uncertainty and failure counts; estimate power only for the prespecified common-coverage contrast.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # MSC-APH-P01: plan realizacji
+
+    Status: IDEA_HOLD. Właściciel naukowy: Mateusz Pomianek. Kanoniczny opis: [study.md](article.yaml). Nie zebrano danych, nie zatwierdzono protokołu ani publikacji.
+
+    | Zadanie | Zależność | Status | Rezultat i kryterium odbioru | Dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | brak | NOT_RUN | Przegląd literatury i wykonalności dla pytania: Wspomaganie komunikacji osób z afazją przez multimodalną AI i LLM Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | Brak |
+    | T02 | T01 GO | NOT_RUN | Zamrozić warunki porównania, definicję wskaźnika głównego (Incorrect interpretation per eligible scenario at matched suggestion coverage), plan analizy, liczebność lub liczbę replikacji, kryteria wyłączeń i bramki etyczne. Uzyskać właściwą decyzję właściciela. | Brak |
+    | T03 | T02 | NOT_RUN | Zbudować minimalny benchmark w Pythonie, sprawdzić przypadki graniczne, powtarzalność i prawo do źródeł. Odbiór: testy na przypiętej wersji. | Brak |
+    | T04 | T03 | NOT_RUN | Przeprowadzić reprodukowalne porównanie metod na dopuszczonych scenariuszach i raportować niepewność. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
+    | T05 | T04 | NOT_RUN | Ocenić ograniczenia i odporność wyników; zredagować manuskrypt z pełną bibliografią. Odbiór: odtwarzalne wyniki, rzetelne wnioski, przegląd i kompilacja PDF. | Brak |
+
+    Następne zadanie: T01 (audyt wartości naukowej i wykonalności). Nie rozpoczynać pomiarów ani publikacji w ramach tego etapu.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T05; błędna interpretacja przy tym samym pokryciu, nie utożsamiać benchmarku z pomocą kliniczną. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T05, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Target journals
+
+    Not selected. T01 will verify scope, publication requirements, costs and suitable article types. No submission is planned before evidence and author approval.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  ## 0.1.0 (2026-12-16)
+
+  Initial prospective concept, research question, hypothesis, plan and metadata. No results.

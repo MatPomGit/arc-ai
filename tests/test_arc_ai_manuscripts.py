@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from article_metadata import read_study
 MANUSCRIPTS = ROOT / "manuscripts"
 EXISTING = {
     "MSC-AFFECT-P01", "MSC-AFFECT-P02", "MSC-AFFECT-P03",
@@ -93,7 +94,7 @@ class AiManuscriptTests(unittest.TestCase):
     def test_p01_continuous_endpoint_matches_reporting_contract(self):
         import yaml
         base = MANUSCRIPTS / "MSC-AFFECT-P01"
-        plan = yaml.safe_load((base / "study.yaml").read_text(encoding="utf-8"))
+        plan = read_study(base)
         primary = plan["outcomes"]["primary"]
         self.assertEqual(primary["name"], "Lin concordance correlation coefficient (CCC)")
         self.assertEqual(primary["unit"], "unitless")
@@ -103,7 +104,7 @@ class AiManuscriptTests(unittest.TestCase):
     def test_p08_goodput_contract(self):
         import yaml
         base = MANUSCRIPTS / "MSC-AFFECT-P08"
-        plan = yaml.safe_load((base / "study.yaml").read_text(encoding="utf-8"))
+        plan = read_study(base)
         self.assertEqual(plan["outcomes"]["primary"]["name"], "On-time valid-output goodput")
         self.assertEqual(plan["outcomes"]["primary"]["unit"], "fraction of attempted input events")
 

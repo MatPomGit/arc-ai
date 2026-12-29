@@ -1,0 +1,213 @@
+schema_version: 1
+metadata:
+  id: MSC-POLICY-P01
+  title: Cost-Calibrated Selective Abstention Across XR, Smart Homes and Simulated HRI
+  area: adaptive
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-POLICY-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-POLICY-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-POLICY-P01: Cost-Calibrated Selective Abstention Across XR, Smart Homes and Simulated HRI
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  Can a transferable abstention policy reduce harmful simulated interventions under domain-specific error costs?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Use independently parameterized XR, AAL and simulated HRI tasks, explicit per-domain costs and calibration sets.
+
+  **Wynik główny:** Expected weighted loss versus coverage under changing intervention costs.
+
+  **Bramka samodzielności:** NEW_CROSS_DOMAIN_IDEA_HOLD: no claims about robot safety or new algorithm without formal novelty and transfer validation.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-POLICY-P01
+    study_type: simulation
+    research_question: Does a cost-aware calibrated abstention rule transfer across prespecified XR, AAL and simulated HRI domains better than a fixed threshold?
+    hypotheses:
+    - id: H1
+      statement: The cost-adaptive rule has lower normalized expected decision loss than a source-tuned fixed threshold, averaged equally across three fixed held-out domains, three cost ratios and three posterior shifts.
+      status: proposed
+    design:
+      type: prospective paired benchmark; conditional feasibility
+      unit_of_analysis: independent target scenario family paired across policies and nine cost/shift cells within a fixed domain
+      population: three authored synthetic score mechanisms (XR max, AAL binomial agreement, HRI product)
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired normalized expected decision loss difference
+        unit: normalized cost
+        definition: Mean adaptive minus fixed expected loss a(1-q)+(1-a)r, averaged over nine cells within family, families within each domain, then equally across three domains; negative is favorable.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Per-domain and per-cell paired differences, action coverage, expected incorrect-action rate, posterior absolute error, oracle regret (descriptive).
+    analysis:
+      methods:
+      - 'Synthetic score s: XR 0.05+0.9*max(U1,U2); AAL (K+1)/6 with K|U~Binomial(4,U); HRI 0.05+0.9*U1*U2. Source Y|s~Bernoulli(s); target q=logistic(logit(s)+delta), delta=-ln(2),0,ln(2). U independent uniform(0,1).'
+      - Normalize by C_E>0; r=C_R/C_E in {0.1,0.3,0.5}; action iff p>threshold; ties abstain. Fit logistic calibration on logit(s) using two source domains equally weighted, mean logistic loss plus 0.0001 squared norm of both coefficients. Fixed threshold tuned on separate source split over 0:0.01:1, equal domain and cost weights, ties largest threshold. Adaptive threshold 1-r. Oracle uses q only for evaluation.
+      - Regret bound E|p-q|. Paired expected loss uses q, no sampled target labels. For n independent target families per domain, conditional on frozen source rules, two-sided 95% Hoeffding half-width sqrt(2*ln(40)/(3*n)); evidence of benefit only when upper endpoint <0. T04 determines source and target counts, precision and manifest before test; conditional interval excludes source-training variability.
+      validation: Separate family IDs and random streams for source calibration, source threshold selection and target evaluation, also across folds. No target q/labels/shift for tuning. Invalid generator or calibration invalidates run; no outcome-based exclusions. No human acquisition; protocol unfrozen; T05 needs authorization.
+  description: |
+    # MSC-POLICY-P01 — Kosztowo kalibrowana abstencja w systemach asystujących: XR, AAL i symulowane HRI
+
+    **Program:** `arc-ai` · **obszar:** `portable-uncertainty-abstention` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_DOMAIN_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Kosztowo kalibrowana abstencja w systemach asystujących: XR, AAL i symulowane HRI.
+
+    - **Proponowany wynik główny:** Wybrano analityczną decyzję Bayesa zamiast dodatkowego uczenia polityki: próg 1−C_R/C_E. Główny wynik to różnica znormalizowanej straty wobec stałego progu, przy jawnych kosztach i rozłącznych domenach kalibracji. Kontrola Python: 4/4 przypadki dla progu 0,8; brak benchmarku transferu.
+    - **Zakres i odrębność:** T01 GO dla porównawczego wkładu metodologicznego, bez aktywacji badań; odrębność i literatura w ROADMAP.md.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-AFFECT-P06`, `MSC-AR-P17`, `MSC-AR-P25`, `MSC-AAL-P04`, `MSC-HRI-P07`.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Wybrano analityczną decyzję Bayesa zamiast dodatkowego uczenia polityki: próg 1−C_R/C_E. Główny wynik to różnica znormalizowanej straty wobec stałego progu, przy jawnych kosztach i rozłącznych domenach kalibracji. Kontrola Python: 4/4 przypadki dla progu 0,8; brak benchmarku transferu. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Protokół T02 (propozycja 0.1.0, 2026-12-14)
+
+    Ścieżka wyłącznie syntetyczna, bez udziału człowieka i fizycznego sterowania. Jednostka niezależna: rodzina scenariusza w jednej z trzech ustalonych domen. Autorskie mechanizmy generowania score s: XR s=0,05+0,9 max(U1,U2) (wybór kandydata), AAL s=(K+1)/6, K|U ~ Binomial(4,U) (zgodność intencji), HRI s=0,05+0,9 U1 U2 (łączna wykonalność); U są niezależnymi losowaniami jednostajnymi (0,1). W źródle Y|s ~ Bernoulli(s). W celu q=logistic(logit(s)+delta), delta w {-ln 2,0,ln 2}. To kontrolowane konstrukcje hipotetyczne, nie walidowane modele domen; wspólna kalibracja nominalna celowa. Nie wnioskować o rzeczywistych szkodach.
+
+    Strata znormalizowana L(a;q,r)=a(1-q)+(1-a)r, r=C_R/C_E w {0,1; 0,3; 0,5}, C_E>0, poprawne działanie kosztuje zero. Dla każdej domeny docelowej kalibrator logistyczny logit(s) dopasować na dwóch pozostałych (równe wagi domen; średni log-loss plus 0,0001 razy kwadrat normy obu współczynników). Na rozłącznej próbie źródłowej wybrać jeden próg z siatki 0:0,01:1 minimalizujący obserwowaną stratę równoważoną po domenach i kosztach, przy remisie największy próg. Obie metody dostają identyczne p, przy równości p z progiem abstencja. Adaptacyjna stosuje 1-r, stała nie zmienia progu w zależności od kosztu. Orakl zna q i r; metody nie mają dostępu do q, delta ani etykiet docelowych w kalibracji lub wyborze progu.
+
+    H1: średnia różnica straty metody adaptacyjnej minus stała jest ujemna. Każda niezależna rodzina testowa jest wspólna dla metod i 9 kombinacji kosztu i przesunięcia; użyć znanego syntetycznego q do oczekiwanej straty (nie losować etykiet testowych). Średnia po 9 komórkach w rodzinie, potem po rodzinach, potem równe wagi trzech domen. Wtórnie opisać wszystkie komórki i domeny, pokrycie, oczekiwany odsetek błędnych działań, |p-q| i regret. Nie traktować 9 komórek jako niezależnych prób ani trzech domen jako losowej populacji. Przy n rodzinach w każdej domenie, niezależnych warunkowo względem zamrożonych reguł źródłowych, 95% przedział Hoeffdinga ma półszerokość sqrt(2 ln(40)/(3n)). Kryterium korzyści: górna granica <0. Brak spełnienia oznacza brak podstaw do przewagi; nawet spełnienie nie oznacza przewagi w każdej komórce. Przedział warunkowy, nie uwzględnia zmienności uczenia.
+
+    T03: osobne przestrzenie identyfikatorów i seedów dla źródła kalibracji, źródła wyboru progu i testu, także pomiędzy foldami; niezależna implementacja prawdy symulacyjnej; kontrola zakresu, skończoności, zbieżności kalibratora, braku przecieku, remisów, parowania i normalizacji. Nie wykluczać rodzin na podstawie wyniku; błąd generatora/kalibratora oznacza niepoprawny przebieg, nie selekcję wyników. T04: ustalić liczebności źródłowe i docelowe, precyzję, seed manifest i wersje, bez wglądu w test; osobna autoryzacja przed benchmarkiem T05. Proweniencja: własne hipotetyczne generatory, kod w zakresie licencji repozytorium po jego utworzeniu, bez zewnętrznych korpusów. Status propozycji, nie protokołu zamrożonego; concept/deferred bez zmian. Brak wyników.
+
+    ## Stanowisko badawcze
+
+    **`ST-00`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-hri-console`** (`APP-ARC-08`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-ros`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-POLICY-P01: Kosztowa abstencja
+
+    Wersja 0.1.4, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. article.yaml (roadmap.plan) jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć odrębność od AAL-P04/P11 i metod selektywnej predykcji. | brak | GO (projekt protokołu) |
+    | T02 | Uzgodnić porównywalność kosztów i kryterium transferu; protokół. | T01 GO | PARTIAL (E2) |
+    | T03 | Przygotować adaptery trzech domen i rozłączną kalibrację; testy. | T02 | BLOCKED |
+    | T04 | Sprawdzić stabilność decyzji przy zmianie kosztów; raport. | T03 | BLOCKED |
+    | T05 | Ocenić domeny niewidziane w kalibracji; manifest. | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Ocenić wrażliwość na koszty i granice transferu; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Następne zadanie: odbiór protokołu T02; bez aktywacji badań. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 693cb961b3085732322d0394dde3b2e932b47f50. Wybrano analityczną decyzję Bayesa zamiast dodatkowego uczenia polityki: próg 1−C_R/C_E. Główny wynik to różnica znormalizowanej straty wobec stałego progu, przy jawnych kosztach i rozłącznych domenach kalibracji. Kontrola Python: 4/4 przypadki dla progu 0,8; brak benchmarku transferu. Punkt odniesienia: El-Yaniv and Wiener (2010), selective classification and risk-coverage; https://jmlr.org/papers/v11/el-yaniv10a.html. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+    ## Rozstrzygnięcie T01 (2026-12-14): GO dla projektu protokołu, nie aktywacji badań
+
+    Baza `e4ef6b4528ab83d08100f9d5265f6a76259ed114`. Uzupełnienie wcześniejszego przeglądu, nie powtórzenie testu progu. Porównano aktualne study.md AAL-P04 i AAL-P11 na tej samej bazie.
+
+    | Źródło | Wspólny element | Granica wkładu P01 |
+    | --- | --- | --- |
+    | [Chow (1970)](https://doi.org/10.1109/TIT.1970.1054406) | Optymalna reguła błędu i odrzucenia | Próg kosztowy jest znany, nie stanowi nowego algorytmu. |
+    | [Franc, Prusa i Voracek (2023)](https://www.jmlr.org/papers/v24/21-0048.html) | Bayesowska selekcja; równoważność strategii dla różnych modeli odrzucenia | Nie przypisywać nowości samemu łączeniu ryzyka, pokrycia i kosztów. |
+    | [Ovadia i in. (2019)](https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html) | Degradacja niepewności i kalibracji przy zmianie rozkładu | Kalibracja źródłowa nie gwarantuje kalibracji docelowej. |
+    | [Kamath, Jia i Liang (2020)](https://aclanthology.org/2020.acl-main.503/) | Selektywne odpowiadanie i kalibrator uczony poza domeną testową | Transfer kalibratora nie jest nowy. P01 dotyczy jawnego rozdzielenia zmiany kosztu i zmiany prawdopodobieństwa poprawności. |
+    | AAL-P04 | Bezpieczeństwo semantyczne w Smart Home przy porównywalnym poprawnym pokryciu | P01 nie bada bramki polityki ani gwarancji bezpieczeństwa. |
+    | AAL-P11 | Nierozróżnialne stany i błędna atrybucja mieszkańca przy porównywalnej akceptacji | P01 nie estymuje tożsamości ani granic identyfikowalności. |
+
+    Przegląd ukierunkowany na oficjalne rekordy i abstrakty, nie systematyczny. Wkład porównawczy: kiedy dostosowanie progu do znanego kosztu domeny poprawia stratę wobec stałego progu i kiedy przesunięcie kalibracji niweluje tę korzyść. Bez twierdzenia o nowości Bayesowskiej reguły lub uniwersalnej przewadze.
+
+    **Rozstrzygnięcie analityczne.** Niech q będzie docelowym warunkowym prawdopodobieństwem poprawności, p estymacją źródłową, r=C_R/C_E, tau=1-r. Dla kosztu poprawnego działania 0 oraz błędnego C_E>0 (0<=r<=1), po normalizacji C_E=1, warunkowa strata wynosi 1-q dla działania i r dla abstencji. Nadwyżka nad oraklem to |q-tau| razy wskaźnik niezgodności decyzji (z ustaloną abstencją przy remisie); w tym także zero przy q=tau. Na zbiorze niezgodnych decyzji |q-tau|<=|p-q|, więc oczekiwany regret <= E|p-q|. To granica błędu posterioru, nie ECE; źródłowa kalibracja nie kontroluje tej wielkości w domenie docelowej. Przykład konstrukcyjny, nie wynik eksperymentu: r=0,2, p=0,85, q=0,65; działanie daje stratę 0,35 zamiast 0,2, regret 0,15. Zmiana samego kosztu przy niezmienionym q może być obsłużona bez ponownego uczenia; zmiana q wymaga oddzielnej analizy. Przykład potwierdza możliwość porażki, nie częstość.
+
+    **Ścieżka danych:** wybrać wyłącznie autorskie, prospektywne scenariusze syntetyczne, bez rekordów uczestników, modeli płatnych, danych biometrycznych, sterowania fizycznego ani kopiowania cudzych korpusów. Jednostka to niezależna rodzina scenariusza; obserwowalny wynik binarny oznacza poprawność proponowanej akcji według odrębnej prawdy symulacyjnej. XR: wybór celu interfejsu; AAL: poprawność intencji akcji (nie jej gwarantowane bezpieczeństwo); HRI: trafność proponowanej akcji symulowanego robota. Trzy domeny nie mogą być wyłącznie zmianą nazw: w T02 zdefiniować odrębne mechanizmy generowania wyniku i score oraz kontrolowane przesunięcia; oddzielić zmianę kosztu od zmiany kalibracji. Wspólne zdarzenie binarne i jawne koszty umożliwiają porównanie matematyczne, nie równoważność realnych szkód. Nie wykazano jeszcze gotowości generatora, praw do ewentualnych zewnętrznych zasobów ani zgody na uruchomienie. Brak danych empirycznych i benchmarku; nie są konieczne do projektu syntetycznego. W T02 udokumentować pochodzenie generatora, izolację etykiet orakla, licencję własnego kodu, manifest, warunki wykluczenia scenariusza i bramki #20/#21; przed T05 wymagana właściwa zgoda. Dane empiryczne poza wybraną ścieżką.
+
+    Decyzja T01: GO metodologiczne do T02, bez zmiany concept/deferred, bez zamrożenia protokołu, bez aktywacji ani zgody na badania. Odrębność i wykonalność projektu syntetycznego rozstrzygnięte; gotowość danych i wykonanie pozostają NOT_RUN. Następne T02: ustalić porównywalność kosztów i kryterium transferu.
+
+    ## T02 / E2 (2026-12-14)
+
+    Baza 3f4a215bbb86b8ee51672215a302c9cdb1421ccc, PR #107. Wdrożono propozycję protokołu w study.md, study.yaml i main.tex v0.1.2: trzy jawnie syntetyczne mechanizmy score, koszt i posterior shift rozdzielone czynnikowo, wspólny kalibrator, uczciwy stały próg, orakl, sparowana strata oczekiwana i warunkowy przedział Hoeffdinga. Uzupełniono pięć rekordów literatury na podstawie oficjalnych rekordów wydawców. H2 jako raportowanie wtórne, nie hipoteza testowana. T02 wymaga E3 (spójność, matematyka, kompilacja, CI); T03 po odbiorze. Bez wyników, bez zamrożenia i bez aktywacji.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; stabilność przy zmianie kosztów i niewidziane domeny, granice transferu i pełne mianowniki. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-POLICY-P01
+
+    1. Information Fusion
+    2. IEEE Transactions on Artificial Intelligence
+    3. Expert Systems with Applications
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-POLICY-P01
+
+  ## 0.1.2, 2026-12-14
+
+  T01/T02: rozstrzygnięcie analityczne i odrębność wkładu, propozycja syntetycznego protokołu z rozdzieleniem kosztów i przesunięcia posterioru, pięć zweryfikowanych rekordów literatury. Protokół niezamrożony, bez wykonania benchmarku. PR #107.
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-POLICY-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

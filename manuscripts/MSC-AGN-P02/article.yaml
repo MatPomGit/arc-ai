@@ -1,0 +1,159 @@
+schema_version: 1
+metadata:
+  id: MSC-AGN-P02
+  title: Selective Face Identity Assistance for People with Prosopagnosia
+  area: multimodal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AGN-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AGN-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AGN-P02: Selective Face Identity Assistance for People with Prosopagnosia
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (MatPomGit).
+
+  Repozytorium kanoniczne: `MatPomGit/arc-ai`. Status: `IDEA_HOLD`. Wersja koncepcji 0.1.0, 2026-12-16.
+
+  Wspomaganie rozpoznawania twarzy u osób z prozopagnozją
+
+  Can a selective identity assistant reduce false identifications while preserving usable correct-identification coverage?
+
+  Identity assistance is opt-in and limited to consenting known persons. Clinical usefulness is not inferred from benchmark performance. Distinct from object recognition assistance in MSC-AGN-P01.
+
+  [Manuskrypt](main.tex) · [Plan badania](article.yaml) · [Plan realizacji](article.yaml) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AGN-P02
+    study_type: methods
+    research_question: Can a selective identity assistant reduce false identifications while preserving usable correct-identification coverage?
+    hypotheses:
+    - id: H1
+      statement: Allowing abstention and user confirmation reduces erroneous identity suggestions relative to forced identification at an explicitly reported coverage.
+      status: proposed
+    design:
+      type: Offline benchmark using synthetic or properly licensed, consented face sets and opt-in known-person galleries; include unknown identities and changes in illumination or viewpoint. No covert identification.
+      unit_of_analysis: Independent identity; images nested within identity
+      population: Eligible opt-in image data or synthetic identities; no patient recruitment at this stage
+      sample_size: null
+    outcomes:
+      primary:
+        name: False accepted identity suggestions per eligible encounter
+        unit: proportion
+        definition: Wrong named suggestions divided by all prespecified eligible encounters at matched coverage; distinguish known and unknown identities.
+      secondary:
+      - name: Correct coverage, abstention rate and calibration
+        unit: null
+        definition: Prespecify separate definitions and reporting in the protocol.
+    analysis:
+      methods:
+      - Identity-disjoint train/calibration/test sets; compare fixed thresholds and forced identification, quantify uncertainty by identity clustering.
+      - 'Dedicated estimator-specific sensitivity design: see study.md.'
+      validation: Confirm scientific contribution, dataset rights, reference rubric and decision thresholds before freezing the protocol.
+  description: |
+    # Prospective study plan: MSC-AGN-P02
+
+    scientific_owner: Mateusz Pomianek (MatPomGit)
+
+    Status: IDEA_HOLD; no frozen protocol or results.
+
+    ## Research question
+
+    Can a selective identity assistant reduce false identifications while preserving usable correct-identification coverage?
+
+    ## Proposed hypothesis H1
+
+    Allowing abstention and user confirmation reduces erroneous identity suggestions relative to forced identification at an explicitly reported coverage.
+
+    ## Design and population
+
+    Offline benchmark using synthetic or properly licensed, consented face sets and opt-in known-person galleries; include unknown identities and changes in illumination or viewpoint. No covert identification.
+
+    Eligible opt-in image data or synthetic identities; no patient recruitment at this stage
+
+    Unit of analysis: Independent identity; images nested within identity. Sample size is not yet determined.
+
+    ## Primary outcome
+
+    False accepted identity suggestions per eligible encounter (proportion). Wrong named suggestions divided by all prespecified eligible encounters at matched coverage; distinguish known and unknown identities.
+
+    ## Secondary outcomes
+
+    Correct coverage, abstention rate and calibration.
+
+    ## Analysis and limitations
+
+    Identity-disjoint train/calibration/test sets; compare fixed thresholds and forced identification, quantify uncertainty by identity clustering.
+
+    Identity assistance is opt-in and limited to consenting known persons. Clinical usefulness is not inferred from benchmark performance. Distinct from object recognition assistance in MSC-AGN-P01.
+
+    Protocol and ethics: Unverified; no recruitment or data collection is authorized by this plan. Machine-readable plan: [study.yaml](article.yaml).
+
+    ## Dedicated sensitivity analysis (E1.19)
+
+    The E1.18 GLMM results do not calibrate this identity-cluster benchmark. Generate paired scores for known and unknown identities, with variable gallery size, encounter counts, within-identity dependence and illumination shift. Freeze the selective threshold on separate calibration identities. Evaluate the paired identity bootstrap at common coverage, preserving known/unknown strata; report unconditional error and coverage jointly. Determine the number of independent identities rather than the number of images.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # MSC-AGN-P02: plan realizacji
+
+    Status: IDEA_HOLD. Właściciel naukowy: Mateusz Pomianek. Kanoniczny opis: [study.md](article.yaml). Nie zebrano danych, nie zatwierdzono protokołu ani publikacji.
+
+    | Zadanie | Zależność | Status | Rezultat i kryterium odbioru | Dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | brak | NOT_RUN | Przegląd literatury i wykonalności dla pytania: Wspomaganie rozpoznawania twarzy u osób z prozopagnozją Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | Brak |
+    | T02 | T01 GO | NOT_RUN | Zamrozić warunki porównania, definicję wskaźnika głównego (False accepted identity suggestions per eligible encounter), plan analizy, liczebność lub liczbę replikacji, kryteria wyłączeń i bramki etyczne. Uzyskać właściwą decyzję właściciela. | Brak |
+    | T03 | T02 | NOT_RUN | Zbudować minimalny benchmark w Pythonie, sprawdzić przypadki graniczne, powtarzalność i prawo do źródeł. Odbiór: testy na przypiętej wersji. | Brak |
+    | T04 | T03 | NOT_RUN | Przeprowadzić reprodukowalne porównanie metod na dopuszczonych scenariuszach i raportować niepewność. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
+    | T05 | T04 | NOT_RUN | Ocenić ograniczenia i odporność wyników; zredagować manuskrypt z pełną bibliografią. Odbiór: odtwarzalne wyniki, rzetelne wnioski, przegląd i kompilacja PDF. | Brak |
+
+    Następne zadanie: T01 (audyt wartości naukowej i wykonalności). Nie rozpoczynać pomiarów ani publikacji w ramach tego etapu.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T05; fałszywie zaakceptowane sugestie przy ustalonym mianowniku, rozdzielenie benchmarku od dowodów klinicznych. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T05, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Target journals
+
+    Not selected. T01 will verify scope, publication requirements, costs and suitable article types. No submission is planned before evidence and author approval.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  ## 0.1.0 (2026-12-16)
+
+  Initial prospective concept, research question, hypothesis, plan and metadata. No results.

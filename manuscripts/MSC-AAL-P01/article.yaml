@@ -1,0 +1,214 @@
+schema_version: 1
+metadata:
+  id: MSC-AAL-P01
+  title: Privacy-Aware Fault-Tolerant Edge AI Architecture for Assisted Living
+  area: aal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AAL-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AAL-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AAL-P01: Privacy-Aware Fault-Tolerant Edge AI Architecture for Assisted Living
+
+  Stan: kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników. Właściciel naukowy: Mateusz Pomianek.
+
+  [Manuskrypt koncepcyjny](main.tex) opisuje proponowaną architekturę, model awarii, granice zaufania i metodologię benchmarku. [Plan badań](article.yaml) zawiera definicje wyniku głównego i hipotez. Badanie zakłada sparowane scenariusze syntetyczne, bez uczestników.
+
+  Wynik główny: odsetek kwalifikujących się zdarzeń bez poprawnego efektu logicznego do terminu usługi AAL, przy wspólnych ograniczeniach funkcjonalnych i prywatności. Wyniki wtórne obejmują utratę do końca rekoncyliacji i czas odzyskania. [Kod T03](analysis/aal_p01.py) zawiera orakl i deterministyczny adapter awarii na wirtualnej osi czasu; [testy jednostkowe](../../tests/test_aal_p01.py) wykorzystują wyłącznie ręcznie zdefiniowane przypadki syntetyczne. Nie są benchmarkiem architektur ani potwierdzeniem prywatności lub odporności sprzętowej.
+
+  Status pozostaje concept / deferred. Aktywacja wymaga uzasadnienia wkładu porównawczego lub replikacyjnego, wykonalności, zamrożenia protokołu i decyzji właściciela. Nie jest to prerejestracja ani decyzja o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AAL-P01
+    study_type: methods
+    research_question: Does local-first processing reduce the eligible-event service-deadline miss fraction under network faults at matched functional and disclosure constraints?
+    hypotheses:
+    - id: H1
+      statement: Target-weighted mean paired scenario-level service-deadline miss difference (local-first minus cloud-first) is negative, with upper 95% confidence bound below zero and both comparators satisfying the common contract.
+      status: proposed
+    - id: H2
+      statement: The same contrast is favourable in every designated held-out fault family, using simultaneous upper confidence bounds.
+      status: proposed
+    design:
+      type: prospective paired synthetic benchmark with explicit no-go gate
+      unit_of_analysis: independent scenario replicate (paired architectures)
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Service-deadline miss fraction
+        unit: proportion
+        definition: Fraction of all eligible generated event identifiers, including rejected events, without a correct committed effect in the common gateway service-effect sink by generation time plus the shared class deadline (inclusive). One provisional synthetic class with a 1 s relative deadline; not a clinical threshold. An independent append-only trace captures every actual commit (identifier, payload, virtual timestamp), including wrong, unknown and repeated effects without filtering or deduplication. Only the oracle determines the first correct commit time. All service deadlines must be within the common reconciliation horizon. Estimand is the target-probability-weighted sum of stratum means of paired local-first minus cloud-first differences. Each independent pair in stratum h has fixed weight pi_h/n_h.
+      secondary:
+      - name: Bounded-window unreconciled event fraction
+        unit: proportion
+        definition: Fraction of the same eligible generated identifiers without a correct committed effect by the shared reconciliation horizon, 300 s after the later of final scheduled fault restoration and end of generation. Descriptive paired weighted contrast. No greater than the service-deadline miss fraction.
+      - name: Recovery time
+        unit: seconds
+        definition: Time after infrastructure restoration until outstanding events reconcile and ten consecutive probes meet the shared deadline; right-censored at the common observation horizon.
+      - name: Duplicate logical effects
+        unit: count
+        definition: Additional effects per eligible event identifier.
+      - name: External bytes
+        unit: bytes
+        definition: Total bytes transmitted across the local trust boundary.
+    analysis:
+      methods:
+      - T04 recommends a fixed two-sided 95% Hoeffding interval for the primary weighted mean of independent scenario pairs, subject to approval; stratified percentile bootstrap is a descriptive sensitivity analysis, resampling pairs within strata with fixed pi_h. Do not select the method after observing outcomes. Hoeffding half-width sqrt(2 log(2/alpha) sum_s w_s^2); equal pair weights only under proportional allocation. Independence must be established at the unit level, not assumed for repeated scenarios. Report statistical superiority (upper bound below zero) separately from practical superiority (upper bound below minus the prespecified positive SESOI), both subject to common contract gates; approve threshold and rule before protocol freeze.
+      - 'Proposed pilot: 20 independent development pairs. T04 planning: 32 synthetic configurations, 300 replicates and 199 bootstrap draws, seed 20261212, analysis/precision.py and analysis/precision.csv. For proportional allocation and absolute half-width 0.03, Hoeffding requires at least 8198 independent pairs; recommend 8200 for illustrative weights 0.25/0.75. This is a conditional precision design, not an approved sample size or a power guarantee. Illustrative SESOI 0.02 not approved; weights, feasibility, actual n and H2 allocation remain unset. No architecture benchmark.'
+      - H2 uses Bonferroni-adjusted intervals across held-out fault families; confirmatory interpretation requires H1 success. Retain the proposed 8200 primary + 8200 held-out + 20 development pairs conditional on prospective feasibility and approval. For illustrative SESOI 0.02, practical superiority requires observed contrast below -0.049995445 at n=8200; no power guarantee. Assess time, resources and contract on authorized development pairs before freeze; no outcome-driven reduction.
+      - Report right censoring and restricted mean recovery time over 300 s from the common restoration reference, censor later recovery at 300 s even if reconciliation is observed longer; no complete-case deletion.
+      - Retain architecture-caused failures; adjudicate shared harness failures blinded to comparison and perform worst-case sensitivity analysis.
+      - Apply common field-level disclosure and logical correctness gates before claiming superiority. Wrong payloads, unknown identifiers, repeated commits, silent loss of admitted events and prohibited disclosure violate the contract. Independently observed admissions must have a verifiable effect or a durable auditable pending or explicitly failed disposition at the horizon; completion claimed without a matching effect violates the contract. Accounted unresolved events remain outcome losses but do not alone violate accounting. Incomplete independent observation is a shared harness failure. Deadline misses and explicit capacity rejection alone are measured outcomes. Both arms use identical input traces, inference, permitted features and total resource budgets, durable buffering, retry and deduplication. No-fault equivalence and allowed feature sufficiency are required.
+      validation: Synthetic fault injection, cold restarts, event replay, independent reference oracle validating the common gateway effect sink and virtual timestamps against hand-calculated fixtures (including inclusive deadline, late reconciliation, rejection, wrong-only effect, wrong then correct, unknown identifier, duplication, silent loss versus accounted pending or failed events, incomplete observation and restart), disjoint development and evaluation seeds, and offline egress audit; no physical intervention. Protocol parameters and activation gates detailed in main.tex.
+  description: |
+    # MSC-AAL-P01 — Prywatna i odporna na awarie architektura AAL z Google Home APIs, Matter i lokalnym AI
+
+    **Program:** `arc-ai` · **obszar:** `edge-ai-iot-architecture` · **rodzaj:** `IDEA` · **etap źródłowy:** `SOURCE_PLANNED_ARTICLE`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Prywatna i odporna na awarie architektura AAL z Google Home APIs, Matter i lokalnym AI.
+
+    - **Proponowany wynik główny:** odsetek kwalifikujących się wygenerowanych zdarzeń bez poprawnego efektu logicznego zatwierdzonego we wspólnym lokalnym rejestrze efektów do terminu t_i + tau_k (włącznie z granicą), z odrzuceniami w mianowniku. Proponowany termin jednej syntetycznej klasy: 1 s, nie kliniczny próg. Wynik wtórny: odsetek bez poprawnego efektu do wspólnego końca rekoncyliacji, 300 s po późniejszym z końca generacji i przywrócenia infrastruktury. Wszystkie terminy usług muszą mieścić się w tym horyzoncie. Estymand: ważona docelowymi prawdopodobieństwami warstw średnia sparowanych różnic local-first minus cloud-first.
+    - **Zakres i odrębność:** nowość samej odporności, trwałości i deduplikacji nie jest deklarowana. Zaakceptowany przez właściciela kierunek: wkład porównawczy AAL przy wspólnym kontrakcie funkcjonalnym i ograniczeniach ujawniania danych, bez deklaracji pierwszeństwa.
+    - **Metodologia:** syntetyczne sparowane scenariusze awarii, niezależny orakl, wspólne budżety zasobów, identyczna funkcja inferencji i dozwolone pola, trwałe bufory, retry i deduplikacja w obu ramionach, niezależny, niefiltrowany zapis wszystkich faktycznie zatwierdzonych efektów, także błędnych, nieznanych i powtórzonych; dopiero orakl ocenia poprawność. Cicha utrata oznacza brak efektu i trwałego, audytowalnego rozliczenia przyjęcia lub deklarację ukończenia bez efektu. Błędne, nieznane i powtórzone efekty, cicha utrata i niedozwolone ujawnienie naruszają kontrakt. Jawnie rozliczone zdarzenia oczekujące lub nieudane bez efektu pozostają stratami, lecz nie naruszają same przez się kontraktu rozliczalności. Niepełna obserwacja to awaria stanowiska testowego. T04 rekomenduje stały przedział Hoeffdinga jako główny oraz stratyfikowany bootstrap par jako analizę wrażliwości, bez wyboru metody po obejrzeniu wyników. Przy proporcjonalnej alokacji i półszerokości 0,03 potrzeba co najmniej 8198 niezależnych par (propozycja 8200); wagi, SESOI, wykonalność i liczebność pozostają do zatwierdzenia. [Kod planistyczny](analysis/precision.py) i [wyniki symulacji](analysis/precision.csv) nie są benchmarkiem architektur. Analiza cenzorowanego czasu odzyskania pozostaje bez zmian. Szczegóły i warunki aktywacji: [study.yaml](article.yaml) i [main.tex](main.tex). Protokół niezamrożony, brak wyników benchmarku.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Ponowny audyt T05 (2026-12-13)
+
+    Zachowano warunkowo 8200 par głównych, 8200 H2 i 20 deweloperskich. Dla h=0,029995445 i ilustracyjnego SESOI=0,02 praktyczna przewaga wymaga kontrastu poniżej −0,049995445. Python potwierdził n_min=8198; nie jest to gwarancja mocy. Przed zamrożeniem po odrębnej zgodzie zmierzyć koszt i wykonalność na 20 parach; nie obniżać n po wynikach. Analizę ograniczonego czasu odzyskania cenzorować po 300 s od wspólnej referencji przywrócenia, niezależnie od dłuższego horyzontu rekoncyliacji. Brak zgody na uruchomienie pilotażu i benchmarku, protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-carehome`** (`APP-ARC-09`): rola `PRIMARY`, decyzja `MVP`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: '# Candidate concept only; not preregistered. All parameters are prospective.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-AAL-P01: Odporność Edge AI
+
+    Wersja 0.1.19, 2026-12-12. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. article.yaml (roadmap.plan) jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć odrębność od offline-first i uzgodnić niezintegrowaną rewizję metodologiczną z protokołem; sprawdzić [PR #16](https://github.com/MatPomGit/arc-ai/pull/16). | brak | GO |
+    | T02 | Uzgodnić definicję utraty zdarzeń i wspólny kontrakt architektur; zatwierdzony protokół. | T01 GO | PASS (PR) |
+    | T03 | Przygotować orakl efektów i adapter awarii; test odrzucenia, duplikacji i restartu. | T02 | PASS (PR) |
+    | T04 | Zweryfikować precyzję przy zerowej wariancji i niezależności scenariuszy; raport symulacji. | T03 | PASS (PR) |
+    | T05 | Wykonać sparowane przebiegi awarii i zachować nieudane realizacje; manifest. | T04 GO i wymagane zgody | PARTIAL |
+    | T06 | Zweryfikować wnioskowanie przy naruszeniach kontraktu i cenzorowaniu odzyskania; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Dowód częściowy T01: PR #16 scalony (11a3a91627e1c6b24c4da5b2eb193655aca1b202); aktualizacja estymandu w PR #81. Scabbard (doi:10.14778/3489496.3489515) i PGVal (doi:10.14778/3712221.3712227) ograniczają deklarację nowości; zaktualizowano manuskrypt i opis badania. Właściciel 2026-12-12 zaakceptował wkład porównawczy i wynik główny; GO dla T02, bez aktywacji.
+
+    E6: T05 PARTIAL, przygotowanie ACCEPT, [raport](analysis/T05-preparation.md), [recenzja](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659821848), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49025765072), SHA 03433a874fdca67cece651330bbca5781d1193cd. 15/15 testów, E5-T05-01 zamknięta; benchmark NOT_RUN.
+
+    E6: T05 przygotowanie końcowe ACCEPT, [plan](analysis/T05-plan.md), [E5.6](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7660019282), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49026917390), SHA 7e06660dae07ab8087ac24821ff88aebc33ac546. 23/23 testów, E5-T05-02 zamknięta. T05 PARTIAL, benchmark NOT_RUN.
+
+    Następne: odbiór T05, zatwierdzenie wykonalności i GO; 8200+8200+20 par warunkowo, bez uruchomienia. Audyt 2026-12-13: [decyzja i kontrola](analysis/T05-plan.md).
+
+    E6: T04 PASS (PR), [kod](analysis/precision.py), [CSV](analysis/precision.csv), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659526957), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49023568920), SHA d05faea4559889e191750a10ea35867f0c64970f. 9600 replikacji, 7/7 testów, 32/32 kontroli CSV. Rekomendacja 8200 par warunkowa, nie GO do badań.
+
+    E6: T03 PASS (PR), [kod](analysis/aal_p01.py), [testy](../../tests/test_aal_p01.py), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659351730), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49022664293), SHA 6a01f089159dfecff2a45df17c06df4ddaa49841. 22/22 testów, 324/324 kombinacji; E5-T03-01 zamknięta. Bez merge.
+
+    ### T01: rozstrzygnięcie częściowe na podstawie literatury (2026-12-08)
+
+    Zakres: ukierunkowany przegląd uzupełniający (nie systematyczny), zapytania „smart home edge cloud fault tolerance network outage benchmark”, „ambient assisted living edge fog computing fault tolerance privacy” oraz „offline-first synchronization local reasoning”. Porównanie z protokołem w rewizji [7439f0c](https://github.com/MatPomGit/arc-ai/commit/7439f0c42b74b65a697ce66976b703cc54ed4de3). Nie powtarzano sprawdzeń Scabbard i PGVal.
+
+    | Źródło i poziom dostępu | Bezpośrednie pokrycie problemu | Pozostała różnica względem proponowanego protokołu |
+    | --- | --- | --- |
+    | [Herrera i in. (2026), Future Internet, 18, 180](https://doi.org/10.3390/fi18040180), pełny tekst, sekcje 4 i 5 | Lokalne reguły, CRDT, odroczona synchronizacja, eksperymenty przy utracie łączności; przypadki logistyki i ochrony zdrowia. | Samo lokalne wnioskowanie i rekoncyliacja są znane. Potencjalną różnicą jest wspólna semantyka efektów zdarzeń AAL i audyt dozwolonych pól w obu ramionach. |
+    | [Nguyen-Van, Le-Anh i Le-Trung (2026), Discover Internet of Things, 6, 297](https://doi.org/10.1007/s43926-026-00578-2), pełny tekst, sekcje 4.6.7–4.6.8, publikacja 5 grudnia 2026 | Kontrolowane rozłączenie chmury, lokalna inferencja YOLO, trwały outbox, utrata potwierdzeń, restart, przepełnienie bufora, utrata i duplikacja rekordów oraz czas opróżniania kolejki; także ablacje. | Bezpośrednio podważa nowość odporności i pomiaru rekoncyliacji. Potencjalna różnica: porównanie dwóch trwałych architektur z tym samym f i budżetem przy jawnej bramce ujawnienia danych i niezależnym oraklu efektów. |
+    | [Real-Time Distributed Architecture for Remote Acoustic Elderly Monitoring in Residential-Scale Ambient Assisted Living Scenarios (2018), Sensors, 18, 2492](https://doi.org/10.3390/s18082492), pełny tekst, sekcja 6 | Lokalna detekcja zdarzeń AAL, ograniczenie eksportu surowych danych akustycznych i analiza awarii warstw sieci. | AAL oraz prywatność nie stanowią samodzielnej nowości; pozostaje sprawdzić, czy równoważny kontrakt i sparowane porównanie mają wartość niezależną od zastosowania. |
+    | [Ali i in., From AI Silos to Coordinated Intelligence](https://doi.org/10.1002/nem.70063), abstrakt wydawcy, online 23 listopada 2026, rocznik 2027 | Symulacja ns-3 porównująca koordynację lokalną i chmurową, ciągłość działania bez Internetu, odzyskanie po awarii wielu węzłów i restart kontrolera. | Istotne ryzyko nakładania się; pełna równoważność protokołu UNAVAILABLE (odczyt abstraktu). |
+
+    **Historyczne rozstrzygnięcie metodologiczne.** Kontrprzykład analityczny: przy dostatecznych buforach i poprawnej rekoncyliacji przed wspólnym terminem M_local = M_cloud = 0, choć lokalne efekty mogą wystąpić podczas przerwy, a zdalne po niej. Poprzedni estymand nie mierzył ciągłości usług. Nie osłabiać komparatora ani dobierać scenariuszy według kontrastu.
+
+    **Historyczna rekomendacja T01 (2026-12-08): HOLD.** Nakładanie się literatury; równoważność kontraktu nierozstrzygnięta, pełny tekst Ali i in. niedostępny. Wówczas oczekiwano decyzji właściciela.
+
+
+    ### T01: rekomendacja po zmianie kryterium wkładu (2026-12-12)
+
+    Polityka AGENTS.md z 10 grudnia dopuszcza wkład porównawczy lub replikacyjny. Rekomendacja: **GO warunkowe dla opracowania protokołu T02**, nie dla aktywacji badań. Samo pokrycie z literaturą nie uzasadnia HOLD. Wkład: porównanie przy równoważnym kontrakcie efektów i ujawniania danych, bez deklaracji pierwszeństwa. Ponowny odczyt abstraktu Ali i in. (doi:10.1002/nem.70063) potwierdza porównanie ciągłości usług z architekturą chmurową w ns-3; pełny tekst UNAVAILABLE. Równoważność pozostaje nierozstrzygnięta.
+
+    **Propozycja do akceptacji:** w T02 przyjąć niedotrzymanie terminu usługi AAL jako wynik główny, zachowując obecną miarę rekoncyliacji jako wtórną. Niech c_ai oznacza czas pierwszego poprawnego efektu według orakla (nieskończoność przy braku), t_i czas generacji zdarzenia, tau_k wspólny względny termin klasy usługi, R koniec rekoncyliacji. Przy t_i + tau_k <= R i wspólnym zbiorze N zdarzeń:
+
+    - L_service = count(c_ai > t_i + tau_k)/N;
+    - L_reconciliation = count(c_ai > R)/N;
+    - L_service - L_reconciliation = odsetek poprawnych efektów po terminie usługi, lecz do R. Stąd 0 <= L_reconciliation <= L_service <= 1.
+
+    Obie miary obejmują odrzucenia bez poprawnego efektu; zachować parowanie i wagi warstw. Przykład analityczny (nie symulacja): zdarzenie w chwili 0, przerwa 60 s, termin 1 s, lokalny efekt po 0,1 s, zdalny po 60,1 s, R = 360 s. Kontrast local minus cloud wynosi -1 dla usługi, 0 dla rekoncyliacji. Naruszenia ujawnienia, błędne i podwójne efekty pozostają odrębnymi naruszeniami kontraktu. Terminy uzasadnić semantyką usługi przed zamrożeniem, nie obserwowanym kontrastem. Właściciel zaakceptował propozycję 2026-12-12 (T01 GO). T02: rewizja protokołu w [PR #87](https://github.com/MatPomGit/arc-ai/pull/87); termin 1 s jest inżynierski, nie kliniczny. E6: T02 PASS (PR), [E5.6 ACCEPT](https://github.com/MatPomGit/arc-ai/pull/87#issuecomment-7659167161), [CI PASS](https://github.com/MatPomGit/arc-ai/actions/runs/49021505192), SHA 001db36c6186af5d725b8dcd3bc1e69087fa6cb9. E5-P01-01 zamknięta. Bez merge i aktywacji; deferred, protokół niezamrożony.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; sparowane awarie, nieudane realizacje, cenzorowanie odzyskania; twierdzenia ograniczone do zweryfikowanego systemu. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-AAL-P01
+
+    1. IEEE Internet of Things Journal
+    2. Expert Systems with Applications
+    3. Sensors
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AAL-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AAL-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

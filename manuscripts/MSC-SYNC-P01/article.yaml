@@ -1,0 +1,169 @@
+schema_version: 1
+metadata:
+  id: MSC-SYNC-P01
+  title: Smartphone–EEG Clock Drift and Time-Dependent Self-Regulation Metrics
+  area: temporal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-SYNC-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-SYNC-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-SYNC-P01: Smartphone–EEG Clock Drift and Time-Dependent Self-Regulation Metrics
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  How much does device-clock drift bias recovery-time outcomes?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Use logged synchronization anchors and Monte Carlo drift injection; compare naive timestamps, affine alignment and robust piecewise alignment.
+
+  **Wynik główny:** Absolute timestamp error and its propagated bias in recovery-time estimates.
+
+  **Bramka samodzielności:** DEFER: this is one representation of a shared synchronization idea; no independent paper without a distinct estimator and benchmark.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-SYNC-P01
+    study_type: simulation
+    research_question: How much does affine clock offset and drift bias a synthetic cross-clock recovery-duration metric, and does calibration reduce this error?
+    hypotheses:
+    - id: H1
+      statement: Affine anchor-based calibration reduces mean absolute synthetic recovery-duration error relative to constant-offset correction under the prespecified nonzero-drift conditions.
+      status: proposed
+    - id: H2
+      statement: Report jitter, anchor loss and extrapolation sensitivity; no clinical effect.
+      status: proposed
+    design:
+      type: prospective paired synthetic benchmark; conditional feasibility
+      unit_of_analysis: independent synthetic session trace
+      population: synthetic smartphone/EEG clock traces with known reference event times
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired absolute recovery-duration error difference
+        unit: seconds
+        definition: Affine calibrated minus constant-offset correction, mean absolute error of a predefined recovery duration per independent session versus reference truth.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Timestamp MAE, signed duration bias, missing anchors, extrapolation error
+    analysis:
+      methods:
+      - 'Use an affine clock model t_device = a + b t_reference as the minimal correction, compared with uncorrected and constant-offset alignment. Fit a,b using prespecified independent synchronization anchors only; at least two distinct valid anchors are required. Separate common reference time, acquisition timestamp and arrival delay; do not identify clock drift from arrival timestamps alone when latency varies. Define recovery duration by a fixed synthetic reference event onset and threshold crossing, not by an inferred clinical outcome. Within one affine clock the offset cancels in a duration but the scale error remains; across clocks neither cancellation is guaranteed. Python fixture: offset 2 s, drift 100 ppm and duration 60 s yield 6 ms same-clock duration bias; inverse affine correction recovered the true duration to numerical tolerance. This is a mathematical check, not EEG evidence. Test offset, drift, jitter and anchor loss independently in held-out seeds; use robust fitting
+        or piecewise alignment only if development diagnostics justify them. Report paired independent-session errors and uncertainty conditional on simulated generator; no human recordings or clinical claims. Distinguish from SYNC-P02 camera acquisition latency and SYNC-P03 decision age; retain deferred status until contribution and feasibility are accepted.'
+      validation: Disjoint development and evaluation traces; paired contrasts and frozen manifest; no human acquisition or physical actuation.
+  description: |
+    # MSC-SYNC-P01 — Dryf zegarów smartfonu i EEG a dokładność czasowych miar samoregulacji
+
+    **Program:** `arc-ai` · **obszar:** `multimodal-temporal-alignment` · **rodzaj:** `IDEA` · **etap źródłowy:** `DEFER`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Dryf zegarów smartfonu i EEG a dokładność czasowych miar samoregulacji.
+
+    - **Proponowany wynik główny:** Wybrano korektę afiniczną zegara wobec stałego offsetu, główny wynik: bezwzględny błąd syntetycznego czasu recovery. Offset znika w różnicy tego samego zegara, ale dryf pozostaje. Python potwierdził 6 ms błędu przy 100 ppm i 60 s oraz poprawność korekty afinicznej. Brak danych EEG i pomiarów człowieka.
+    - **Zakres i odrębność:** Zadania regulacyjne dziecka, synchronizacja smartfon–EEG; odrębnie od mobilnej okulografii i ROS 2.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-SYNC-P04`, `MSC-SYNC-P02`, `MSC-SYNC-P03`.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Wybrano korektę afiniczną zegara wobec stałego offsetu, główny wynik: bezwzględny błąd syntetycznego czasu recovery. Offset znika w różnicy tego samego zegara, ale dryf pozostaje. Python potwierdził 6 ms błędu przy 100 ppm i 60 s oraz poprawność korekty afinicznej. Brak danych EEG i pomiarów człowieka. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-00`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-regulation-mobile`** (`APP-ARC-02`): rola `SIGNAL_SOURCE`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `SIGNAL_SOURCE`, decyzja `DEVICE_RIGHTS`; status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-regulation-mobile`, `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sig`**: status `RENAMED_PARTIAL_CORE`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-SYNC-P01 — Dryf zegarów smartfonu i EEG a dokładność czasowych miar samoregulacji
+
+    Status planu: PROPOSED; nie zmienia statusu naukowego. Źródło: [study.md](article.yaml). article.yaml (roadmap.plan) jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | T01 | Audyt nowości, wykonalności i pokrewnych prac dla MSC-SYNC-P01 | Macierz źródeł, luka, decyzja GO/NO-GO | brak | PARTIAL |
+    | T02 | Porównać modele offsetu i dryfu zegara; wygenerować replay ze znanym dryfem i zmierzyć błąd metryk regulacji względem referencji. | Zapisany estymand, komparator, jednostka analizy, miara główna i plan niepewności | T01 GO | BLOCKED |
+    | T03 | Zweryfikować dostępność narzędzi, danych, licencji i wymaganych zgód z protokołu; przygotować minimalny reprodukowalny pipeline | Manifest wersji, test syntetyczny lub uzasadnienie braku potrzeby | T02 | BLOCKED |
+    | T04 | Pilotaż lub symulacja kontrastu T02, ocena wykonalności i precyzji | Raport z kryteriami GO/NO-GO, bez traktowania symulacji jako danych empirycznych | T03 | BLOCKED |
+    | T05 | Wykonać zatwierdzony protokół z kontrolą jakości | Manifest danych i log wykonania albo jawna blokada | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Analiza główna, niepewność i wrażliwość dla kontrastu T02 | Odtwarzalny skrypt Python, wyniki i ograniczenia | T05 | BLOCKED |
+    | T07 | Redakcja i audyt manuskryptu | Zgodność twierdzeń z dowodami, kompilacja, decyzja właściciela | T06 | BLOCKED |
+
+    Następne zadanie: T01 (najpierw sprawdzić istniejące dowody i aktualne Issues). Wszystkie stany początkowe są niezweryfikowane; nie oznaczają cofnięcia wcześniejszego postępu. Publikacja i pomiary wymagają odrębnych zgód.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 1c022c4b8eeddb7a94528d7368b767e3c99ca094. Wybrano korektę afiniczną zegara wobec stałego offsetu, główny wynik: bezwzględny błąd syntetycznego czasu recovery. Offset znika w różnicy tego samego zegara, ale dryf pozostaje. Python potwierdził 6 ms błędu przy 100 ppm i 60 s oraz poprawność korekty afinicznej. Brak danych EEG i pomiarów człowieka. Punkt odniesienia: Lamport (1978), logical versus physical ordering, https://doi.org/10.1145/359545.359563. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja referencji i literatura; T02 dopiero po GO.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; odtwarzalne porównanie map zegarów oraz wpływu na estymowane metryki, symulacja nie jest danymi sprzętowymi. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-SYNC-P01
+
+    1. IEEE Internet of Things Journal
+    2. Information Fusion
+    3. Journal of Systems Architecture
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-SYNC-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-SYNC-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

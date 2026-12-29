@@ -1,0 +1,340 @@
+schema_version: 1
+metadata:
+  id: MSC-AFFECT-P01
+  title: Sparse-Channel EEG Affect Representation Under Cross-Dataset and Montage Shift
+  area: eeg-ml
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AFFECT-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AFFECT-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AFFECT-P01: Sparse-Channel EEG Affect Representation Under Cross-Dataset and Montage Shift
+
+  **Status badań:** szkic manuskryptu (draft). **Wyniki empiryczne:** brak potwierdzonej analizy.
+
+  Pytanie badawcze: Does a low-channel model remain calibrated on held-out people and across corpora when reference montage and acquisition domains change?
+
+  Własny [manuskrypt LaTeX](main.tex) określa metodę, hipotezy, porównania, wyniki planowane i ograniczenia. [Plan badań](article.yaml) zawiera sprawdzalny kontrakt. [Historyczny plan](source_plan.md) zachowano z oryginalnego repozytorium w wersji 0ff5f1531f03. [Metadane pochodzenia](provenance.json) wskazują dokładny blob Git oraz licencję źródła.
+
+  Zgoda na wykorzystanie danych, walidacja eksperymentów i decyzja o zgłoszeniu publikacji wymagają odrębnych dowodów. Nie należy utożsamiać syntetycznych testów oprogramowania z wynikami badawczymi.
+
+  ## Pełny roboczy manuskrypt
+
+  Plik [main.tex](main.tex) kompiluje cztery merytoryczne sekcje ([introduction](sections/introduction.tex), [methods](sections/methods.tex), [results](sections/results.tex), [discussion](sections/discussion.tex)) oraz [bibliografię](references.bib). Rozwinięte źródła przeniesiono z historycznego szkicu IEEE, zachowując ich treść naukową i cytowania. Zmieniono tylko warstwę składu na standardową klasę `article`, aby umożliwić niezależną kompilację bez wymuszania docelowego czasopisma. Wszystkie historyczne pliki pozostają niezmienione w [original/](original/); wskazany wynik `Pending` nie jest wynikiem badania.
+
+  ## Implementacja badań i kontrola odtwarzalności
+
+  [Pinned research code and QA](../../research/affective/README.md) contains the source evaluation methods, synthetic-only regression tests and documented limitations of the experimental pipeline. The code is kept byte-for-byte from the historical source; use the [manifest](../../research/affective/source_manifest.json) for exact Git blob provenance. This does not establish authorisation to analyse raw EEG or an empirical hardware benchmark.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AFFECT-P01
+    study_type: methods
+    research_question: What is the paired full-minus-four-electrode CCC loss for held-out participants in eligible FACED data under a common sparse-accessible reference? Cross-corpus transfer is a conditional optional extension.
+    hypotheses:
+    - id: H1
+      statement: Estimate the paired full-minus-four-electrode CCC loss in the prespecified within-corpus lockbox. Full montage is expected to have equal or higher CCC; no sparse superiority or noninferiority claim without a separately frozen margin.
+      status: proposed
+    - id: H2
+      statement: Any improvement remains reproducible under independently held-out evaluation and explicit uncertainty estimates.
+      status: proposed
+    design:
+      type: prospective reproducible methodological comparison
+      unit_of_analysis: held-out participant with trial-level valence self-report
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Lin concordance correlation coefficient (CCC)
+        unit: unitless
+        definition: 'Participant-level CCC on trial-averaged continuous valence self-report for held-out participants; undefined for constant true ratings. Primary contrast: paired full minus prespecified four-electrode montage CCC, averaged over eligible held-out participants in FACED conditional on source eligibility and freeze. MSE retains participants with undefined CCC.'
+      secondary:
+      - name: Mean squared error (MSE)
+        unit: squared original valence-scale units
+        definition: Per-participant MSE on the original rating scale against a training-only mean-response baseline; report missingness and uncertainty.
+    analysis:
+      methods:
+      - Primary fixed participant-disjoint lockbox; tune only development subjects; paired participant bootstrap conditional on fitted models. LOSO descriptive sensitivity, not independent training replications. FACED and four prespecified channels with a common sparse-accessible reference conditional on eligibility; otherwise not estimable. No second corpus required for the primary within-corpus contrast; cross-corpus transfer requires a second independently qualified corpus.
+      - Baseline and ablation comparison
+      - Uncertainty intervals and negative controls
+      validation: Require independent validation, source rights and no participant leakage.
+  description: |
+    # MSC-AFFECT-P01 — Odporność niskokanałowych reprezentacji EEG na zmianę montażu i zbioru
+
+    **Program:** `arc-ai` · **obszar:** `eeg-representation` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `DRAFT`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Odporność niskokanałowych reprezentacji EEG na zmianę montażu i zbioru.
+
+    - **Proponowany wynik główny:** CCC Lina między predykcją a ciągłą oceną samoopisową walencji, liczony na poziomie pozostawionego poza treningiem uczestnika i jego prób. Roboczy kontrast: sparowany spadek CCC po redukcji elektrod względem pełnego montażu, przy identycznych próbach i kwalifikowalności. Dla stałych ocen walencji CCC raportuje się jako niezdefiniowany. Drugorzędowo MSE względem średniej treningowej. Decyzje nie są jeszcze zamrożone.
+    - **Zakres i odrębność:** proponowany wkład dotyczy identyfikowalności efektu redukcji kanałów przy zmianie montażu, referencji i domeny. Sama klasyfikacja emocji z EEG lub adaptacja domenowa nie stanowi nowości. Konieczny przegląd porównawczy względem aktualnych prac oraz replikacja baseline.
+    - **Metodologia:** ocena niezależna od uczestnika (niezależny lockbox uczestników i wewnętrzna walidacja grupowa; LOSO opisowo); pełny i z góry określony rzadki montaż; kontrola zgodności współrzędnych, referencji i semantyki ocen; modele średniej treningowej i ridge; permutacje etykiet wyłącznie w treningu oraz baseline bodźcowy. Oddzielne scenariusze nowych bodźców i nowych korpusów. Wnioskowanie populacyjne dopiero po wyborze metody uwzględniającej zależność nakładających się zbiorów treningowych.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Decyzja metodologiczna (2026-12-13)
+
+    Zachowano dotychczasowe CCC, ridge, rozłączne osoby i warunkową zgodność montażu. Wybrano niezależny podział grupowy: development z wewnętrzną walidacją grupową i jednokrotny lockbox uczestników dla wnioskowania warunkowego względem zamrożonego modelu. LOSO pozostaje opisową analizą wrażliwości, nie niezależnymi replikami treningu. Pierwszy cel: FACED (tylko po kwalifikacji), cztery udokumentowane elektrody wybrane bez wyników testowych; jeśli cztery nie są kompatybilne, nie wybierać zamiennika na podstawie skuteczności. CCC undefined dla stałego celu pozostaje bez zmian. Brak kwalifikacji danych oznacza NOT_ESTIMABLE.
+
+    ## Decyzja zakresowa (2026-12-14)
+
+    Główny benchmark wyłącznie w jednym korpusie FACED, warunkowo po kwalifikacji. Transfer między korpusami jest opcjonalnym rozszerzeniem wymagającym drugiego kwalifikowanego korpusu; nie warunkuje oszacowania kontrastu wewnątrzkorpusowego. Jeżeli nie będzie możliwy, tytuł i wnioski wersji finalnej należy zawęzić do kontrastu pełny minus czterokanałowy, bez deklaracji generalizacji między korpusami. GAMEEMO v3 wyłączone z planowanej analizy po publikacji v4 ograniczającej zakres udostępnionych danych; v4 nie zastępuje FACED. Zachować wspólną, dostępną dla rzadkiego montażu referencję; nie zatwierdzono żadnej konfiguracji elektrod. Szczegóły: [audyt M0](results/P01-audit.md). Protokół nadal niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-01`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-eeg-neurolyze`** (`APP-ARC-03`): rola `SIGNAL_SOURCE`, decyzja `DEVICE_RIGHTS`; status repozytorium `ALTERNATE_EXISTING_APP`, istniejący odpowiednik `eeg-neurolyze`.
+
+    ## Biblioteki
+
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sig`**: status `RENAMED_PARTIAL_CORE`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-eeg-neurolyze`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Kanoniczny projekt prowadzi ARC AI. [Zachowany plan źródłowy P01](source_plan.md) stanowi zapis dawnego programu ARC Affective; odnośniki w tym pliku mają charakter historyczny. [Archiwum dokumentacji](../../archive/arc-affective/README.md) zawiera mapę migracji.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: '# Proposed study; no preregistration or results.'
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AFFECT-P01
+
+    Plan kanoniczny, 2026-12-01. [Protokół](article.yaml), [manuskrypt](main.tex). Niniejsza roadmapa jest jedynym rejestrem kolejności, statusów i dowodów M0–M6. Issues służą wyłącznie konkretnym usterkom, blokadom lub wspólnym zależnościom. Status początkowy: NOT_VERIFIED (brak potwierdzenia pełnego odbioru, nie cofa wcześniejszego postępu). Przed pracą sprawdzić aktualne dowody i wymagane zgody. Nowe raporty w results/, kod analityczny w analysis/, oprogramowanie współdzielone u właściciela. Wymagania naukowe pozostają bez zmian. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap M0–M6; aktualizować checklistę, status i odnośnik do dowodu na exact SHA w tym samym PR.
+
+    ## Zakres i bramki
+
+    **Publication track P01.** [Preserved original plan](source_plan.md). [Archived programme methods](../../archive/arc-affective/source/docs/methodology.md).
+
+    ### Scope & dataset/instrumentation gate
+    Verify actual access and rights for DEAP, DREAMER and AMIGOS; evaluate grouped LOSO, channel sparseness and corpus shift; never imply Muse-equivalent electrode positions.
+
+    ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
+    - [ ] JRA-1: Audit licences/electrode montage and affect targets
+    - [ ] JRA-2: Implement sparse EEG pipelines with reference/quality metadata
+    - [ ] JRA-3: Freeze held-out splits and compare baseline/transfer
+    - [ ] JRA-4: Reproduce with independent review and write IEEE-style paper
+
+    ### Acceptance / G0–G4 publication gates
+    Group-safe within-corpus full vs sparse baseline, calibration and participant-level CI; cross-corpus transfer only if a second corpus qualifies; honest limitations.
+
+    **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+
+    ## M0
+
+    Status: NOT_VERIFIED (częściowe dowody M0, 2026-12-14). [Macierz literatury](results/P01-evidence.md), [audyt danych i montażu](results/P01-audit.md), commit dowodowy `75e3d3f0a95c4b6b68f7e41a71c1d86cf866d38f`. Przegląd ukierunkowany, nie systematyczny; FACED warunkowy, brak kwalifikacji danych i referencji. Checklisty pozostają otwarte. Weryfikacja czterech najbliższych pełnych tekstów, licencji, semantyki walencji i referencji akwizycji FACED oraz warunku wspólnej referencji: commit dowodowy `eb4800c85f35f664d804f1b2c9bce7045153ca33`. Nadal brak S2/S3, operatora po konwersji i potwierdzenia dostępu do danych. Dalsza ekstrakcja 5 pozycji i decyzja o jednym warunkowym korpusie FACED, odroczenie cross-corpus, wyłączenie GAMEEMO v3: commit dowodowy `935f47e0cf160ab2f6bf2067ca312f49d99da375`. Pozostałe trzy pełne teksty oraz autorytatywna mapa/referencja i kwalifikacja dostępu FACED wymagają nowych dowodów. Nie powtarzać odczytów bez nowego wejścia. M1 i badania empiryczne odroczone; rozliczyć wykonany zakres PR niezależnie od odbioru M0. Ujednolicenie pytania w manuskrypcie: `8da0f0de2af0848712b40c063fe483b0c12a1997`.
+
+    ### Paper milestone P01-M0 · Feasibility, novelty and evidence audit
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** participant-disjoint within-corpus low-channel EEG comparison; cross-corpus transfer only with a second qualified corpus. **Prospective local participants:** public data only, N=0.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Determine novel comparison of sparse-channel EEG, reference montage and cross-corpus domain shift.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Build systematic 2022–2026 evidence matrix with DOI, data splits, electrode locations and transfer method
+    - [ ] Check actual DEAP/DREAMER/AMIGOS access terms, label scales, references, usable signal channels
+    - [ ] Compare low-channel topologies against the physical Muse AF7/AF8/TP9/TP10 montage without claiming equivalence
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `results/P01-evidence.md` and `results/P01-audit.md`. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    The primary corpus has documented rights and channel provenance, and the comparison has documented scientific value; any additional corpus must independently qualify before cross-corpus inference.
+
+    ### Dependencies
+    Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M1
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    ### Paper milestone P01-M1 · Pre-registered experimental protocol
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** participant-disjoint within-corpus low-channel EEG comparison; cross-corpus transfer only with a second qualified corpus. **Prospective local participants:** public data only, N=0.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Freeze hypothesis and compatibility protocol for corpus, person and channel shift.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Define primary endpoint: participant-level CCC for continuous valence; MSE secondary; classification metrics only for a separately justified alternative target
+    - [ ] Specify participant-disjoint lockbox and grouped inner validation; LOSO descriptive; optional held-out corpus only where targets are harmonizable
+    - [ ] Fix channel configurations, participant identifiers, metadata, exclusion rules, negative shuffled-label control
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    `study.md` and versioned non-sensitive split specifications. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    No subject/session/window leakage; labels and montages are meaningfully comparable or scope narrowed.
+
+    ### Dependencies
+    Previous publication gate P01-M0 (tracked in this roadmap). Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M2
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    ### Paper milestone P01-M2 · Dataset, instrument and quality-assurance pipeline
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** participant-disjoint within-corpus low-channel EEG comparison; cross-corpus transfer only with a second qualified corpus. **Prospective local participants:** public data only, N=0.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Implement EEG corpus loaders and auditable preprocessing.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] Add legal local data manifests and checksums; never commit raw EEG
+    - [ ] Implement artifact filtering, resampling and referencing with within-train normalization only
+    - [ ] Map actual electrode positions/references, log excluded electrodes and QC by participant/session
+    - [ ] Write deterministic synthetic/fixture tests including an intentionally mismatched montage
+    - [ ] Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence
+
+    ### Deliverable
+    src/ and tests/ EEG loaders, configs/P01 preprocessing metadata. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Known corpus and sensor differences are not silently interpolated into equivalent channels.
+
+    ### Dependencies
+    Previous publication gate P01-M1 (tracked in this roadmap). Common prerequisites: Data licence and montage audit [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19); evaluation harness [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20).
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ### Consolidation after issue creation
+    - [ ] EEG corpus adapter details: preserve checksum, train-only normalization, and per-electrode montage QA; no false equivalence to Muse hardware.
+
+    Canonical M2 stage; subsequent milestones refer to M2.
+
+    ## M3
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P01-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) audit.
+
+    ### Work units
+    - [ ] Train majority/regularized linear spectral baselines and compact neural model using grouped subject splits
+    - [ ] Compare full-channel vs realistic sparse-channel configurations without false electrode equivalence
+    - [ ] Log group-clustered confidence intervals, calibration, seeds, corpus/subject leakage checks
+    - [ ] Commit scripts, fixed splits/seeds and test logs in a reviewable PR
+
+    **Deliverables:** `results/P01-baselines.md`, `configs/` and reproducible evaluation code; keep large/personal/licensed data outside Git.
+
+    **Acceptance / gate:** Baseline tables include held-out participant results, error bars and correct units; include held-out corpus results only if the optional second corpus qualifies. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
+
+    ## M4
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P01-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+
+    ### Reviewable JRA sub-units
+    - [ ] Implement channel-mask and domain generalization formulation with explicit references
+    - [ ] Train with train-only channel selection/calibration and source-domain validation
+    - [ ] Benchmark inference cost against sparse/full-channel reference models
+    - [ ] Add deterministic unit/fault tests and implementation documentation; link PR and comparison to M3
+
+    **Deliverables:** method implementation in `src/` or `apps/`, `results/P01-method.md`, versioned configs and minimal synthetic test cases.
+
+    **Acceptance:** New method has documented algorithmic delta and comparable split/provenance. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
+
+    ## M5
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P01-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)/[Issue 19](https://github.com/MatPomGit/arc-ai/issues/19)/[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) as applicable.
+
+    ### Validation sub-units (independently verifiable JRA)
+    - [ ] Perform descriptive LOSO sensitivity analysis; optional truly held-out corpus testing only for qualified harmonizable labels
+    - [ ] Ablate mask/channel-count/reference and dataset normalization; include label-shuffle controls
+    - [ ] Compute subject-clustered confidence intervals and identify failed transfers and confounding factors
+    - [ ] Document frozen protocol deviations and verify test set was not used for iterative model choices
+    - [ ] Publish only safe aggregated tables/figures and reproducible test commands; cite exact code SHA
+
+    **Deliverables:** `results/P01-results.md` including statistical unit, confidence intervals, uncertainty, negative controls, ablations, counterexamples and literature comparison.
+
+    **Go/no-go:** No unqualified transfer claim; submit only with measured robust gains or defensible negative study. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
+
+    ## M6
+
+    Status: NOT_VERIFIED. Dowód odbioru: do ustalenia na podstawie rzeczywistych artefaktów.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P01-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
+
+    ### Deliverables (JRA units)
+    - [ ] Complete IEEE-style IMRaD manuscript with channel/reference transfer diagrams and clear electrode geometry limitations
+    - [ ] Include dataset rights, held-out participant splits (corpus splits if qualified), baseline/ablation and subject-clustered uncertainty
+    - [ ] Freeze reproducibility manifest/code/figure generation, journal-fit/novelty check and submission checklist
+    - [ ] Freeze final main manuscript, sources/bibliography, tables/figures with axes and units, funding/data/AI-use disclosure as required
+    - [ ] Re-run code and tests independently from instructions; record exact version and protocol deviations
+    - [ ] Verify author contributions, target journal requirements and ethics/data governance; record submission DOI/ID **only if actually submitted**
+
+    **Location:** `main.tex` (or manuscript source directory), `results/P01-reproducibility.md`, `results/P01-evidence.md`.
+
+    **Acceptance:** No unsupported generalization to Muse montage or unexplained dataset shift. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+    ## Audyt metodologiczny M0/M1 (2026-12-13, PARTIAL)
+
+    Baza 6aab329637b434071901177c39d11097e32f0da6. Zachowano dotychczasowe CCC, ridge, rozłączne osoby i warunkową zgodność montażu. Wybrano niezależny podział grupowy: development z wewnętrzną walidacją grupową i jednokrotny lockbox uczestników dla wnioskowania warunkowego względem zamrożonego modelu. LOSO pozostaje opisową analizą wrażliwości, nie niezależnymi replikami treningu. Pierwszy cel: FACED (tylko po kwalifikacji), cztery udokumentowane elektrody wybrane bez wyników testowych; jeśli cztery nie są kompatybilne, nie wybierać zamiennika na podstawie skuteczności. CCC undefined dla stałego celu pozostaje bez zmian. Brak kwalifikacji danych oznacza NOT_ESTIMABLE. Nie zmieniono istniejących dowodów, statusów etapów, historycznych źródeł ani zamrożenia. Następne: M0, kwalifikacja danych/sprzętu i odbiór decyzji; M1 po spełnieniu zależności.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    M6 obejmuje wybór czasopisma i odbiór kompletnego pakietu po G0–G4; nie powtarzać tych prac.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Autor zatwierdza dokładną wersję i dokonuje faktycznego zgłoszenia; zapisać potwierdzenie redakcji, datę, ID, czasopismo i wersję. | M6 i G0–G4, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: draft
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Potencjalne czasopisma dla MSC-AFFECT-P01
+
+    1. IEEE Transactions on Affective Computing
+    2. Biomedical Signal Processing and Control
+    3. Computers in Biology and Medicine
+
+    Dobór jest wstępny, bez potwierdzenia aktualnych limitów, zakresu tematycznego, opłat ani zaproszenia redakcyjnego. Przed zgłoszeniem potrzebna jest kontrola nowości, praw do danych i polityki czasopisma.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AFFECT-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AFFECT-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

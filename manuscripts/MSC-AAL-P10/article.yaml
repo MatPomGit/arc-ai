@@ -1,0 +1,206 @@
+schema_version: 1
+metadata:
+  id: MSC-AAL-P10
+  title: Identifiability-Aware Minimal Sensor Sets for Reliable ADL Monitoring
+  area: aal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AAL-P10/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AAL-P10/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AAL-P10: Identifiability-Aware Minimal Sensor Sets for Reliable ADL Monitoring
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  What minimum sensor configuration retains pre-specified activity identifiability after any single sensor failure?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Compute distinguishing event traces across admissible activity sequences; compare greedy, random and optimization-based sensor subsets.
+
+  **Wynik główny:** Minimal sensor count at fixed sensitivity and false-alarm constraints, plus unidentifiable-state proportion.
+
+  **Bramka samodzielności:** NEW_CROSS_PROGRAM_IDEA_HOLD: feature selection without identifiability analysis is not a distinct contribution.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AAL-P10
+    study_type: methods
+    research_question: What minimum subset of sensors guarantees class separation after one known sensor erasure in a finite admissible trace space?
+    hypotheses:
+    - id: H1
+      statement: 'Analytical proposition, not a statistical hypothesis: two distinguishing sensors per cross-label pair are necessary and sufficient for separation with zero or one known erasure in the finite deterministic trace model. Descriptively compare greedy multicover with the exact minimum count, without a directional superiority claim.'
+      status: proposed
+    - id: H2
+      statement: 'Prospective evaluation objective, not a directional hypothesis: assess held-out layout robustness only after eligibility and protocol freeze.'
+      status: proposed
+    design:
+      type: prospective methods benchmark; conditional feasibility
+      unit_of_analysis: independent finite trace-layout instance
+      population: prespecified deterministic ADL trace classes and known single-sensor erasures
+      sample_size: null
+    outcomes:
+      primary:
+        name: Minimum feasible sensor count
+        unit: sensor count
+        definition: Smallest subset with at least two distinguishing sensors for every cross-label trace pair; report infeasible instances explicitly. Empirical sensitivity/false-alert constraints require a separate eligible-data validation.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Infeasible-instance fraction, greedy optimality gap versus exhaustive reference, unidentifiable trace classes. Redundancy cost m2-m1 (sensors) only for r=2-feasible instances, where mr is the exact minimum at threshold r. Separately report number feasible at r=1 but infeasible at r=2 and fraction among r=1-feasible instances (undefined if denominator zero). No finite cost for infeasible instances.
+    analysis:
+      methods:
+      - Exhaustive enumeration on small instances establishes the exact reference optimum; compare greedy multicover, and use an exact larger solver only if needed. No neural network is needed for the finite-trace criterion. Known erasure differs from undetected corruption; do not extend the guarantee to incomplete trace spaces. Validate withheld layouts or legal labeled traces only after T01 GO and T02 freeze. With r=1 use no erasure; with r=2 include no erasure and any single known erasure. A zero-difference cross-label pair already collides without erasure; if no cross-label pairs exist the empty subset is optimal at both thresholds. Any pair with fewer than r full-set distinguishing sensors certifies infeasibility. Observations must use deterministic per-channel features and common windows defined without ground-truth label or erased-channel information at inference; silence is distinct from known erasure. CASAS eligibility remains conditional.
+      validation: Independent finite analytical fixtures and disjoint development/test layouts; no human acquisition.
+  description: |
+    # MSC-AAL-P10 — Obserwowalność czynności ADL przy minimalnym zestawie czujników i ich awariach
+
+    **Program:** `arc-ai` · **obszar:** `adl-observability-sensor-placement` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Obserwowalność czynności ADL przy minimalnym zestawie czujników i ich awariach.
+
+    - **Proponowany wynik główny:** Minimalna liczba sensorów spełniająca warunek dwóch sensorów rozróżniających każdą parę śladów różnych klas w skończonym deterministycznym modelu znanej pojedynczej erasure. Niewykonalność raportowana osobno; empiryczna czułość i fałszywe alarmy tylko w odrębnej kwalifikowanej walidacji.
+    - **Zakres i odrębność:** Dobór infrastruktury, nie klasyfikacja anomalii ani przypisanie osób.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-AAL-P03`, `MSC-AAL-P05`, `MSC-AAL-P11`.
+
+    ## Warunkowa wykonalność T01
+
+    Dla skończonych śladów deterministycznych bez awarii lub po znanej pojedynczej erasure wymagane są co najmniej dwa sensory odróżniające każdą parę śladów różnych klas. Minimalizacja jest wariantem multicover; nie stanowi sama w sobie nowości. Preferowane: wyczerpujący orakl małych instancji oraz algorytm zachłanny, bez modelu neuronowego. Dowód, przykład kontrolny i źródła w main.tex oraz ROADMAP.md. Ocena T01 (14.12.2026): rekomendacja warunkowego GO dla odrębnej pracy metodologicznej na skończonych instancjach, bez aktywacji badań. Walidacja zewnętrzna pozostaje warunkowa; metadane CASAS v1 (DOI 10.5281/zenodo.16343844) wskazują licencję CC BY 4.0, 49 gospodarstw i oryginalne identyfikatory sensorów, ale nie potwierdzają kwalifikacji śladów ani zgód. Nie pobierano danych. Twierdzenie H1 ma charakter analityczny, nie jest hipotezą statystyczną; H2 jest celem przyszłej ewaluacji. Wtórnie: koszt redundancji m2−m1 w sensorach tylko przy wykonalności r=2; osobno liczba i odsetek przypadków wykonalnych przy r=1, lecz niewykonalnych przy r=2 (mianownik: wykonalne r=1). Szczegółowe definicje i przypadki brzegowe w study.yaml. Protokół niezamrożony. Szczegóły oceny w ROADMAP.md i main.tex.
+
+    ## Stanowisko badawcze
+
+    **`ST-06`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-AAL-P10: Minimalny zestaw sensorów
+
+    Wersja 0.1.9, 2026-12-23. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). article.yaml (roadmap.plan): kanoniczne zadania, statusy i dowody; Issues: usterki, blokady i zależności.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć odrębność od P03/P11 i zwykłego feature selection. | brak | GO_CONDITIONAL |
+    | T02 | Uzgodnić warunki identyfikowalności po awarii; protokół. | T01 GO | PARTIAL |
+    | T03 | Przygotować klasy równoważności obserwacji i małe instancje kontrolne; testy. | T02 | BLOCKED |
+    | T04 | Sprawdzić kontrprzykłady nierozróżnialności i wykonalność optymalizacji; raport. | T03 | BLOCKED |
+    | T05 | Zweryfikować konfiguracje na rozłącznych układach i awariach; manifest. | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Udokumentować granice optimum i przypadki niewykonalne; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Następne zadanie: odbiór T02 po integracji T01. Odbiór: dowód i exact SHA. Aktywacja IDEA/HOLD wymaga odrębnej zgody właściciela.
+
+    ## T01: częściowy audyt identyfikowalności (2026-12-13)
+
+    Baza: [exact SHA 6f3c4b2ba278e3f288a481fee9af01f47e1cf26f](https://github.com/MatPomGit/arc-ai/tree/6f3c4b2ba278e3f288a481fee9af01f47e1cf26f). Porównano estymandy P03, P10 i P11. P03 dotyczy skuteczności detekcji anomalii przy danej infrastrukturze; P10 dotyczy minimalizacji liczby sensorów z warunkiem rozróżnialności klas aktywności, niezależnym od klasyfikatora; P11 dotyczy tożsamości mieszkańca. Dobór sensorów jest już przedmiotem badań [Cook i Holder](https://pmc.ncbi.nlm.nih.gov/articles/PMC3134372/), a problem minimalnego zbioru testów jest klasyczny ([On Minimizing a Set of Tests](https://doi.org/10.1137/0906067)). Nie deklarować nowości samej optymalizacji ani odporności na braki; potencjalny wkład to zastosowanie formalnego warunku rozróżnialności po awarii do konkretnych śladów ADL i analiza niewykonalności. Przegląd ukierunkowany, nie systematyczny.
+
+    Dla skończonych deterministycznych śladów, znanej awarii typu erasure i każdej pary śladów różnych klas minimalny zestaw musi zawierać co najmniej dwa sensory rozróżniające tę parę. Jest to konieczne i wystarczające dla jednoznaczności po dowolnym pojedynczym usunięciu sensora. Przyjęty kierunek: wyczerpujące przeszukiwanie małych instancji jako orakl, prosty zachłanny multicover jako komparator; MILP dopiero jeśli rozmiar wymaga. Nie stosować głębokiego uczenia do dowodzenia identyfikowalności. Warunek nie obejmuje niewykrytego błędnego pomiaru ani niepełnej przestrzeni dopuszczalnych śladów.
+
+    Kontrola Python (itertools): sygnatury 000, 011, 101, 110; 6 par, 8 podzbiorów. Warunek dwóch różnic i jawne usunięcie każdego sensora oraz brak awarii: zgodność 8/8; jedyne rozwiązanie: 3 sensory. Kontrola matematyczna, nie benchmark ani dowód generalizacji. Para z mniej niż dwiema różnicami w pełnym zestawie certyfikuje niewykonalność. Dane, licencje i pełny przegląd niezweryfikowane. Historyczny stan T01 PARTIAL, bez GO i aktywacji.
+
+    E4.0 (PR #89, E3-89-01): ujednolicono hipotezy, znaną pojedynczą erasure i minimalną wykonalną liczbę sensorów w main.tex oraz study.md z istniejącym study.yaml. Dowód i kontrola konstrukcyjna zachowane; T01 PARTIAL, brak aktywacji.
+
+    ## T01: rozstrzygnięcie odrębności i wykonalności (2026-12-14)
+
+    Baza: [92ac0687fb837130c5a729d1232c115d4d6f265f](https://github.com/MatPomGit/arc-ai/tree/92ac0687fb837130c5a729d1232c115d4d6f265f). PR #89 scalony; #90 zastąpiony przez #89. Porównano aktualne study.yaml P03, P10 i P11. P03: różnica czułości zdarzeniowej przy porównywalnym obciążeniu fałszywymi alarmami; P11: odsetek błędnych alertów imiennych przy porównywalnym pokryciu; P10: minimalna liczba sensorów spełniających formalną separację klas ADL po znanej erasure. Odrębne estymandy i jednostki analizy; brak potrzeby modelu klasyfikacyjnego w P10.
+
+    Uzupełniono ukierunkowany przegląd: [Cook i Holder, 2011](https://doi.org/10.1002/widm.20) (dobór sensorów ADL), [Sela Perelman i in., 2016](https://doi.org/10.1016/j.automatica.2016.06.005) (minimum test cover w lokalizacji usterek), [Junnila i Laihonen, 2020](https://doi.org/10.1016/j.aam.2019.101938) (identifying codes i awarie sensorów), [Using Graphs to Perform Effective Sensor-Based Human Activity Recognition in Smart Homes, 2024](https://doi.org/10.3390/s24123944) (F1 przy brakujących kanałach). Wkład: ograniczone zastosowanie i ocena multicover na klasach ADL, koszt redundancji względem separacji bez awarii oraz jawne przypadki niewykonalne; nie nowy algorytm, nie nowość odporności. Przegląd ukierunkowany, nie systematyczny, bez twierdzenia o pierwszeństwie. Warunek jednej różnicy dla braku awarii oraz dwóch dla znanej pojedynczej erasure wynika bezpośrednio z istniejącego dowodu; nie uruchamiano benchmarku.
+
+    Kandydat: [CASAS raw v1, 23.07.2025](https://doi.org/10.5281/zenodo.16343844), 49 gospodarstw, PIR/kontaktrony, ID i regiony, CC BY 4.0; rawdata.zip MD5 4ec752e9a6390bda88d533672899c7c7 (deklaracja wydawcy). Bez pobierania. Przed użyciem sprawdzić etykiety, epizody, klasy, kanały, niezależność układów, prywatność, podstawę przetwarzania i magazyn (#21). Brak zdarzenia nie oznacza awarii; separacja próby nie dowodzi kompletności przestrzeni śladów.
+
+    Rekomendacja metodologiczna: warunkowe GO dla syntetycznej, skończonej ścieżki metodologicznej po odbiorze T01; bez aktywacji, zamrożenia protokołu, zmiany statusu concept/deferred i bez zgody na benchmark. T01 pozostaje PARTIAL do weryfikacji exact HEAD; T02 do odrębnego odbioru. Issues #20/#21 pozostają otwarte. Pełny audit-live i kwalifikacja danych: UNAVAILABLE/NOT_RUN odpowiednio; brak nowych kosztów.
+
+    E4.0 ([PR #96](https://github.com/MatPomGit/arc-ai/pull/96), E3-96-01–03; baza `cb5d2ceec6b67514f92d5de802e769590f0337d2`): siedem rekordów bibliografii, APA/biber, korekty metadanych i cytowań; koszt redundancji, utrata wykonalności, przypadki brzegowe i okna bez przecieku etykiet. Estymand zachowany, T01 PARTIAL; odbiór wymagał kompilacji i CI.
+
+    E4.0 (E5-96-01, PR #96): [log CI](https://github.com/MatPomGit/arc-ai/actions/runs/49339315715/job/151829845011), SHA `2b18eb05a1da5e5e648c91e36aeffe4559e05b63`: dodano texlive-latex-extra, texlive-bibtex-extra i biber; korekta składu, bez zmian merytorycznych ani osłabienia CI.
+
+
+    ## T01: odbiór warunkowy (2026-12-23)
+
+    Baza odbioru: [exact HEAD d06fff21acc2cf2ac5791a7230d26b54a30652d2](https://github.com/MatPomGit/arc-ai/tree/d06fff21acc2cf2ac5791a7230d26b54a30652d2); ARC research contract na main: success. [PR #89](https://github.com/MatPomGit/arc-ai/pull/89) i [PR #96](https://github.com/MatPomGit/arc-ai/pull/96) scalone. Odrębność estymandu i ograniczony wkład metodologiczny zaakceptowane warunkowo dla skończonej ścieżki syntetycznej. GO nie stanowi zgody na aktywację badań. Kwalifikacja CASAS NOT_RUN, audit-live UNAVAILABLE, #20/#21 otwarte. Odbiór zapisu wymaga CI właściwego PR; lokalne walidatory NOT_RUN.
+
+    ## T02: projekt protokołu (niezamrożony)
+
+    Jednostka analizy: instancja skończonej przestrzeni śladów i konfiguracji sensorów. Zachować definicje i estymand study.yaml. Orakl: dokładna enumeracja; komparator: zachłanny multicover. Separacja bez awarii i po znanej pojedynczej erasure oceniana oddzielnie. Niewykonalność raportować odrębnie od kosztu redundancji; zachować przypadki brzegowe z T01. Projekt wymaga odbioru przed T03. Nie uruchomiono benchmarku, nie pobrano danych, nie zamrożono protokołu. Status concept/deferred bez zmian.
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; kontrprzykłady nierozróżnialności, niezależne układy i awarie, granice optimum. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-AAL-P10
+
+    1. IEEE Internet of Things Journal
+    2. Expert Systems with Applications
+    3. Sensors
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AAL-P10
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AAL-P10). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.1.3 (2026-12-14)
+
+  PR #96, T01/E4: bibliografia APA 7, koszt redundancji, przypadki brzegowe identyfikowalności i spójność planu. Bez zmian głównego estymandu, wyników empirycznych i statusu badań. Kompilacja: do weryfikacji na finalnym HEAD.
+
+  ## 0.1.4 (2026-12-14)
+
+  PR #96, E5-96-01: dostosowano zależności środowiska CI do APA/Biber bez zmiany bramek. Uporządkowano akapity literaturowe i ustawiono niewielki margines elastyczności składu. Kompilacja nowego HEAD do potwierdzenia. Bez zmian wyników, estymandu i statusu badań.

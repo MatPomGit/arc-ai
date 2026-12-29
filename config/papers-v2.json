@@ -17,7 +17,7 @@
         "path": "manuscripts/MSC-AAL-P01/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AAL-P01/study.yaml",
+      "study_plan": "manuscripts/MSC-AAL-P01/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -42,7 +42,7 @@
         "path": "manuscripts/MSC-AAL-P03/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AAL-P03/study.yaml",
+      "study_plan": "manuscripts/MSC-AAL-P03/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -67,7 +67,7 @@
         "path": "manuscripts/MSC-AAL-P04/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AAL-P04/study.yaml",
+      "study_plan": "manuscripts/MSC-AAL-P04/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -92,7 +92,7 @@
         "path": "manuscripts/MSC-AAL-P05/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AAL-P05/study.yaml",
+      "study_plan": "manuscripts/MSC-AAL-P05/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -117,7 +117,7 @@
         "path": "manuscripts/MSC-AAL-P09/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AAL-P09/study.yaml",
+      "study_plan": "manuscripts/MSC-AAL-P09/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -142,7 +142,7 @@
         "path": "manuscripts/MSC-AAL-P10/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AAL-P10/study.yaml",
+      "study_plan": "manuscripts/MSC-AAL-P10/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -167,7 +167,7 @@
         "path": "manuscripts/MSC-AAL-P11/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AAL-P11/study.yaml",
+      "study_plan": "manuscripts/MSC-AAL-P11/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -192,7 +192,7 @@
         "path": "manuscripts/MSC-AFFECT-P01/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AFFECT-P01/study.yaml",
+      "study_plan": "manuscripts/MSC-AFFECT-P01/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -217,7 +217,7 @@
         "path": "manuscripts/MSC-AFFECT-P02/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AFFECT-P02/study.yaml",
+      "study_plan": "manuscripts/MSC-AFFECT-P02/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -242,7 +242,7 @@
         "path": "manuscripts/MSC-AFFECT-P03/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AFFECT-P03/study.yaml",
+      "study_plan": "manuscripts/MSC-AFFECT-P03/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -267,7 +267,7 @@
         "path": "manuscripts/MSC-AFFECT-P04/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AFFECT-P04/study.yaml",
+      "study_plan": "manuscripts/MSC-AFFECT-P04/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -292,7 +292,7 @@
         "path": "manuscripts/MSC-AFFECT-P06/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AFFECT-P06/study.yaml",
+      "study_plan": "manuscripts/MSC-AFFECT-P06/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -317,7 +317,7 @@
         "path": "manuscripts/MSC-AFFECT-P08/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AFFECT-P08/study.yaml",
+      "study_plan": "manuscripts/MSC-AFFECT-P08/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -342,7 +342,7 @@
         "path": "manuscripts/MSC-AGENT-P01/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AGENT-P01/study.yaml",
+      "study_plan": "manuscripts/MSC-AGENT-P01/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -367,7 +367,7 @@
         "path": "manuscripts/MSC-AGN-P02/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AGN-P02/study.yaml",
+      "study_plan": "manuscripts/MSC-AGN-P02/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -392,7 +392,7 @@
         "path": "manuscripts/MSC-APH-P01/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-APH-P01/study.yaml",
+      "study_plan": "manuscripts/MSC-APH-P01/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -417,7 +417,7 @@
         "path": "manuscripts/MSC-AR-P19/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AR-P19/study.yaml",
+      "study_plan": "manuscripts/MSC-AR-P19/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -442,7 +442,7 @@
         "path": "manuscripts/MSC-AR-P20/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-AR-P20/study.yaml",
+      "study_plan": "manuscripts/MSC-AR-P20/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -467,7 +467,7 @@
         "path": "manuscripts/MSC-POLICY-P01/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-POLICY-P01/study.yaml",
+      "study_plan": "manuscripts/MSC-POLICY-P01/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -492,7 +492,7 @@
         "path": "manuscripts/MSC-POLICY-P02/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-POLICY-P02/study.yaml",
+      "study_plan": "manuscripts/MSC-POLICY-P02/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -517,7 +517,7 @@
         "path": "manuscripts/MSC-SYNC-P01/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-SYNC-P01/study.yaml",
+      "study_plan": "manuscripts/MSC-SYNC-P01/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -542,7 +542,7 @@
         "path": "manuscripts/MSC-SYNC-P02/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-SYNC-P02/study.yaml",
+      "study_plan": "manuscripts/MSC-SYNC-P02/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -567,7 +567,7 @@
         "path": "manuscripts/MSC-SYNC-P03/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-SYNC-P03/study.yaml",
+      "study_plan": "manuscripts/MSC-SYNC-P03/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,
@@ -592,7 +592,7 @@
         "path": "manuscripts/MSC-ZAH-P06/main.tex",
         "format": "latex"
       },
-      "study_plan": "manuscripts/MSC-ZAH-P06/study.yaml",
+      "study_plan": "manuscripts/MSC-ZAH-P06/article.yaml",
       "public_listing": false,
       "public_summary": null,
       "doi": null,

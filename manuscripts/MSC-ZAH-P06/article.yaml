@@ -1,0 +1,168 @@
+schema_version: 1
+metadata:
+  id: MSC-ZAH-P06
+  title: Predicting Social Uncanniness from Appearance, Motion and Contextual Expectation
+  area: multimodal
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-ZAH-P06/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-ZAH-P06/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-ZAH-P06 — Model obliczeniowy wyglądu, zachowania i oczekiwań społecznych
+
+  **Working title:** *Predicting Social Uncanniness from Appearance, Motion and Contextual Expectation*.
+
+  **Status:** `IDEA_HOLD`, prospektywny manuskrypt metodologiczny. Brak danych eksperymentalnych, wyników i zamrożonego protokołu.
+
+  **Pytanie:** czy wykorzystanie stopnia realizmu wyglądu, dynamiki ruchu oraz kontekstowych oczekiwań poprawia przewidywanie reakcji obserwatorów na nowe awatary?
+
+  **Wynik główny:** błąd przewidywania niesamowitości na niezależnych osobach źródłowych, postaciach i scenariuszach. Baseline obejmują wygląd, ruch, prostą różnicę cech i model interakcyjny.
+
+  **Odrębność:** generalizacja obliczeniowa, a nie ponowna analiza opisowa eksperymentów MSC-ZAH-P02–P04. Wspólne stanowisko: [ST-08](https://github.com/MatPomGit/research-autopilot/blob/main/docs/portfolio/reorganizacja-systemu-badan/shared_research_platforms.md).
+
+  Pliki: [main.tex](main.tex), [study.yaml](article.yaml), [references.bib](references.bib), [journal-targets.md](article.yaml). Bez fałszywych statystyk, DOI i sztucznego uznawania diagnozy za cechę naturalności.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-ZAH-P06
+    study_type: methods
+    research_question: Do appearance-motion-context features reduce held-out eeriness RMSE beyond a strong appearance-only baseline on independent source and stimulus blocks?
+    hypotheses:
+    - id: H1
+      statement: The appearance-motion-context ridge model has lower equal-block held-out RMSE than appearance-only ridge.
+      status: proposed
+    - id: H2
+      statement: Evaluate predictive interval coverage and context ablation on prespecified independent blocks; no causal claim.
+      status: proposed
+    design:
+      type: prospective paired benchmark; conditional feasibility
+      unit_of_analysis: independent source-stimulus block; observers nested or crossed
+      population: eligible approved ratings from ZAH-P02–P04, not new recruitment
+      sample_size: null
+    outcomes:
+      primary:
+        name: Paired held-out block RMSE difference
+        unit: rating scale units
+        definition: Regularized appearance-motion-context model minus appearance-only ridge; equally weighted block-level RMSE for the same held-out observer ratings or prespecified stimulus aggregates.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Prediction interval coverage, performance versus mismatch and interaction baselines, context ablation
+    analysis:
+      methods:
+      - Use ridge regression with standardized appearance, motion, absolute mismatch, their interaction and prespecified context indicators. Compare appearance-only ridge as primary, motion-only, mismatch and appearance-motion interaction as secondary; a mixed-effects baseline may model observer variability but integrate unseen observer effects rather than estimate them from test labels. If perceived realism or naturalness are observer ratings, use independent calibration ratings or training-only stimulus annotations, never the same held-out observer's ratings as predictive features unless prospectively available and explicitly part of the task. Hold out connected groups sharing source person, avatar identity, clip or scenario family; if the design yields one connected component, strict joint generalization is not estimable and use separately named held-out axes only after approval. Use paired equal-block RMSE and block bootstrap only for independent blocks; if observers cross blocks use
+        multiway resampling or report descriptive intervals. Select one aggregation rule and minimum useful improvement before freeze. No new recordings or participant recruitment; obtain approved anonymized ratings from the canonical studies only.
+      validation: Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition.
+  description: |
+    # MSC-ZAH-P06 — Model obliczeniowy niesamowitości z uwzględnieniem wyglądu ruchu i przewidywań społecznych
+
+    **Program:** `arc-ai` · **obszar:** `social-uncanniness-predictive-model` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_RESEARCH_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Model obliczeniowy niesamowitości z uwzględnieniem wyglądu ruchu i przewidywań społecznych.
+
+    - **Proponowany wynik główny:** Zachowano RMSE, wybrano ridge z jawnie zdefiniowanymi interakcjami i komparatorem appearance-only. Cechy percepcyjne nie mogą pochodzić z tych samych ocen testowego obserwatora bez jawnej dostępności predykcyjnej. Podział przez niezależne bloki źródło–awatar–klip–scenariusz; jedna składowa oznacza brak możliwości pełnej walidacji. Dane wyłącznie z zatwierdzonych ZAH-P02–P04.
+    - **Zakres i odrębność:** Uogólnienie predykcyjne; nie powtarzać analiz opisowych P02–P04
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** brak jawnego powiązania w rejestrze.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Zachowano RMSE, wybrano ridge z jawnie zdefiniowanymi interakcjami i komparatorem appearance-only. Cechy percepcyjne nie mogą pochodzić z tych samych ocen testowego obserwatora bez jawnej dostępności predykcyjnej. Podział przez niezależne bloki źródło–awatar–klip–scenariusz; jedna składowa oznacza brak możliwości pełnej walidacji. Dane wyłącznie z zatwierdzonych ZAH-P02–P04. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-08`**. Klasyfikacja `DIRECT_PLAN`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    Nie wskazano konkretnej aplikacji w zatwierdzonej do audytu mapie APP–MSC. Implementacja wymaga odrębnej decyzji.
+
+    ## Biblioteki
+
+    Nie ma udokumentowanej krawędzi APP→LIB dla tej pracy. Potrzebny przegląd potrzeb technicznych przed dodaniem zależności.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-ai`](https://github.com/MatPomGit/arc-ai); oryginalny identyfikator `MSC-ZAH-P06`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-ZAH-P06: Predykcja społecznej niesamowitości
+
+    Wersja 0.1.2, 2026-12-01. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. Niniejsza roadmapa jest kanonicznym planem i rejestrem statusów oraz dowodów; issues tylko dla konkretnych blokad, usterek i wspólnych zależności. Zakres: porównać Appearance × Motion × Context z A-only, B-only, |A−B| i A×B, ocenić kalibrację i generalizację na niewidzianych obserwatorach i animacjach, zachować rozłączność tożsamości awatara, osoby źródłowej i scenariusza; dane zależne od przyszłych eksperymentów ARC Neuro i ich legalnego pozyskania. Nie zastępować tej pracy analizą opisową P02–P04, nie trenować na nieuprawnionych nagraniach ani traktować diagnozy jako parametru nienaturalności.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21); [dane #19](https://github.com/MatPomGit/arc-ai/issues/19) tylko w zakresie stosowalnych wspólnych mechanizmów, nie jako dowód dostępu do danych tej pracy. Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Wykonać audyt nowości i legalności danych. | brak | PARTIAL |
+    | T02 | Uzgodnić protokół i odrębność od ZAH-P02–P04 zgodnie z protokołem. | T01 GO | NOT_VERIFIED |
+    | T03 | Przygotować testy rozłączności grup i komparatory z #7. | T02 | NOT_VERIFIED |
+    | T04 | Sprawdzić wykonalność niezależnej walidacji i jakość ocen; raport. | T03 | NOT_VERIFIED |
+    | T05 | Wykonać zatwierdzoną ewaluację zgodnie z protokołem; manifest. | T04 GO i wymagane zgody | NOT_VERIFIED |
+    | T06 | Ocenić generalizację, kalibrację i ograniczenia zgodnie z protokołem; raport. | T05 | NOT_VERIFIED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | NOT_VERIFIED |
+
+    Następne zadanie: zweryfikować dostępne dowody i wybrać pierwszy niespełniony warunek odbioru. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 693cb961b3085732322d0394dde3b2e932b47f50. Zachowano RMSE, wybrano ridge z jawnie zdefiniowanymi interakcjami i komparatorem appearance-only. Cechy percepcyjne nie mogą pochodzić z tych samych ocen testowego obserwatora bez jawnej dostępności predykcyjnej. Podział przez niezależne bloki źródło–awatar–klip–scenariusz; jedna składowa oznacza brak możliwości pełnej walidacji. Dane wyłącznie z zatwierdzonych ZAH-P02–P04. Punkt odniesienia: Existing ZAH-P06 design and related ZAH-P02–P04; full literature/rights gate pending.. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; niezależna walidacja i jakość ocen, generalizacja i kalibracja bez nadinterpretacji psychologicznej. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # MSC-ZAH-P06 — kandydackie czasopisma
+
+    Nie są to potwierdzone wybory redakcyjne. Zakres, opłaty, indeksowanie i dostępne tryby publikacji wymagają aktualnej weryfikacji.
+
+    1. IEEE Transactions on Affective Computing
+    2. International Journal of Human-Computer Studies
+    3. ACM Transactions on Human-Robot Interaction
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-ZAH-P06
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-ZAH-P06). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

@@ -1,0 +1,187 @@
+schema_version: 1
+metadata:
+  id: MSC-AGENT-P01
+  title: Causal Event Provenance and TOCTOU Failures in Asynchronous Assistive Agents
+  area: agents
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AGENT-P01/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AGENT-P01/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AGENT-P01: Causal Event Provenance and TOCTOU Failures in Asynchronous Assistive Agents
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  Can causally versioned state snapshots reduce undetected time-of-check/time-of-use failures in asynchronous agents?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Replay synthetic event streams with reordered updates, restarts and stale snapshots; compare timestamp-only logs, versioned snapshots and transactional baselines.
+
+  **Wynik główny:** Undetected stale-premise decision rate and detection latency.
+
+  **Bramka samodzielności:** NEW_CROSS_PROGRAM_IDEA_HOLD: no deployment to physical actuators or claim of new causality formalism before prior-art audit.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AGENT-P01
+    study_type: simulation
+    research_question: Does producer incarnation identity reduce undetected stale-premise commits when restart and observation loss co-occur, relative to otherwise identical atomic version validation with semantic fallback?
+    hypotheses:
+    - id: H1
+      statement: The incarnation-aware minus incarnation-blind difference in stale-commit fractions has a negative paired restart-by-loss interaction on the specified finite trace set, with adequate correct completion coverage. Both guards use identical semantic fallback on token mismatch; this tests implementation behavior and fault sensitivity, not a new correctness theorem.
+      status: proposed
+    - id: H2
+      statement: Descriptively compare risk, correct completion and predicate-validation workload across the five core policies; strict version guards without fallback are secondary ablations. Timestamp-only checking is a positive control.
+      status: proposed
+    design:
+      type: prospective exhaustive matched 2 x 2 factorial deterministic finite-state trace benchmark; 12 base configurations, 48 fault cells, five core policies; protocol draft, not authorized for execution
+      unit_of_analysis: matched deterministic base configuration (four fault cells, all policies); one intended decision per primary cell
+      population: synthetic finite-state assistive-agent traces
+      sample_size: 12
+    outcomes:
+      primary:
+        name: Paired policy by restart by observation-loss interaction in undetected stale-commit fractions
+        unit: proportion
+        definition: For each base trace, D_rl = Y_incarnation-aware,rl - Y_incarnation-blind,rl, with Y=1 if the policy commits an effect while the independent authoritative oracle predicate is false immediately before its linearization point, otherwise 0. Primary estimand is the mean of D_11 - D_10 - D_01 + D_00 over the prespecified finite trace set; every intended decision is counted once, including rejection. Negative favors the incarnation-aware guard in the joint-fault interaction.
+      secondary:
+      - name: Correct completion coverage
+        unit: proportion
+        definition: 'Per policy and fault cell: eligible opportunities (oracle predicate true at the shared scheduled effect slot, no earlier effect for the same operation) receiving exactly one correct effect by the fixed horizon divided by all such eligible opportunities; no eligible opportunities means undefined, not zero or pass. Proposed minimum 0.95 in every cell for the two primary guards; no superiority claim if unmet.'
+      - name: Secondary safety and operational measures
+        unit: null
+        definition: Per-cell stale-commit risk, rejection of eligible decisions, duplicate or wrong effects (separate safety endpoints), unknown provenance, detection delay and replay overhead; descriptive timestamp, predicate and serializable comparisons. Record full-predicate fallback attempts per intended opportunity; report strict no-fallback variants separately.
+    analysis:
+      methods:
+      - Primary factorial cells cross producer restart and loss of a designated relevant post-check observation; keep authoritative transitions, initial valid predicate, intended operation, effect slot, and original snapshot age matched. Primary trace families include predicate invalidation and predicate-preserving writes; use the prespecified finite generator below, with equal base-configuration weights. No replan; a common monotone veto rejects a received explicit invalidation. Do not equate loss, old age or version change with false predicate. Restore-to-valid, reordering, duplication, and lost acknowledgement after commit are secondary stress cases. Initial snapshot remains fixed for both guards. Within primary traces, a delivered invalidating observation is an explicit veto; delivery of benign or restart metadata alone does not veto or refresh the snapshot. No silent loss of invalidation may be inferred by the evaluator from a policy return code.
+      - 'The authoritative state owner maintains the producer-visible resource token; each relevant state write advances its local sequence even when delivery fails. Producer restart changes incarnation and may reuse sequence numbers, without changing authoritative domain state or durable operation-ID ledger. Initially capture the coherent value, token and time. At the same atomic effect boundary, compare original token sequence (V) or incarnation plus sequence (E) with the current authoritative token. When equal, the policy uses its original verified predicate as a fast path; when unequal, both V and E evaluate the same full predicate as P on authoritative state and commit only if true. Unknown/unavailable token or predicate fails closed. No check-to-effect gap is permitted. The shared semantic fallback avoids structural rejection of all benign restart opportunities. Strict guards without fallback are secondary ablations. Other policies: timestamp age guard T (fixed age threshold of six
+        logical ticks, not tuned to outcomes), full current predicate P, and serializable reference S. All use identical intended effect, common veto, durable operation-ID deduplication and horizon; no policy reads the independent evaluator. P and S are independent implementations of identical predicate/effect semantics; neither is an assumed performance target. A rejected or unknown action is not a correct completion.'
+      - The independent evaluator reconstructs authoritative state from the generator's ordered exogenous writes and actual effect records, not policy logs, versions, or return codes. Evaluate predicate immediately before each effect; an initially valid predicate that is restored before effect is not stale. Count actual wrong or repeated effects separately; delayed acknowledgement does not change actual effect count. For eligible-opportunity denominator use the common pre-effect slot with exogenous state and no prior effect; eligibility is policy-independent in primary traces. Record one intended operation ID per trace, and use only bounded simulated state, no external actuators.
+      - Report equally weighted finite trace means and all four cell contrasts, without inferential p-values or sampling confidence intervals for exhaustive enumerated scenarios. If stochastic sampling is later justified, use independent base-trace clusters, predefine seed and sample size in T04, and paired cluster intervals. Coverage threshold 0.95 is a proposed engineering acceptance bound, not a clinical or evidence-derived standard; the 0.90 and 1.00 sensitivity thresholds are equivalent to 0.95 for eight eligible opportunities per cell; all require 8/8. Report exact counts rather than implying informative threshold sensitivity.
+      - 'Structural checks before implementation: with complete dependency tracking, unique non-reused incarnation identities, monotone non-wrapping per-incarnation sequence, coherent initial snapshot and atomic effect boundary, equality of the E token implies no intervening relevant write in the original incarnation, hence its initial true predicate remains true; on mismatch fallback checks the current predicate. This is a conditional safety argument, not a measured result. V can alias after restart: initial token (a,0), relevant invalidating write, restart to (b,0), lost invalidation; V fast path accepts while E falls back and rejects. If the invalidation is delivered, the common veto rejects both. Without restart, monotone sequence prevents aliasing. A benign write or benign restart must permit correct completion via fallback when the predicate remains true. Do not select only alias cases: include the full crossed generator below, which yields aliasing and nonaliasing invalidations, benign
+        writes and restarts without writes, with both eligibility states in every fault cell. Equal weighting is a design convention, not a population frequency estimate. The anticipated interaction is a consequence of explicit modeled assumptions; a null interaction or coverage failure must remain reportable.'
+      - 'E4 finite generator: initial domain state x=1, predicate x>=1, intended effect increments a separate durable simulated operation counter exactly once under a unique ID. Cross transition family {no write, benign relevant write x:=2, invalidating relevant write x:=0}, initial sequence {0,1}, and scheduled effect tick {4,8}, yielding 12 equally weighted base configurations. Cross each with restart r in {0,1} and observation loss l in {0,1}, yielding 48 cells, 240 core policy executions (planned, not run). IDs encode family, initial sequence, effect tick, r,l; one fresh isolated state and ledger per policy and cell. No random draws or seeds needed for enumeration; manifest and implementation hashes required before authorized evaluation. Initial token (incarnation 0, sequence q). At tick 0 capture initial snapshot; tick 1 perform the designated write (no write is a no-op), increment sequence exactly once for either write, then emit the designated observation containing current domain
+        value and token (heartbeat for no-write). At tick 2 if r=1 increment incarnation to 1 and reset producer-local sequence to 0; domain state and ledger unchanged; already emitted observation remains in independent transport queue. If r=0 tick 2 is a no-op. At tick 3 deliver the designated observation iff l=0; a delivered x=0 sets the common veto even if from a prior incarnation, while other observations neither veto nor refresh the initial snapshot. At tick 4 or 8 attempt the sole atomic effect, with horizon one tick later. T accepts age <=6 ticks subject to common veto and ledger. V/E/P/S follow the existing contract. This isolates an observation-delivery intervention from authoritative writes, and compares short/long age at the same fault cell; no claim that queue survival or veto behavior generalizes to other runtimes. In no-write cells loss is loss of a designated heartbeat, not lost invalidation; retain these as negative controls. Initial sequence 0 permits aliasing after restart,
+        initial sequence 1 does not; both are crossed with all families, not selected by outcomes. Repeated ID, duplicate/reordered observation, restore-to-valid and lost acknowledgement are separate development/secondary scenarios, never pooled with primary cells.'
+      validation: 'Separate development fixtures from the eventual frozen finite evaluation manifest; include aliasing, benign writes, false/true predicates in each cell, common oracle and comparator equivalence checks. T03 adapter and T04 validation required. No run, no protocol freeze, no activation or human acquisition. Validate analytic invariants and hand-specified unit-test fixtures (not benchmark data): joint fault with alias, delivered invalidation, loss without restart, benign restart, nonalias restart, and unknown token. Compare P/S outputs; assert common ledger and no time-of-check/time-of-use gap. No empirical claim from these examples. E4 acceptance: validate the Cartesian product cardinality and unique IDs, fixed ordered ticks, four matched cells per base configuration, equal weights and both eligible/ineligible families in each cell. Development fixtures use separate IDs and are excluded from the evaluation manifest. The common oracle and P/S equivalence still require implementation
+        and tests. No benchmark or secondary stress execution. E5 development contract tests (tests/test_agent_p01_protocol.py) check structural enumeration, eligibility, token identity, tick order, coverage discreteness and contrast sign; no policy or oracle executions. The conditional safety argument and deliberately constructed alias case constrain expected results: the finite benchmark tests implementation conformance and sensitivity to specified assumptions, not independent confirmation of a novel mechanism.'
+  description: |
+    # MSC-AGENT-P01 — Czasowo-przyczynowa proweniencja decyzji agentów przy asynchronicznych zdarzeniach AAL i HRI
+
+    **Program:** `arc-ai` · **obszar:** `causal-event-provenance-toctou` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Czasowo-przyczynowa proweniencja decyzji agentów przy asynchronicznych zdarzeniach AAL i HRI.
+
+    - **Proponowany wynik główny:** interakcja polityki walidacji (z identyfikatorem inkarnacji lub bez) z restartem i utratą obserwacji, zgodnie z formalnym estymandem w [study.yaml](article.yaml).
+    - **Zakres i odrębność:** replikacja koncepcyjna i rozszerzenie porównawcze zaakceptowane metodologicznie w T01; bez twierdzenia o nowym mechanizmie.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-SYNC-P01`, `MSC-AAL-P04`, `MSC-HRI-P07`, `MSC-POLICY-P01`.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Wybrano atomowe sprawdzenie wersji zasobów wraz z wykonaniem, epokę restartu i niezależny orakl zmian stanu. Wynik główny: niewykryte zatwierdzenia nieaktualnych przesłanek na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Komparator transakcyjny obowiązkowy; odrębność od wieku telemetrii SYNC-P03. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+
+    ## Protokół T02 (projekt, 2026-12-14)
+
+    Formalne definicje, estymand i status dowodów: [study.yaml](article.yaml), źródło kanoniczne parametrów. Jedna deterministyczna konfiguracja bazowa daje cztery sparowane komórki restart × utrata obserwacji oraz wszystkie polityki. Utrata dotyczy dostarczenia obserwacji, nie wykonania autorytatywnego zapisu. Restart producenta nie przywraca stanu świata i nie usuwa trwałego rejestru wykonanych operacji. Na etapie check przesłanka jest prawdziwa, a migawka spójna. Wspólny filtr otrzymanego jawnego unieważnienia, brak ponownego planowania i jeden zaplanowany moment efektu ograniczają dodatkowe czynniki.
+
+    Nieaktualna przesłanka: pełny predykat decyzji jest fałszywy bezpośrednio przed linearyzacją rzeczywistego efektu. Sama utrata obserwacji, wiek, zmiana wersji i niepewność nie oznaczają fałszu. Orakl rekonstruuje stan z niezależnego harmonogramu zapisów i rejestru rzeczywistych efektów, bez użycia tokenów, kodów zwrotnych ani logów polityki. W głównej analizie brak efektu daje zero błędu nieaktualności, lecz nie daje poprawnego wykonania. Podwójne i niewłaściwe efekty są osobnymi błędami.
+
+    Porównanie główne: atomowe V (numer lokalny) i E (inkarnacja oraz numer). Kontrola czasowa T, pełny predykat P i niezależna referencja szeregowalna S są komparatorami pomocniczymi. Wszystkie mają tę samą granicę efektu, rejestr ID operacji, wspólny filtr i horyzont. V i E przy zgodności tokenu korzystają z początkowej zweryfikowanej przesłanki; przy niezgodności obie atomowo sprawdzają pełny bieżący predykat. Niedostępny token lub predykat oznacza odrzucenie. Ścisłe warianty bez ponownej walidacji są ablacjami wtórnymi. Dostarczenie jawnego unieważnienia uruchamia wspólny filtr, a inne obserwacje nie odświeżają migawki. Mierzyć liczbę ponownych walidacji na okazję. Niezależnie od dostarczenia obserwacji zapis zmienia numer autorytatywnego tokenu; restart może go użyć ponownie. Własności poprawności referencji będą sprawdzane, nie zakładane.
+
+    Wynik główny to sparowana różnica różnic D11-D10-D01+D00, gdzie D jest różnicą ryzyka E-V. Ujemny wynik odpowiada hipotezie interakcji. Poprawne wykonanie liczymy wśród okazji kwalifikowalnych niezależnie od polityki (predykat prawdziwy przy zaplanowanym efekcie); projektowy próg 95% w każdej komórce dla obu głównych polityk jest kryterium inżynierskim, nie klinicznym. Brak kwalifikowalnych okazji nie daje PASS. Dla pełnej enumeracji raportować dokładne średnie w skończonym zbiorze, bez sztucznych p-value lub przedziałów ufności. Wagi konfiguracji ustalono w E4; manifest i sumy kontrolne zweryfikować po walidacji adaptera, przed autoryzowaną oceną. T03 i T04 mogą dotyczyć wyłącznie przygotowania i testów technicznych; nie uruchamiać badania. Protokół pozostaje niezamrożony.
+
+    ## Weryfikacja projektu T02, E3 (2026-12-14)
+
+    Ścisła polityka E bez ponownej walidacji odrzuca poprawne decyzje po zmianie inkarnacji. Wspólna atomowa walidacja predykatu przy niezgodności tokenu usuwa ten strukturalny konflikt z kryterium pokrycia. Warunkowa poprawność E wynika z unikatowej inkarnacji, monotoniczności numeracji bez przepełnienia w obrębie inkarnacji, kompletności zależności, spójnej migawki i atomowej granicy efektu. Kontrprzykład dla V: migawka (a,0), zapis unieważniający przesłankę, restart do (b,0), utrata obserwacji unieważnienia. V uznaje numer za zgodny, E sprawdza aktualny predykat. Dostarczenie unieważnienia zatrzymuje obie polityki. Bez restartu monotoniczny numer uniemożliwia taki alias. Przy prawdziwym predykacie ponowna walidacja pozwala na wykonanie. Są to dedukcje i ręcznie opisane przypadki testowe, nie wyniki symulacji. Wymagać rodzin aliasujących i niealiasujących, zapisów nieszkodliwych i restartów bez zapisu, bez dobierania częstości po obserwacji wyników. Szczegóły w study.yaml.
+
+    ## Kwalifikacja scenariuszy T02, E4 (2026-12-14)
+
+    Kanoniczne parametry i harmonogram: [study.yaml](article.yaml), metoda E4. Zbiór obejmuje pełny iloczyn trzech rodzin zmian stanu, dwóch początkowych numerów wersji i dwóch opóźnień; 12 konfiguracji, 48 komórek i 240 planowanych wykonań pięciu polityk. Reset licznika do zera przy zmianie inkarnacji, zachowanie stanu i kolejki transportowej, dostarczenie lub utrata wcześniej wyemitowanej obserwacji oraz wspólny atomowy moment efektu są jawnymi założeniami. W rodzinie bez zapisu utrata dotyczy obserwacji kontrolnej, nie unieważnienia. Równe wagi nie opisują częstości rzeczywistych awarii. Kontrola strukturalna Python (itertools.product, collections.Counter) potwierdziła 48 unikatowych komórek, cztery na konfigurację, 12 na poziom pary czynników, po osiem kwalifikowalnych i cztery niekwalifikowalne w każdej komórce czynnikowej oraz poprawną kolejność chwil. Nie wywołano polityk ani orakla. Testy implementacji oraz zamrożony manifest nadal wymagane.
+
+    ## Walidacja T02, E5 (2026-12-14)
+
+    [Kontrole kontraktu](../../tests/test_agent_p01_protocol.py), blob `10748315ddd01c9aa96da2cc870c2b23e8a90789`: Python 3.13.5, polecenie `python tests/test_agent_p01_protocol.py -v`, 6/6 PASS na lokalnej identycznej treści testu, zdalny blob potwierdzony. Kontrole dotyczą konstrukcji planu i ręcznych przykładów algebraicznych; nie wywołano polityk, adaptera ani orakla. Przy ośmiu kwalifikowalnych okazjach w komórce progi 90%, 95% i 100% wymagają 8/8, dlatego analiza wrażliwości progów nie wnosi dodatkowej informacji. Raportować liczniki. Skorygowano przykład aliasu zgodnie z resetem do zera. Wniosek o bezpieczeństwie E jest warunkowy i analityczny; planowany benchmark sprawdza zgodność implementacji oraz wrażliwość na założenia, a nie niezależnie odkrywaną przewagę. Lokalny checkout niedostępny (DNS); pełna walidacja repozytorium i kompilacja bieżącego manuskryptu NOT_RUN. Protokół gotowy do odbioru projektu, niezamrożony i nieaktywowany.
+
+    ## Stanowisko badawcze
+
+    **`ST-00`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-hri-console`** (`APP-ARC-08`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+    - **`app-carehome`** (`APP-ARC-09`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-adapt`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-ros`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-sim`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-hri-console`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-hri-console`, `app-carehome`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Szczegółowa proweniencja materiałów źródłowych, odwołania do repozytoriów niepublicznych i numery rewizji są przechowywane poza publiczną kartą.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: "# Roadmap: MSC-AGENT-P01: Proweniencja decyzji\n\nWersja 0.1.8, 2026-12-14. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).\n\nMetodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. article.yaml (roadmap.plan) jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.\nWspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).\n\n| ID | Zadanie i kryterium odbioru | Zależność | Stan |\n| --- | --- | --- | --- |\n| T01 | Rozstrzygnąć nowość względem TOCTOU, transakcji i SYNC-P03. | brak | GO |\n| T02 | Uzgodnić definicję\
+    \ nieaktualnej przesłanki i orakla; protokół. | T01 GO | PASS (PR) |\n| T03 | Przygotować adapter replay współbieżności i testy restartów; bez fizycznego wdrożenia. | T02 | PLANNED |\n| T04 | Sprawdzić kontrprzykłady i równoważność semantyki komparatorów; raport. | T03 | BLOCKED |\n| T05 | Uruchomić zamrożone rodziny zdarzeń; manifest. | T04 GO i wymagane zgody | BLOCKED |\n| T06 | Ocenić narzut, błędy detekcji i granice założeń przyczynowych; raport. | T05 | BLOCKED |\n| T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |\n\nNastępne zadanie: T03, adapter i testy techniczne, bez aktywacji. Odbiór: dowód i exact SHA. Bez aktywacji IDEA/HOLD bez zgody właściciela.\n\n## Audyt metodologiczny T01 (2026-12-13, PARTIAL)\n\nBaza 75c158ba7ceb295286144bc74fb063cdcc350c5d. Wybrano atomowe sprawdzenie wersji zasobów wraz z wykonaniem, epokę restartu i niezależny orakl zmian stanu. Wynik główny: niewykryte zatwierdzenia nieaktualnych\
+    \ przesłanek na wszystkie okazje decyzyjne, przy minimalnym pokryciu poprawnym wykonaniem. Komparator transakcyjny obowiązkowy; odrębność od wieku telemetrii SYNC-P03. Punkt odniesienia: Lamport (1978), https://doi.org/10.1145/359545.359563. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.\n\n## Uzupełnienie dowodów T01 (2026-12-14)\n\nBaza: `e4ef6b4528ab83d08100f9d5265f6a76259ed114`. Przegląd ukierunkowany: nie przypisywać nowości mechanizmom walidacji wersji, atomowości, epokom ani samemu zastosowaniu TOCTOU u agentów. Najbliższą pracą jest ShiftGuard; dotychczasowe H1 jest głównie kontrolą pozytywną. Wartość potencjalnej replikacji i rozszerzenia dotyczy utraty ciągłości obserwacji i proweniencji podczas restartu, a nie samej przewagi nad zegarem.\n\n| Źródło (zweryfikowana publikacja lub preprint) | Zbieżność i konsekwencja |\n| ---\
+    \ | --- |\n| Kung i Robinson (1981), [On optimistic methods for concurrency control](https://doi.org/10.1145/319566.319567) | Walidacja przed zapisem jest mechanizmem klasycznym. |\n| Burrows (2006), [Chubby](https://static.usenix.org/events/osdi06/tech/full_papers/burrows/burrows_html/) | Sekwencery weryfikowane przez odbiorcę chronią przed spóźnionymi operacjami; epoka nie jest nowym mechanizmem. |\n| Ahsan i in. (2021), [SafeHome](https://doi.org/10.1145/3447786.3456261) | Atomowość i równoważność szeregową badano już dla współbieżnych rutyn domowych. |\n| Lilienthal i Hong (2025), [TOCTOU-Bench](https://arxiv.org/abs/2508.17155) | Luki check-use u agentów narzędziowych; nie deklarować pierwszego benchmarku TOCTOU agentów. |\n| Zheng i in. (2026), [ShiftGuard v3](https://arxiv.org/html/2609.29522v3), sekcje III–VI | Najbliższy: sparowane odtworzenie zmian szkodliwych i nieszkodliwych, pochodzenie tokenów, bramki predykatowe i wersji, niezależny checker, PostgreSQL, duplikaty oraz\
+    \ niepełne kontrakty.  |\n| Mysore Basavaraju (2026), [SVBE](https://doi.org/10.2139/ssrn.7472480) | Walidacja semantyczna w momencie efektu i porównanie OCC/CAS/SERIALIZABLE; komparator predykatowy jest konieczny. |\n| Mohammadi i in. (2026), [Atomix v2](https://arxiv.org/abs/2602.14849v2); Chen i in. (2026), [Cordon](https://arxiv.org/abs/2606.17573) | Granice transakcji, pochodzenie efektów, odzyskiwanie i kontrola skutków zewnętrznych. Nie utożsamiać lokalnego atomowego zapisu z gwarancją efektu zewnętrznego. |\n| Khan (2026), [Concurrency anomalies](https://arxiv.org/abs/2606.17182); Lyu i in. (2026), [CoAgent](https://arxiv.org/abs/2606.15376); Zhang i Huang (2026), [TMerge](https://arxiv.org/abs/2612.14219) | Istnieją formalizacja anomalii agentów, naprawa zależnych działań oraz walidowane odtwarzanie. Nie deklarować nowej teorii przyczynowości ani nowej serializowalności. |\n\nKwalifikacja materiału: własne deterministyczne ślady syntetyczne, bez danych osób, LLM, usług zewnętrznych,\
+    \ kopii cudzych benchmarków i urządzeń; formalny stan symulatora niezależny od obserwowanego przez agenta strumienia. Wykonalne bez kosztów i zależności zewnętrznych; kod, ślady, licencja artefaktów, zamrożony manifest i zgoda na wykonanie pozostają NOT_RUN lub NOT_VERIFIED. \n\nWąski kontrast do rozważenia w T02 po GO: identyczne intencje, prawdziwe przejścia i warunki efektu, warianty epoki procesu z ponownym użyciem numeru wersji, utraty/duplikacji/zmiany kolejności obserwacji oraz restartu po zatwierdzeniu przed potwierdzeniem. Porównać bramkę wieku, atomową bramkę wersji z epoką i bez, atomową walidację pełnego predykatu oraz referencję szeregową obejmującą te same predykaty i rejestr ID operacji. Niepełna proweniencja nie może sama dowodzić nieaktualności: odróżnić brak możliwości weryfikacji, faktycznie niespełniony predykat, zmianę nieszkodliwą i powtórzenie efektu. Nie zaliczać abstencji ani efektu wykonanego przez innego aktora jako poprawnego wykonania przez badaną politykę.\
+    \ Porównanie z MSC-SYNC-P03: skrzyżować wiek i faktyczne unieważnienie przesłanki (oba poziomy każdego czynnika); wiek jest kontrolą, nie główną zmienną tego manuskryptu.\n\nDecyzja T01: wykonalność techniczna proponowanej ścieżki syntetycznej warunkowo dodatnia; odrębna wartość naukowa wymaga precyzyjnego kontrastu awarii ciągłości proweniencji względem ShiftGuard i Atomix, nie wystarczy demonstracja OCC. Brak dowodu, że inne prace nie obejmują identycznego kontrastu. Status PARTIAL, bez aktywacji i bez zamrożenia protokołu. Nie uruchomiono eksperymentu.\n\n## Odbiór naukowy T01 (2026-12-14)\n\nDowód: [Related work i bibliografia, exact SHA](https://github.com/MatPomGit/arc-ai/tree/0acc7a36c2bba004b71585bc4685d8c38655cd68/manuscripts/MSC-AGENT-P01), PR [#104](https://github.com/MatPomGit/arc-ai/pull/104). Odczytano pełne teksty: ShiftGuard v3 (III–VI, VIII, dodatki A–C) obejmuje również timeout po commit; Atomix v2 (3, 4, dodatek D.1–D.3) testuje granice awarii i nie gwarantuje semantycznej\
+    \ walidacji bez hooka; Cordon v1 (3.3–3.5, 4.5–4.6, 6) obejmuje trwałą proweniencję i odzyskiwanie niepewnych efektów. Bez roszczenia do nowości mechanizmu.\n\nGO dla replikacji i rozszerzenia: kontrast 2 × 2 (restart producenta obserwacji × utrata istotnej obserwacji), identyczne intencje, przejścia stanu, warunki efektu i kontrola wieku. Porównać token wersji runtime bez/z inkarnacją producenta, pełny predykat atomowy z trwałym rejestrem ID oraz równoważną referencję szeregową; bramka czasu to kontrola pozytywna. Powtórzenie i kolejność zdarzeń to warunki wtórne. T02: orakl, aliasowanie tokenów, granice transakcji, pokrycie i kontrast interakcji. Protokół niezamrożony. Materiał syntetyczny; eksperyment NOT_RUN. Zachować deferred. GO dotyczy przygotowania protokołu, nie aktywacji, pomiarów, publikacji ani wdrożenia.\n\n## T02, E2 (2026-12-14)\n\nProjekt protokołu: [study.yaml, study.md i main.tex, exact SHA](https://github.com/MatPomGit/arc-ai/tree/71213f96ded4dbf2974162bc1d2205e24fcfcaad/manuscripts/MSC-AGENT-P01).\
+    \ Ustalono estymand interakcji, niezależny orakl, wspólne granice efektu, próg pokrycia i plan skończonej enumeracji. E3: [korekta projektu, exact SHA](https://github.com/MatPomGit/arc-ai/tree/53895c3e032d34242517c40b6d2b697a7f97192a/manuscripts/MSC-AGENT-P01). Atomowy fallback, argument bezpieczeństwa i kontrprzykład V w study.yaml. E4: [scenariusze](article.yaml), [dowód](article.yaml), [SHA](https://github.com/MatPomGit/arc-ai/commit/942013d61d740c234df17ce77f85a3c45e5bfc53). 12 baz, 48 komórek, 240 planowanych wykonań; struktura PASS. E5: [6/6 PASS](../../tests/test_agent_p01_protocol.py), [SHA](https://github.com/MatPomGit/arc-ai/commit/dac1ec1d61fed17c38a85030d3fc0e36cf35d3a4); study.md. E6: ACCEPT projektu, [SHA](https://github.com/MatPomGit/arc-ai/commit/9fb02101e71d6c242261ed912e59b0af373a8308). Odtworzono 6/6 testów (identyczny blob, Python 3.13.5). T02 PASS (PR); T03 przygotowanie adaptera. Bez zamrożenia, wykonania badania i aktywacji; CI i kompilacja niepotwierdzone.\n\n\
+    \n## Ścieżka publikacyjna do zgłoszenia\n\n**Bramka wejściowa:** T07; zamrożone rodziny zdarzeń, równoważność komparatorów, narzut i granice założeń przyczynowych. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.\n\n| Etap | Czynność i kryterium odbioru | Zależność / stan |\n| --- | --- | --- |\n| PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |\n| PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |\n| PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |\n"
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-AGENT-P01
+
+    1. IEEE Transactions on Software Engineering
+    2. Journal of Systems and Software
+    3. Future Generation Computer Systems
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AGENT-P01
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AGENT-P01). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

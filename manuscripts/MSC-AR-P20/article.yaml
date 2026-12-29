@@ -1,0 +1,199 @@
+schema_version: 1
+metadata:
+  id: MSC-AR-P20
+  title: Counterfactual Evaluation of XR Intervention Policies With Incomplete Interaction Logs
+  area: adaptive
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-ai
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AR-P20/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AR-P20/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AR-P20: Counterfactual Evaluation of XR Intervention Policies With Incomplete Interaction Logs
+
+  **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
+
+  When can policies for XR intervention be compared using incompletely observed historical decisions?
+
+  [Manuskrypt koncepcyjny](main.tex) definiuje problem, hipotezy, protokół i ograniczenia. [Plan badań](article.yaml) opisuje wynik główny i walidację. Define logged propensities and decision points; compare direct models, inverse propensity and doubly robust policy-value estimators in synthetic replay.
+
+  **Wynik główny:** RMSE estymowanej różnicy wartości polityk względem prawdy symulacyjnej; obciążenie i pokrycie przedziałów są wynikami wtórnymi. Główny warunek: kompletne logi, znane propensje; egzogeniczny ubytek rekordów to analiza wrażliwości.
+
+  **Bramka samodzielności:** IDEA_UNREVIEWED: no causal claim without positivity and sensitivity analysis; distinguish from MNAR-POLICY-P02.
+
+  Wpis w programie jest propozycją dalszych badań. Nie stanowi prerejestracji, zgody na eksperymenty z udziałem ludzi ani decyzji o publikacji.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AR-P20
+    study_type: simulation
+    research_question: How accurately can alternative XR intervention policies be evaluated with complete decision logs and controlled exogenous log loss?
+    hypotheses:
+    - id: H1
+      statement: Under complete logs and identified policy values, cross-fitted doubly robust estimation is expected to have lower RMSE than inverse propensity weighting under the prespecified simulation distribution.
+      status: proposed
+    - id: H2
+      statement: Report bias, interval coverage and exogenous loss sensitivity; no identified point estimate without support.
+      status: proposed
+    design:
+      type: prospective paired benchmark; conditional feasibility
+      unit_of_analysis: independent simulated log dataset replicate
+      population: finite-horizon synthetic XR decision trajectories with bounded rewards
+      sample_size: null
+    outcomes:
+      primary:
+        name: RMSE of estimated policy-value difference against simulator truth
+        unit: reward units
+        definition: Root mean squared estimation error across independent log datasets for target versus no-adaptation policy, primary complete-log condition with known behavior propensities.
+      secondary:
+      - name: Secondary evaluation
+        unit: null
+        definition: Signed bias, 95% interval coverage and width, effective sample size, exogenous missing-log sensitivity
+    analysis:
+      methods:
+      - 'Resolve the source-scope discrepancy: the primary contrast uses complete decision logs with all confounders observed and known behavior propensities; incomplete logs are only exogenous-loss sensitivity, not decision-induced MNAR (POLICY-P02). Begin with a one-decision contextual bandit with bounded reward; extend to sequential decisions only if the question requires it and sequential support can be established. Compare direct regression, inverse propensity weighting and cross-fitted doubly robust estimation; use known propensities and identical trajectories. The reference value is exact enumeration where possible, otherwise independent high-precision simulator evaluation with its Monte Carlo error reported. Require consistency, conditional exchangeability and positive support for each target action. No clipping as primary; show clipping and effective sample size descriptively. For absent overlap or unlogged confounding report nonidentification or explicit bounds, not a causal estimate.
+        Estimate RMSE across independent dataset replicates, with paired bootstrap of replicate-level squared errors and separate interval coverage. Freeze simulation design and precision before evaluation; no human or XR intervention.'
+      - Proposed finite two-context Bernoulli design, n=200/1000/5000, logging probabilities .5/.2/.05, 1000 independent paired evaluation replicates and five disjoint evaluation folds; zero-support condition uses bounded-reward identification interval. See main.tex. These are candidate protocol parameters, not frozen or approved. Fixed-nuisance exact enumeration is a T01 analytical diagnostic only, not the planned cross-fitted experiment.
+      validation: Disjoint development and evaluation units; paired contrasts and frozen manifest; no human acquisition.
+  description: |
+    # MSC-AR-P20 — Kontrfaktyczna wartość interwencji XR przy kontrolowanej dostępności logów
+
+    **Program:** `arc-ai` · **obszar:** `counterfactual-adaptation` · **rodzaj:** `IDEA` · **etap źródłowy:** `IDEA_UNREVIEWED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Kontrfaktyczna wartość interwencji XR przy kontrolowanej dostępności logów.
+
+    - **Proponowany wynik główny:** Rozstrzygnięto rozbieżność study.md/main.tex: główny benchmark pełnych logów z kontrolowaną propensją, braki egzogeniczne tylko jako wrażliwość. MNAR wywołane interwencją należy do POLICY-P02. Wybrano DM, IPS i DR na prostym jednodecyzyjnym modelu, RMSE wartości polityki względem prawdy symulacyjnej; brak overlap oznacza brak identyfikacji.
+    - **Zakres i odrębność:** Działanie polityk XR przy kompletnych logach; AI-IDEA-01 bada odrębnie braki pomiaru wywołane interwencją.
+    - **Metodologia:** hipotezy, dobór próby lub scenariuszy, kryteria jakości, plan statystyczny i analiza wrażliwości wymagają potwierdzenia we właściwym projekcie. Ten plik nie potwierdza uzyskania wyników.
+    - **Powiązane MSC:** `MSC-POLICY-P02`.
+
+    ## Warunkowe rozstrzygnięcie T01 (2026-12-13)
+
+    Rozstrzygnięto rozbieżność study.md/main.tex: główny benchmark pełnych logów z kontrolowaną propensją, braki egzogeniczne tylko jako wrażliwość. MNAR wywołane interwencją należy do POLICY-P02. Wybrano DM, IPS i DR na prostym jednodecyzyjnym modelu, RMSE wartości polityki względem prawdy symulacyjnej; brak overlap oznacza brak identyfikacji. Szczegóły w main.tex i study.yaml. Nie aktywowano badania; protokół niezamrożony.
+
+    ## Stanowisko badawcze
+
+    **`ST-03`**. Klasyfikacja `PROPOSED_BY_SCOPE`; kwalifikacja aparatury `NOT_VERIFIED`. Jest to propozycja organizacyjna, nie dowód gotowości stanowiska.
+
+    ## Aplikacje
+
+    - **`app-xr`** (`APP-ARC-07`): rola `OPTIONAL`, decyzja `RESEARCH_GO`; status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: status `SCOPE_CONSOLIDATED_PLAN`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-events`**: status `PLANNED_NOT_CREATED`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-track`**: status `NEW_SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-unity`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-vis`**: status `RENAMED_ARCHITECTURE_ONLY`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`lib-vlm`**: status `SCAFFOLD_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+    - **`OptiCore`**: status `PRIVATE_REPOSITORY_EXISTS`, proponowana zależność przez `app-xr`. Brak potwierdzonej integracji.
+
+    ## Proweniencja i warunki realizacji
+
+    Źródłowe materiały rozwija publiczny projekt [`arc-xr`](https://github.com/MatPomGit/arc-xr); oryginalny identyfikator `XR-IDEA-14`.
+
+    Przed wykonaniem badania należy sprawdzić prawa do danych, kompletność protokołu, zgodę etyczną (jeżeli dotyczy), bezpieczeństwo aparatury oraz niezależność wyniku wobec innych manuskryptów. Wpisy biblioteczne i aplikacyjne są **planem**, nie deklaracją działającego API. Brak wyników oznacza `NOT_VERIFIED`, a nie wynik zerowy.
+
+    ## Uzupełnienie T01: kwalifikacja wkładu i danych (2026-12-14)
+
+    Przegląd celowany, nie systematyczny. Wang, Agarwal i Dudík (2017), [Optimal and Adaptive Off-policy Evaluation in Contextual Bandits](https://proceedings.mlr.press/v70/wang17a.html), ustalili ograniczenia MSE dla IPS/DR i zaproponowali SWITCH; Su et al. (2020), [Doubly robust off-policy evaluation with shrinkage](https://proceedings.mlr.press/v119/su20a.html), analizują kompromis obciążenie-wariancja. Nie przypisujemy P20 nowości estymatorów ani uniwersalnej przewagi DR. Saito et al. (2021), [Open Bandit Dataset and Pipeline](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/33e75ff09dd601bbe69f351039152189-Abstract-round2.html), już porównują OPE przy wielu politykach logujących w e-commerce. OBD nie jest zbiorem XR i nie stanowi prawdy kontrfaktycznej dla interwencji XR.
+
+    Gutiérrez-Rosales i Kaufman (2026), [FAIR-MR](https://doi.org/10.3390/mti10110122), opisują trzy strategie adaptacji geometrycznej i nie wykazują wyższej zagregowanej skuteczności online bandit. Sekcje 6.5 i 8 wskazują rzadkie pokrycie kontekst-akcja oraz obserwacyjny charakter porównań działań. To konkretna motywacja dla sprawdzenia błędu OPE w warunkach ograniczonej eksploracji, a nie dowód skuteczności P20. Artykuł deklaruje udostępnienie materiałów uzupełniających, lecz kwalifikacja ich licencji, schematu decyzji, pełnych prawdopodobieństw logowania, wszystkich kontekstów przed decyzją, prawdy odniesienia i dostępu do danych uczestników pozostaje NOT_VERIFIED. Nie pobierano danych osób. Rekonstrukcja Q nie zastępuje propensji ani wyniku alternatywnej akcji.
+
+    Wybór minimalnej ścieżki: wyłącznie samodzielna syntetyczna replikacja i analiza granic stosowalności DM/IPS/DR w kontekście decyzji geometrycznej XR (kontekst: trudność interakcji przed decyzją; akcja: brak adaptacji lub dopuszczalna modyfikacja celu; wynik: ograniczona miara odzyskania skuteczności po decyzji). To model abstrakcyjny, nie skalibrowany do osób. Prawda z niezależnej enumeracji rozkładu generującego, nie z dopasowanego estymatora DM. Wkład warunkowy: określenie obszaru stabilnej oceny przy kontrolowanej eksploracji i egzogenicznym ubytku całych rekordów MCAR; mechanizmy MAR/MNAR, adaptacyjne uczenie polityki i sekwencyjne efekty nie należą do minimalnego zakresu. Przy MCAR niezależnym od kontekstu, akcji i wyniku rozkład zachowanych rekordów pozostaje niezmieniony; oczekiwany efekt to głównie utrata precyzji, nie systematyczne obciążenie. Brak wsparcia nie jest naprawiany przez imputację lub clipping. Dla POLICY-P02 właściwy pozostaje odrębny problem granic identyfikacji przy MNAR. Odrębność PASS; wykonalność syntetyczna warunkowa, kwalifikacja realnych danych NOT_VERIFIED. Nie zatwierdzono aktywacji ani zamrożenia protokołu.
+
+    ## Uzupełnienie analityczne T01 (2026-12-23)
+
+    W main.tex zdefiniowano kontrast polityk, trzy estymatory, warunek positivity i dokładny rozkład wariancji DR. Zaproponowano dwa konteksty, trzy dodatnie propensje, osobny przypadek braku wsparcia, pięciokrotny cross-fitting oraz trzy liczebności syntetycznych logów. Parametry robocze, bez zamrożenia. Wykonano dokładną enumerację ośmiu stanów w 18 wariantach parametrów jako diagnostykę algebraiczną T01, nie jako realizację zablokowanego T03–T06. Wyniki w results/t01_moments.csv; odtworzenie: python analysis/t01_exact_moments.py. Status DEFER bez zmiany.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-AR-P20: Kontrfaktyczna ocena XR
+
+    Wersja 0.1.4, 2026-12-23. Plan PROPOSED. Właściciel naukowy: Mateusz Pomianek (MatPomGit).
+
+    Metodologia: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex); nie powtarzać ani zmieniać ich parametrów w tym planie. article.yaml (roadmap.plan) jest kanonicznym rejestrem zadań, statusów i dowodów. Issues dotyczą tylko konkretnych usterek, blokad i wspólnych zależności; ich stan nie zastępuje statusu etapów w roadmapie.
+    Wspólne zależności: [Platforma #20](https://github.com/MatPomGit/arc-ai/issues/20), [bramki #21](https://github.com/MatPomGit/arc-ai/issues/21). Zasady: [dane](../../docs/data-policy.md), [odtwarzalność](../../REPRODUCIBILITY.md), [publikacja](../../docs/publication-policy.md), [standard ARC](../../docs/arc-standard.md).
+
+    | ID | Zadanie i kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- |
+    | T01 | Rozstrzygnąć odrębność od POLICY-P02 i rozbieżność zakresu study.md/main.tex. | brak | PARTIAL |
+    | T02 | Uzgodnić warunki identyfikacji i zakres obserwacji; protokół. | T01 GO | BLOCKED |
+    | T03 | Przygotować replay z niezależną prawdą wartości polityki; testy. | T02 | BLOCKED |
+    | T04 | Sprawdzić positivity i stabilność wag; raport. | T03 | BLOCKED |
+    | T05 | Ocenić rozłączne trajektorie i polityki; manifest. | T04 GO i wymagane zgody | BLOCKED |
+    | T06 | Zweryfikować obciążenie i pokrycie przy naruszeniach założeń; raport. | T05 | BLOCKED |
+    | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
+
+    Następne zadanie: T01 po sprawdzeniu istniejących dowodów i Issues. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+
+    ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
+
+    Baza 75c158ba7ceb295286144bc74fb063cdcc350c5d. Rozstrzygnięto rozbieżność study.md/main.tex: główny benchmark pełnych logów z kontrolowaną propensją, braki egzogeniczne tylko jako wrażliwość. MNAR wywołane interwencją należy do POLICY-P02. Wybrano DM, IPS i DR na prostym jednodecyzyjnym modelu, RMSE wartości polityki względem prawdy symulacyjnej; brak overlap oznacza brak identyfikacji. Punkt odniesienia: Dudik et al. (2011), https://www.microsoft.com/en-us/research/publication/doubly-robust-policy-evaluation-and-learning-2/. Wdrożono warunkowe rozstrzygnięcie w study.md, study.yaml i main.tex. Bez GO, aktywacji i dowodu danych. Następne T01: odbiór odrębności, pełna kwalifikacja danych oraz literatura; T02 dopiero po GO.
+
+    ## Uzupełnienie T01 (2026-12-14, PARTIAL)
+
+    Baza e4ef6b4528ab83d08100f9d5265f6a76259ed114. [Dowód: kwalifikacja wkładu i danych](article.yaml). Odrębność od POLICY-P02 potwierdzona; literatura OPE i najbliższa aplikacja FAIR-MR ograniczają deklarowany wkład do replikacji oraz diagnostyki granic stosowalności. Wybór ścieżki syntetycznej z egzogenicznym MCAR, niezależną prawdą i bez danych uczestników. Rzeczywiste logi niezakwalifikowane; OBD poza domeną XR. Brak zgody na aktywację badania, T02 odroczone do GO. Status concept/deferred pozostaje. Walidacja kompilacji i CI wymagana przed integracją, nie zadeklarowano jej wykonania.
+
+
+    ## Ścieżka publikacyjna do zgłoszenia
+
+    **Bramka wejściowa:** T07; positivity, rozłączne trajektorie i polityki, obciążenie i pokrycie przy naruszeniach założeń. Stan DEFER pozostaje w mocy; kolejne etapy wyłącznie po dopuszczeniu zakresu i spełnieniu wcześniejszych kryteriów.
+
+    | Etap | Czynność i kryterium odbioru | Zależność / stan |
+    | --- | --- | --- |
+    | PUB1 | Wybrać czasopismo i alternatywę odpowiednie dla zatwierdzonego typu pracy; potwierdzić tematykę, format, limity, koszty, wymagane pliki, oficjalne źródło i datę. | T07, BLOCKED |
+    | PUB2 | Sprawdzić zgodność wniosków z dowodami, odtworzyć kod i wyniki, jeśli dotyczy, rozliczyć cytowania; skompilować i ocenić wizualnie PDF, przygotować pliki w formacie wydawcy. | PUB1, BLOCKED |
+    | PUB3 | Autor zatwierdza wersję i składa artykuł; odnotować rzeczywiste potwierdzenie redakcji, datę, ID i wersję. | PUB2, BLOCKED |
+
+    ## Rozwinięcie T01 (2026-12-23, PARTIAL)
+
+    Model kontrastu, diagnostyka wariancji, granice identyfikacji i warunkowa metodologia w [main.tex](main.tex); [dowód algebraiczny](results/t01_moments.csv) dla 18 hipotetycznych układów. T02–T07 nadal BLOCKED; brak GO, zamrożenia i danych uczestników.
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Rozważane czasopisma dla MSC-AR-P20
+
+    1. Information Fusion
+    2. IEEE Transactions on Artificial Intelligence
+    3. Expert Systems with Applications
+
+    Kolejność orientacyjna; aktualny zakres, wymagania, opłaty i przydatność pracy trzeba potwierdzić przed decyzją o zgłoszeniu. Kandydatura może zakończyć się decyzją NO-GO.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AR-P20
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-ai/tree/4291dfd44030fa4739f9e56229e6fd7721880279/manuscripts/MSC-AR-P20). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 2026-12-23: 0.1.2
+
+  Rozwinięto teorię OPE, model kontrastu i propozycję metodyki. Dodano sprawdzalną diagnostykę algebraiczną T01. Bez zmiany hipotez, stanu DEFER i bramek.
