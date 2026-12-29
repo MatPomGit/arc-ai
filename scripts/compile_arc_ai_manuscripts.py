@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,7 +51,7 @@ def copy_package(source: Path, destination: Path) -> None:
             raise ValueError("Symlinked manuscript asset: " + str(relative))
         if any(part in {"original", ".git", ".venv", "__pycache__", "build"} for part in relative.parts):
             continue
-        if relative == Path("main.pdf"):
+        if relative in {Path("main.pdf"), Path(source.name + ".pdf")}:
             continue
         target = destination / relative
         if path.is_dir():
@@ -63,9 +65,13 @@ def copy_package(source: Path, destination: Path) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf-dir", type=Path, help="Export candidates to a new directory under build/ after every manuscript compiles; not a public release")
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument("--pdf-dir", type=Path, help="Export candidates to a new directory under build/ after every manuscript compiles; not a public release")
+    destination.add_argument("--update-manuscript-pdfs", action="store_true", help="Compile each PDF under build/ and atomically replace its local MSC-ID.pdf on success")
     args = parser.parse_args(argv)
     export = None
+    if args.update_manuscript_pdfs:
+        args.pdf_dir = ROOT / "build" / f"pdfs-{uuid4().hex}"
     if args.pdf_dir is not None:
         build = ROOT / "build"
         export = args.pdf_dir.absolute()
@@ -80,36 +86,76 @@ def main(argv=None) -> int:
         raise ValueError("Duplicate manuscript IDs")
     papers = [p for p in records if p["owner"]["mode"] == "local"]
     validate_inventory(papers, ROOT / "manuscripts")
+    if args.update_manuscript_pdfs:
+        return update_manuscript_pdfs(papers, export)
     with tempfile.TemporaryDirectory(prefix="arc-ai-pdf-export-") as staging:
         return compile_papers(papers, Path(staging), export)
 
 
+def update_manuscript_pdfs(papers: list[dict], export: Path) -> int:
+    """Build in an isolated directory on the same volume as each local PDF."""
+    export.mkdir(parents=True, exist_ok=False)
+    failures = 0
+    for paper in papers:
+        name = paper["id"] + ".pdf"
+        candidate = export / name
+        target = (ROOT / paper["manuscript"]["path"]).with_name(name)
+        try:
+            if (target.parent.is_symlink() or target.is_symlink()
+                    or (target.exists() and not target.is_file())):
+                raise ValueError("Unsafe PDF destination: " + name)
+            with tempfile.TemporaryDirectory(prefix=paper["id"] + "-", dir=export) as temp:
+                dst = Path(temp)
+                if compile_paper(paper, dst) != 0:
+                    failures += 1
+                    continue
+                shutil.copyfile(dst / "main.pdf", candidate)
+            os.replace(candidate, target)
+            print("PDF updated:", target)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            print(f"PDF update failed: {name}: {error}", file=sys.stderr)
+            failures += 1
+    if not any(export.iterdir()):
+        export.rmdir()
+    else:
+        print("Remaining candidates:", export, file=sys.stderr)
+    print(f"PDF updated: {len(papers)-failures}/{len(papers)}; failed: {failures}")
+    return 1 if failures else 0
+
+
+def compile_paper(paper: dict, dst: Path) -> int:
+    source = ROOT / paper["manuscript"]["path"]
+    if (source.name != "main.tex" or source.is_symlink()
+            or not source.is_file() or not source.resolve().is_relative_to(ROOT.resolve())):
+        raise ValueError("Unsafe manuscript source: " + paper["id"])
+    copy_package(source.parent, dst)
+    result = subprocess.run(
+        ["latexmk", "-norc", "-pdf", "-latexoption=-no-shell-escape",
+         "-interaction=nonstopmode", "-halt-on-error",
+         "-file-line-error", "main.tex"],
+        cwd=dst, text=True, encoding="utf-8", errors="replace",
+        capture_output=True, timeout=75, check=False,
+    )
+    if result.returncode != 0 or not (dst / "main.pdf").is_file():
+        print("LaTeX FAIL:", paper["id"], file=sys.stderr)
+        print((result.stdout + result.stderr)[-5000:], file=sys.stderr)
+        return 1
+    if (dst / "main.pdf").stat().st_size < 1000:
+        print("PDF too small:", paper["id"], file=sys.stderr)
+        return 1
+    print("LaTeX PASS:", paper["id"])
+    return 0
+
+
 def compile_papers(papers: list[dict], staging: Path, export: Path | None) -> int:
     for paper in papers:
-        source = ROOT / paper["manuscript"]["path"]
-        if (source.name != "main.tex" or source.is_symlink()
-                or not source.is_file() or not source.resolve().is_relative_to(ROOT.resolve())):
-            raise ValueError("Unsafe manuscript source: " + paper["id"])
         with tempfile.TemporaryDirectory(prefix="arc-ai-latex-") as temp:
             dst = Path(temp)
-            copy_package(source.parent, dst)
-            result = subprocess.run(
-                ["latexmk", "-norc", "-pdf", "-latexoption=-no-shell-escape",
-                 "-interaction=nonstopmode", "-halt-on-error",
-                 "-file-line-error", "main.tex"],
-                cwd=dst, text=True, encoding="utf-8", errors="replace",
-                capture_output=True, timeout=75, check=False,
-            )
-            if result.returncode != 0 or not (dst / "main.pdf").is_file():
-                print("LaTeX FAIL:", paper["id"], file=sys.stderr)
-                print((result.stdout + result.stderr)[-5000:], file=sys.stderr)
-                return 1
-            if (dst / "main.pdf").stat().st_size < 1000:
-                print("PDF too small:", paper["id"], file=sys.stderr)
-                return 1
+            result = compile_paper(paper, dst)
+            if result != 0:
+                return result
             if export is not None:
                 shutil.copyfile(dst / "main.pdf", staging / (paper["id"] + ".pdf"))
-            print("LaTeX PASS:", paper["id"])
     print(f"ARC AI {len(papers)}/{len(papers)} LaTeX manuscripts compiled in isolated temporary directories.")
     if export is not None:
         shutil.copytree(staging, export)

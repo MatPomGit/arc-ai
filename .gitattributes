@@ -3,3 +3,4 @@
 *.json text eol=lf
 *.yaml text eol=lf
 *.py text eol=lf
+*.bat text eol=crlf
