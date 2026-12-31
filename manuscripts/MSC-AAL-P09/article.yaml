@@ -50,7 +50,7 @@ study:
       primary:
         name: Routine reconstruction advantage at constrained anomaly utility
         unit: proportion
-        definition: 'Validation-selected attack balanced-accuracy advantage over a training-prior baseline: selected coarsened release minus raw release on identical held-out homes, conditional on both releases meeting frozen recall and false-alert constraints.'
+        definition: the difference in validation-selected attack balanced-accuracy advantage (over a training-prior baseline) between the selected coarsened release and the raw release on identical held-out homes, conditional on both releases meeting frozen recall and false-alert constraints.
       secondary:
       - name: Secondary evaluation
         unit: null

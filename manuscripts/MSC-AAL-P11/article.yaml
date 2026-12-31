@@ -50,7 +50,7 @@ study:
       primary:
         name: Incorrect named alerts per planned eligible event at matched named acceptance coverage
         unit: proportion
-        definition: 'For each layout, wrong named alerts divided by all planned eligible events. Primary contrast: equally weighted paired layout mean of set-policy minus estimated-posterior-threshold error rates. Named acceptance coverage is the equally weighted layout mean of all named alerts divided by eligible events. Correct coverage and conditional risk reported separately; conditional risk undefined at zero acceptance.'
+        definition: The primary contrast is the equally weighted paired layout mean of set-policy minus estimated-posterior-threshold error rates. Named acceptance coverage is the equally weighted layout mean of all named alerts divided by eligible events. Correct coverage and conditional risk are reported separately, with conditional risk undefined at zero acceptance.
       secondary:
       - name: Secondary evaluation
         unit: null
