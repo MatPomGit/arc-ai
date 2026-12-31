@@ -33,6 +33,31 @@ The same held-out homes will contribute both raw and coarsened representations, 
 
 \section{Results}
 The proposed benchmark has not been run; no performance estimates are available.
+
+\subsection{Privacy--utility frontier controls and falsification criteria}
+Table~\ref{tab:aal-p09-frontier} fixes the representation levels, attacker selection protocol, and utility-gating criteria required to compare raw and coarsened event releases fairly on identical held-out homes.
+
+\begin{table}[h]
+\centering
+\caption{Evaluation controls for the temporal-coarsening privacy--utility frontier (MSC-AAL-P09).}
+\label{tab:aal-p09-frontier}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Component} & \textbf{Planned specification} & \textbf{Safeguard / reporting rule} \\
+\hline
+Release levels & Raw, temporal-bin, location-coarsened & Fixed classifier family and budget \\
+Attacker selection & Prior vs.\ regularized sequence/count & Stronger attack frozen on val homes \\
+Primary endpoint & Attack advantage diff.\ (coarsened$-$raw) & Conditional on frozen utility floors \\
+Utility constraints & Event recall floor \& alert budget & Set on dev homes; never retuned \\
+Privacy boundary & Specified passive recipient model & No anonymity or formal DP claim \\
+\hline
+\end{tabular}
+\end{table}
+
+Hypothesis H1 is not supported if the 95\% home-bootstrap CI for the attack balanced-accuracy advantage difference (coarsened minus raw) includes zero, or if either release fails the frozen recall or false-alert constraint on the held-out homes. All prespecified Pareto points must be reported transparently rather than summarizing only a single operating point.
+
+\section{Data and code availability}
+No human-subjects data have been collected. Coarsening pipelines, attacker configurations, and synthetic test traces will be frozen and versioned prior to executing any benchmark run.
 \section{Discussion and validity limits}
 NEW\_CROSS\_PROGRAM\_IDEA\_HOLD: aggregation does not constitute proven anonymization. A standalone manuscript requires a distinct estimand and independently defensible scientific value, rather than a renamed application, sensor set, or population.
 \section{Conclusions}

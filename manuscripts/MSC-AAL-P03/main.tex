@@ -33,6 +33,31 @@ All signals from a given home remain in the same data partition, and both the te
 
 \section{Results}
 The proposed benchmark has not been run; no performance estimates are available.
+
+\subsection{Household-disjoint benchmark matrix and falsification criteria}
+Table~\ref{tab:aal-p03-bench} specifies the experimental controls, alert-matching rules, and failure categories required if an eligible event-level corpus is qualified.
+
+\begin{table}[h]
+\centering
+\caption{Controls and alert-matching rules for lightweight smart-home anomaly detection (MSC-AAL-P03).}
+\label{tab:aal-p03-bench}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Benchmark element} & \textbf{Planned specification} & \textbf{Control / reporting rule} \\
+\hline
+Model contrast & Duration/time-of-day rule vs.\ Markov/HMM & Neural model deferred unless justified \\
+Data split & Chronological and home-disjoint & No shared homes across train and test \\
+Primary endpoint & Paired home-level event recall & One-to-one predeclared match rule \\
+Alert burden & False alerts per monitored day & Reported jointly for all homes \\
+Empty-anomaly homes & Households with zero anomalies & Reported separately from recall \\
+\hline
+\end{tabular}
+\end{table}
+
+Hypothesis H1 is falsified if the 95\% home-cluster bootstrap CI for the paired event-recall difference (temporal model minus rule baseline) at comparable false-alert burden spans zero or favors the rule baseline. Without verified event-level anomaly labels across independent homes, the conditional no-go recommendation remains in force.
+
+\section{Data and code availability}
+No human-subjects data or smart-home traces have been collected. Benchmark scripts, matching-tolerance parameters, and random seeds will be frozen prior to evaluating any licensed corpus.
 \section{Discussion and validity limits}
 SOURCE\_PLANNED\_ARTICLE: verified household labels and a meaningful baseline are required, and clinical claims are excluded. A standalone manuscript requires a distinct estimand and independently defensible scientific value, rather than a renamed application, sensor set, or population.
 \section{Conclusions}

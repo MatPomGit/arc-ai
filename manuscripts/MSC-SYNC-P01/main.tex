@@ -33,6 +33,31 @@ The same time-referenced synthetic trajectories would be evaluated under no corr
 
 \section{Results}
 The proposed benchmark has not been run. The analytical fixture above checks affine clock correction in one controlled example; it does not estimate benchmark performance.
+
+\subsection{Clock-drift simulation matrix and falsification criteria}
+Table~\ref{tab:sync-p01-matrix} defines the controlled injection factors, anchor constraints, and outcome metrics to be evaluated across held-out synthetic sessions.
+
+\begin{table}[h]
+\centering
+\caption{Simulation matrix and error-decomposition criteria for smartphone--EEG clock drift (MSC-SYNC-P01).}
+\label{tab:sync-p01-matrix}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Factor / metric} & \textbf{Planned specification} & \textbf{Validity / reporting rule} \\
+\hline
+Alignment contrast & Uncorrected, constant offset, affine ($a,b$) & Fitted on disjoint anchors only \\
+Injected distortions & Offset, drift (ppm), jitter, anchor loss & Tested independently on held-out seeds \\
+Primary endpoint & Duration MAE per session (ms) & Affine minus constant-offset contrast \\
+Secondary metrics & Timestamp MAE, signed bias, extrapolation & Reported with session-level CI \\
+Anchor requirement & Minimum two distinct valid anchors & Sessions with $<2$ anchors flagged \\
+\hline
+\end{tabular}
+\end{table}
+
+Hypothesis H1 is falsified if the 95\% session-bootstrap CI for the duration-MAE difference (affine minus constant-offset) under nonzero drift spans zero or favors constant-offset alignment. Any improvement restricted to in-sample anchor intervals without reducing out-of-anchor extrapolation error is treated as overfitting.
+
+\section{Data and code availability}
+No human-subjects or real EEG recordings were collected. Future drift-injection scripts, anchor specifications, and random seeds will be frozen and versioned prior to executing the benchmark.
 \section{Discussion and validity limits}
 DEFER: this is one representation of a shared synchronization idea; no independent paper without a distinct estimator and benchmark. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set, or population.
 \section{Conclusions}

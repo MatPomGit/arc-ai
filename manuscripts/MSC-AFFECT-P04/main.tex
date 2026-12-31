@@ -38,6 +38,29 @@ For a held-out labeled frame, failure of the landmark extractor will be scored u
 
 \section{Results}
 No empirical dataset analysis or confirmatory comparison has been completed. The outcomes specified above are planned measures, not observed effects.
+
+\subsection{Non-persistence audit and system-comparison matrix}
+Because the two candidate pipelines differ in both input representation and prior training, Table~\ref{tab:affect-p04-audit} separates utility, availability, runtime cost, and local retention verification into distinct endpoints.
+
+\begin{table}[h]
+\centering
+\caption{Evaluation dimensions and non-persistence verification checks for commodity RGB facial analysis (MSC-AFFECT-P04).}
+\label{tab:affect-p04-audit}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Dimension} & \textbf{Planned specification} & \textbf{Control / reporting rule} \\
+\hline
+System contrast & Landmarks + OvR logreg vs.\ MobileNetV3-S & Training-prevalence baseline included \\
+Data partitioning & Identity-disjoint test split & Same annotated AU frames for all arms \\
+Primary endpoint & Paired macro-F1 (landmark minus RGB) & Failed detections scored as all-negative \\
+Runtime metrics & p95 latency and peak RSS & Measured locally with synthetic inputs \\
+Retention audit & Logs, caches, temp files, egress & Verified zero persistence before data use \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+If no legally accessible action-unit corpus with an identity-disjoint split qualifies, the empirical accuracy comparison stops. Otherwise, the utility contrast is interpreted strictly as a system-level comparison without claiming noninferiority unless a practical margin is frozen before test evaluation, and without claiming formal anonymity from ephemeral landmarks.
 \section{Discussion, limitations and continuation criteria}
 Landmarks may retain identifying information. Non-persistence in the intended application path does not guarantee erasure from physical memory, protection against privileged access, or anonymity. The pre-trained landmark extractor and randomly initialized RGB classifier differ in prior training and model capacity; the paired difference is a system-level contrast, not an isolated causal effect of representation. No benchmark or privacy test has yet been performed.
 \section{Reproducibility and provenance}
