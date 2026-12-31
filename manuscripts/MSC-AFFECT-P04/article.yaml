@@ -1,7 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-AFFECT-P04
-  title: Privacy-Preserving Facial Behaviour Estimation on Commodity RGB Cameras
+  title: Privacy-Preserving Facial Behavior Estimation on Commodity RGB Cameras
   area: edge-privacy
   research_state: planned
   relation: primary
@@ -15,7 +15,7 @@ metadata:
   study_plan: manuscripts/MSC-AFFECT-P04/article.yaml
   schema_version: 3
 overview: |
-  # MSC-AFFECT-P04: Privacy-Preserving Facial Behaviour Estimation on Commodity RGB Cameras
+  # MSC-AFFECT-P04: Privacy-Preserving Facial Behavior Estimation on Commodity RGB Cameras
 
   **Status badań:** planowana praca (concept). **Wyniki empiryczne:** brak potwierdzonej analizy.
 

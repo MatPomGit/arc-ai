@@ -1,7 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-ZAH-P06
-  title: Predicting Social Uncanniness from Appearance, Motion and Contextual Expectation
+  title: Predicting Social Uncanniness from Appearance, Motion, and Contextual Expectation
   area: multimodal
   research_state: deferred
   relation: primary
@@ -17,7 +17,7 @@ metadata:
 overview: |
   # MSC-ZAH-P06 — Model obliczeniowy wyglądu, zachowania i oczekiwań społecznych
 
-  **Working title:** *Predicting Social Uncanniness from Appearance, Motion and Contextual Expectation*.
+  **Working title:** *Predicting Social Uncanniness from Appearance, Motion, and Contextual Expectation*.
 
   **Status:** `IDEA_HOLD`, prospektywny manuskrypt metodologiczny. Brak danych eksperymentalnych, wyników i zamrożonego protokołu.
 

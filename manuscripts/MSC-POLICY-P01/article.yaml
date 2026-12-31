@@ -1,7 +1,7 @@
 schema_version: 1
 metadata:
   id: MSC-POLICY-P01
-  title: Cost-Calibrated Selective Abstention Across XR, Smart Homes and Simulated HRI
+  title: Cost-Calibrated Selective Abstention Across XR, Smart Homes, and Simulated HRI
   area: adaptive
   research_state: deferred
   relation: primary
@@ -15,7 +15,7 @@ metadata:
   study_plan: manuscripts/MSC-POLICY-P01/article.yaml
   schema_version: 3
 overview: |
-  # MSC-POLICY-P01: Cost-Calibrated Selective Abstention Across XR, Smart Homes and Simulated HRI
+  # MSC-POLICY-P01: Cost-Calibrated Selective Abstention Across XR, Smart Homes, and Simulated HRI
 
   **Stan:** kandydatura badawcza (IDEA_HOLD), bez zatwierdzonego eksperymentu i bez potwierdzonych wyników.
 
