@@ -48,7 +48,35 @@ The primary outcome is the minimum feasible sensor count: the smallest subset wi
 The assessment will count cross-label signature collisions for each candidate subset on the same finite trace universe. A pair differing on only one sensor illustrates necessity: removing that known sensor leaves a collision regardless of the inference algorithm. The exhaustive four-signature example illustrates this reasoning on a single test case; it does not estimate recognition error in new homes, identify unknown faulty channels, or establish sufficiency outside the trace universe.
 
 \section{Results}
-No empirical or simulated ADL benchmark has been executed. As a finite constructive check, the signatures 000, 011, 101, and 110 require all three sensors under any single known erasure. An exhaustive Python check enumerated eight sensor subsets and six cross-label pairs. For each subset, the check agreed with the requirement for two distinguishing sensors. This is an analytical fixture, not evidence about real ADL traces.
+No empirical or simulated ADL benchmark has been executed.
+
+\subsection{Identifiability matrix and falsification criteria}
+Table~\ref{tab:aal-p10-id} summarizes the minimal-sensor-set checks, single-erasure constraints, and failure-handling rules required to move beyond the finite constructive example.
+
+\begin{table}[h]
+\centering
+\caption{Identifiability and erasure-tolerance controls for minimal ADL sensor sets (MSC-AAL-P10).}
+\label{tab:aal-p10-id}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Element} & \textbf{Planned specification} & \textbf{Control / reporting rule} \\
+\hline
+Subset contrast & Minimal vs.\ full sensor suite & Matched household evaluation splits \\
+Erasure tests & Known single- and multi-sensor loss & Distinguish erasure from zero reading \\
+Identifiability & Exact activity-signature separability & Ambiguous collisions flagged explicitly \\
+Primary endpoint & Post-erasure identifiability / F1 & Reported per erasure regime \\
+Data boundary & Synthetic check vs.\ real ADL corpus & Never conflated in claims \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+A candidate reduced sensor set is rejected if its held-out erasure-tolerance or activity separability falls below the prespecified reliability floor, or if apparent redundancy holds only under noiseless binary signatures without generalization to noisy timestamps.
+
+\section{Data and code availability}
+No human-subjects ADL recordings have been collected. Signature-enumeration checks, erasure-simulation scripts, and configuration files will be frozen prior to benchmark execution.
+
+As a finite constructive check, the signatures 000, 011, 101, and 110 require all three sensors under any single known erasure. An exhaustive Python check enumerated eight sensor subsets and six cross-label pairs. For each subset, the check agreed with the requirement for two distinguishing sensors. This is an analytical fixture, not evidence about real ADL traces.
 \section{Discussion and validity limits}
 Feature selection without explicit identifiability analysis does not establish a distinct contribution. The concept remains deferred; the proposed synthetic-first methods pathway is conditionally feasible but not activated. A standalone manuscript requires a distinct estimand and independently defensible scientific value, rather than a renamed application, sensor set, or population.
 \section{Conclusions}

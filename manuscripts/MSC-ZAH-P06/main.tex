@@ -48,7 +48,32 @@ The planned contrast subtracts the appearance-only ridge model's RMSE from that 
 The comparison would evaluate the full model and appearance-only baseline on identical unseen source blocks. Removing the mismatch, interaction, or context term in separate comparisons tests whether each improves prediction using the same data partitions rather than rewarding greater model flexibility. Re-renderings of one source remain part of the same block. Better prediction would indicate additional predictive information for these ratings but would establish neither a causal psychological mechanism nor a diagnosis of the person recorded.
 
 \section{Results}
-No empirical results are available for this concept manuscript. No measured accuracy, benchmark ranking, confidence interval, or calibrated predictive uncertainty is claimed. Any future results will be linked to the verified data manifest, exact input partitions, code revision, and formal analysis plan.
+No empirical results are available for this concept manuscript.
+
+\subsection{Predictive-modeling matrix and falsification criteria}
+Table~\ref{tab:zah-p06-matrix} specifies the feature-block comparisons, participant-disjoint evaluation splits, and calibration checks required to test whether appearance, motion, and contextual expectation add independent predictive signal for social uncanniness.
+
+\begin{table}[h]
+\centering
+\caption{Evaluation controls for predicting social uncanniness across appearance, motion, and context (MSC-ZAH-P06).}
+\label{tab:zah-p06-matrix}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Element} & \textbf{Planned specification} & \textbf{Control / reporting rule} \\
+\hline
+Feature blocks & Appearance, motion, context, combined & Identical stimulus and rater folds \\
+Data partitioning & Disjoint raters and stimulus identities & Prevents memorization of single avatars \\
+Primary metrics & Paired RMSE/MAE and calibration & Uncertainty via rater-cluster bootstrap \\
+Interaction check & Appearance $\times$ motion mismatch term & Tested against additive-only baseline \\
+Construct scope & Perceived uncanniness ratings only & No clinical or diagnostic claims \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Incremental predictive value for contextual expectation or interaction terms is not supported if the 95\% cluster-bootstrap CI for the outer-fold error difference spans zero relative to the simpler additive baseline.
+
+No measured accuracy, benchmark ranking, confidence interval, or calibrated predictive uncertainty is claimed. Any future results will be linked to the verified data manifest, exact input partitions, code revision, and formal analysis plan.
 \section{Limitations and ethics}
 A predictive association cannot by itself identify a psychological mechanism or justify a diagnosis of a source person. Labels describing neurodivergence, when legitimately available, do not form an ordinal naturalness scale. Limitations include dataset selection, camera occlusion, retargeting artifacts, observer heterogeneity, and changes in stimulus rendering. Permission to view archival videos does not automatically confer rights to train a derived model or distribute animated stimuli. The computational work does not require EEG or eye-tracking recordings from observers.
 \section{Discussion}

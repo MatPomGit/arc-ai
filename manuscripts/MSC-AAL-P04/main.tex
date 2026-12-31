@@ -41,6 +41,32 @@ Each paired command will supply the same state and single candidate to both exec
 
 \section{Results}
 The proposed benchmark has not been run; no performance estimates are available.
+
+\subsection{Safety-constrained grounding matrix and falsification criteria}
+Table~\ref{tab:aal-p04-safety} separates ambiguity resolution, unsafe-action rejection, and local-inference latency into distinct auditable endpoints.
+
+\begin{table}[h]
+\centering
+\caption{Evaluation controls for safety-constrained local intent grounding (MSC-AAL-P04).}
+\label{tab:aal-p04-safety}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Element} & \textbf{Planned specification} & \textbf{Control / reporting rule} \\
+\hline
+Policy contrast & Constrained local vs.\ unconstrained & Identical ambiguous command set \\
+Safety envelope & Hard policy-gate blocking unsafe actions & Never bypassed by confidence score \\
+Primary metrics & Safe-resolution rate vs.\ unsafe rate & Reported jointly with abstentions \\
+Local execution & Zero cloud egress during grounding & Audited on target hardware \\
+Latency check & p95 end-to-end grounding delay (ms) & Measured separately from accuracy \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+The safety-constrained grounding policy is not supported if it fails to lower the unsafe-action rate relative to the unconstrained baseline on held-out ambiguous commands, or if safety gains depend on silently discarding ambiguous queries from the evaluation denominator.
+
+\section{Data and code availability}
+No human-subjects voice or smart-home logs have been collected. Command suites, safety-gate rules, and evaluation scripts will be frozen prior to confirmatory testing.
 \section{Discussion and validity limits}
 IDEA\_HOLD: no physical actuator control is authorized without separate safety validation. A standalone manuscript requires a distinct estimand and defensible scientific contribution, including comparison or replication. Closed-world safety does not imply safety of physical systems or validity of natural-language annotations.
 \section{Conclusions}

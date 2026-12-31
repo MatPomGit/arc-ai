@@ -38,6 +38,32 @@ Chronological replay will score each block before its labels become available an
 
 \section{Results}
 The proposed benchmark has not been run; no performance estimates are available.
+
+\subsection{Continual-learning drift matrix and falsification criteria}
+Table~\ref{tab:aal-p05-drift} specifies the evaluation splits, drift regimes, and missing-event handling rules for comparing continual updating against frozen or periodic-retraining baselines.
+
+\begin{table}[h]
+\centering
+\caption{Evaluation controls for continual routine learning under drift and missing events (MSC-AAL-P05).}
+\label{tab:aal-p05-drift}
+\begin{tabular}{p{0.25\linewidth}p{0.36\linewidth}p{0.31\linewidth}}
+\hline
+\textbf{Element} & \textbf{Planned specification} & \textbf{Control / reporting rule} \\
+\hline
+Model contrast & Continual update vs.\ static / periodic & Identical initial model and budget \\
+Data split & Chronological, home-disjoint & No future-event leakage in updates \\
+Drift regimes & Abrupt, gradual, and seasonal shifts & Evaluated separately per regime \\
+Missing events & Selective vs.\ random sensor gaps & Flagged; not coded as inactivity \\
+Primary metrics & Post-drift accuracy and forgetting & Reported jointly per household \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+The continual-updating policy is not supported if the 95\% home-bootstrap CI for post-drift improvement over periodic retraining spans zero, or if updating induces catastrophic forgetting on pre-drift routines.
+
+\section{Data and code availability}
+No human-subjects smart-home traces have been collected. Future drift-injection scripts, evaluation timelines, and random seeds will be frozen and versioned prior to executing the benchmark.
 \section{Discussion and validity limits}
 IDEA\_HOLD: real routine drift must be separated from sensor failure and data-selection bias. A standalone manuscript requires a distinct estimand and independently defensible scientific value, rather than a renamed application, sensor set, or population.
 \section{Conclusions}

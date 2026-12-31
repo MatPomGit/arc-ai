@@ -27,6 +27,28 @@ Let $q=P(Y=1\mid X)$ denote the target probability of a correct proposed action,
 Indeed, disagreement places the threshold between $p$ and $q$ (including ties). Taking expectations bounds regret by posterior absolute error, not by an expected calibration error computed from probability bins. This does not imply dominance over a fixed threshold under target miscalibration. For example, $r=0.2,p=0.85,q=0.65$ gives regret $0.15$; this is an analytical counterexample, not a benchmark observation.
 \section{Prospective synthetic benchmark}
 Three task-inspired generators represent distinct score mechanisms, not validated models of physical environments. For independent uniform draws on $(0,1)$, XR uses $s=0.05+0.9\max(U_1,U_2)$ as a candidate-selection score; smart home uses $s=(K+1)/6$, with $K\mid U\sim\mathrm{Binomial}(4,U)$, as an intent-agreement score; simulated HRI uses $s=0.05+0.9U_1U_2$ as a joint-feasibility score. The source outcome is $Y\mid s\sim\mathrm{Bernoulli}(s)$. Target correctness probability is $q=\operatorname{logistic}(\operatorname{logit}(s)+\delta)$ for $\delta\in\{-\log2,0,\log2\}$. This imposes controlled posterior shift; $\delta=0$ is an intentionally idealized common calibration mechanism. These are authored hypothetical generators with no external data, participants, or physical action. They do not establish realistic risk or cross-device construct equivalence.
+\section{Prospective synthetic benchmark}
+\subsection{Cross-domain cost-calibration matrix and falsification criteria}
+Table~\ref{tab:policy-p01-matrix} separates domain-specific error costs, fallback actions, and calibration requirements across the three simulated assistive environments.
+
+\begin{table}[h]
+\centering
+\caption{Cross-domain cost-calibration controls for selective abstention (MSC-POLICY-P01).}
+\label{tab:policy-p01-matrix}
+\begin{tabular}{p{0.22\linewidth}p{0.25\linewidth}p{0.25\linewidth}p{0.20\linewidth}}
+\hline
+\textbf{Domain} & \textbf{False-act cost} & \textbf{Fallback action} & \textbf{Calibration unit} \\
+\hline
+XR assistance & Distraction / step error & Suppress / hold cue & Participant $\times$ session \\
+Smart-home AAL & Unwanted / unsafe action & Ask / defer command & Independent home \\
+Simulated HRI & Safety-margin violation & Conservative stop & Simulation episode \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Falsification criteria}
+Cost-calibrated selective abstention is not supported relative to a domain-agnostic threshold if the 95\% cluster-bootstrap CI for the expected-loss difference spans zero across the prespecified cost ratios, or if calibration gains vanish under modest probability misspecification.
+
 \section{Evaluation and statistical protocol}
 Hold out each named domain in turn. Use independent family IDs and random streams for source calibration, source threshold selection, and target evaluation, distinct also across folds. Fit a shared logistic calibration on $\operatorname{logit}(s)$ using only the two source domains, with equal source-domain weights and mean logistic loss plus $10^{-4}$ times the squared Euclidean norm of both coefficients. Use one fixed threshold selected on a separate source split by minimizing observed normalized loss averaged equally over source domains and $r\in\{0.1,0.3,0.5\}$, on the grid $0,0.01,\ldots,1$; ties select the largest threshold. Both policies use the same fitted $p$; the adaptive policy alone varies the threshold at decision time with $r$. The fixed policy is thus cost-informed during source selection, rather than an arbitrary comparator. No target label, $q$, or shift parameter may tune either policy. The oracle receives $q$ and $r$ only for evaluation.
  
