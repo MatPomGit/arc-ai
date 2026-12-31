@@ -36,14 +36,14 @@ class Marker:
 class Rating:
     marker: Marker
     felt_valence: int
-    response_ns: int
+    response_onset_ns: int  # Observed beginning of the response phase.
 
     def validate(self) -> None:
         self.marker.validate()
         if type(self.felt_valence) is not int or not 1 <= self.felt_valence <= 9:
             raise ValueError("Expected a coded felt-valence rating from 1 to 9")
-        if type(self.response_ns) is not int or self.response_ns < self.marker.end_ns:
-            raise ValueError("Response precedes the end of the stimulus interval")
+        if type(self.response_onset_ns) is not int or self.response_onset_ns < self.marker.end_ns:
+            raise ValueError("Response onset precedes the end of the stimulus interval")
 
 
 def _index(markers: Iterable[Marker]) -> dict[tuple[str, str, str], list[Marker]]:
@@ -61,7 +61,11 @@ def audit_pairing(eeg: Iterable[Marker], face: Iterable[Marker],
     A repeated stimulus is permitted across trials, but a repeated full
     (person, run, trial) key in any stream is ambiguous. All unmatched keys
     remain in the union denominator. Reasons are mutually exclusive in the
-    order missing/duplicate, stimulus, clock, post-response, timing.
+    order missing/duplicate, stimulus, clock, post-response, no overlap, timing.
+    Intervals are half-open. The response onset must be independently observed,
+    not inferred from a rating completion time. The union counts only keys
+    appearing in at least one stream; an external trial manifest is required
+    to detect attempts absent from every stream.
     """
     if type(tolerance_ns) is not int or tolerance_ns < 0:
         raise ValueError("Tolerance must be a nonnegative integer")
@@ -70,11 +74,11 @@ def audit_pairing(eeg: Iterable[Marker], face: Iterable[Marker],
         rating.validate()
     streams = dict(eeg=_index(eeg), face=_index(face),
                    rating=_index(r.marker for r in rating_rows))
-    response = {r.marker.key: r.response_ns for r in rating_rows}
+    response = {r.marker.key: r.response_onset_ns for r in rating_rows}
     keys = set().union(*(s.keys() for s in streams.values()))
     reasons = Counter(dict.fromkeys(("ambiguous_or_missing", "stimulus_mismatch",
                                       "clock_mismatch", "post_response",
-                                      "timing_mismatch", "aligned_markers"), 0))
+                                      "no_common_overlap", "timing_mismatch", "aligned_markers"), 0))
     missing = {name: len(keys - stream.keys()) for name, stream in streams.items()}
     duplicates = {name: sum(len(v) > 1 for v in stream.values())
                   for name, stream in streams.items()}
@@ -90,6 +94,8 @@ def audit_pairing(eeg: Iterable[Marker], face: Iterable[Marker],
             reasons["clock_mismatch"] += 1
         elif max(e.end_ns, f.end_ns) > response[key]:
             reasons["post_response"] += 1
+        elif max(e.onset_ns, f.onset_ns, target.onset_ns) >= min(e.end_ns, f.end_ns, target.end_ns):
+            reasons["no_common_overlap"] += 1
         elif (max(e.onset_ns, f.onset_ns, target.onset_ns)
               - min(e.onset_ns, f.onset_ns, target.onset_ns) > tolerance_ns
               or max(e.end_ns, f.end_ns, target.end_ns)

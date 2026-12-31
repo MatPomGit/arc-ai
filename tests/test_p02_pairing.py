@@ -61,6 +61,25 @@ class PairingTests(unittest.TestCase):
                           tolerance_ns=100)
         self.assertEqual(r["classification"]["post_response"], 1)
 
+    def test_overlap_required_even_with_large_tolerance(self):
+        a = trial()
+        ref = Rating(a, 5, 400)
+        for start, expected in ((199, 1), (200, 0), (201, 0)):
+            with self.subTest(start=start):
+                r = audit_pairing([a], [replace(a, onset_ns=start, end_ns=300)],
+                                  [ref], tolerance_ns=500)
+                self.assertEqual(r["classification"]["aligned_markers"], expected)
+                self.assertEqual(r["classification"]["no_common_overlap"], 1-expected)
+
+    def test_half_open_response_onset_boundary(self):
+        a = trial()
+        for end, expected in ((200, 1), (201, 0)):
+            with self.subTest(end=end):
+                r = audit_pairing([a], [replace(a, end_ns=end)],
+                                  [Rating(a, 5, 200)], tolerance_ns=100)
+                self.assertEqual(r["classification"]["aligned_markers"], expected)
+                self.assertEqual(r["classification"]["post_response"], 1-expected)
+
     def test_invalid_units_intervals_identifiers_and_rating(self):
         a = trial()
         for changes in ({"onset_ns": float("nan")}, {"onset_ns": True},
