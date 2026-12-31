@@ -253,7 +253,7 @@
     },
     {
       "id": "MSC-AFFECT-P04",
-      "title": "Privacy-Preserving Facial Behaviour Estimation on Commodity RGB Cameras",
+      "title": "Privacy-Preserving Facial Behavior Estimation on Commodity RGB Cameras",
       "area": "edge-privacy",
       "research_state": "planned",
       "publication_stage": "concept",
@@ -453,7 +453,7 @@
     },
     {
       "id": "MSC-POLICY-P01",
-      "title": "Cost-Calibrated Selective Abstention Across XR, Smart Homes and Simulated HRI",
+      "title": "Cost-Calibrated Selective Abstention Across XR, Smart Homes, and Simulated HRI",
       "area": "adaptive",
       "research_state": "deferred",
       "publication_stage": "concept",
@@ -578,7 +578,7 @@
     },
     {
       "id": "MSC-ZAH-P06",
-      "title": "Predicting Social Uncanniness from Appearance, Motion and Contextual Expectation",
+      "title": "Predicting Social Uncanniness from Appearance, Motion, and Contextual Expectation",
       "area": "multimodal",
       "research_state": "deferred",
       "publication_stage": "concept",
