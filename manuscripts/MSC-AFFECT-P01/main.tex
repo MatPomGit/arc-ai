@@ -5,13 +5,15 @@
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
 \title{Sparse-Channel EEG Affect Representation Under Cross-Dataset and Montage Shift}
-\author{Scientific owner: Mateusz Pomianek}
+\author{Scientific owner: Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Prospective draft 0.1.1, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Portable affective EEG decoding is challenged by sensor density, electrode reference, participant identity, and acquisition-domain shift. This work specifies a controlled benchmark that separates the effect of channel sparsity from corpus and montage incompatibility. The proposed design uses subject-disjoint evaluation, auditable channel coordinates, train-only preprocessing, strong low-capacity baselines, and uncertainty at the participant level. Cross-corpus inference is permitted only when acquisition and label compatibility are established. This document is a methods-stage manuscript draft: no dataset rights, experiments, or predictive results are claimed as completed.
 \end{abstract}
+\noindent\textbf{Keywords:} EEG, affect representation, sparse channels, cross-dataset shift, montage shift
+
 \paragraph{Keywords.}
 EEG, domain shift, montage, calibration, participant-disjoint evaluation
 
@@ -20,6 +22,9 @@ EEG, domain shift, montage, calibration, participant-disjoint evaluation
 \input{sections/methods}
 \input{sections/results}
 \input{sections/discussion}
+\section{Ethics and regulatory status}
+No human-subjects data have been collected in this methodological work. Any subsequent empirical validation involving human participants will require institutional ethics approval, informed consent, and data-protection safeguards.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

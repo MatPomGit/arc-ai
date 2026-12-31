@@ -10,13 +10,15 @@
 \renewcommand{\@biblabel}[1]{}
 \makeatother
 \title{Privacy-Preserving Facial Behavior Estimation on Commodity RGB Cameras}
-\author{Scientific owner: Mateusz Pomianek}
+\author{Scientific owner: Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Prospective draft 0.1.3, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 What performance and system costs remain when facial pixels are never persisted? The manuscript defines a reproducible research design that tests an explicit methodological contribution against appropriate non-adaptive or low-capacity baselines. All comparisons are prospective; no empirical improvement or validated model performance is claimed at this stage.
 \end{abstract}
+\noindent\textbf{Keywords:} facial behavior estimation, privacy preservation, commodity RGB camera, edge computing
+
 \section{Introduction and related methodological problem}
 Facial movements do not establish an individual's emotional state \cite{barrett2019}. Prior work has compared extracted action units and image-based federated learning for valence and arousal prediction \cite{mase2023}. The proposed contribution here is a paired comparison of observable action-unit detection in two local, non-persistent configurations, together with a separate retention audit. The comparison does not imply anonymity or priority over all previous privacy-oriented approaches.
 \paragraph{Observable facial action and representation limits.}
@@ -41,6 +43,9 @@ Landmarks may retain identifying information. Non-persistence in the intended ap
 \section{Reproducibility and provenance}
 The original research plan is preserved in \texttt{source\_plan.md}; repository and exact source commit are recorded in \texttt{provenance.json}. No sensitive recordings or private credentials are embedded.
 % Keep these two rendered APA-style entries consistent with references.bib.
+\section{Conclusions}
+Privacy-preserving facial behavior estimation on commodity RGB cameras requires quantifying the utility loss induced by local processing and de-identification alongside hardware constraints. No participant recordings were collected; empirical benchmarking and ethics approval remain prerequisites.
+
 \begin{thebibliography}{1}
 \bibitem[Barrett et al., 2019]{barrett2019}
 Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M., \& Pollak, S. D. (2019).

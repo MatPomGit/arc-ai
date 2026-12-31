@@ -5,13 +5,15 @@
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
 \title{Deadline-Aware Multimodal Stream Scheduling Under Sensor Faults on Edge Nodes}
-\author{Scientific owner: Mateusz Pomianek}
+\author{Scientific owner: Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Prospective draft 0.1.1, 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Time-sensitive multimodal inference must balance output freshness, tail latency, throughput, and sensor reliability under finite resources. This manuscript specifies a reproducible edge benchmark comparing FIFO, latest-sample, bounded-queue, and quality- and deadline-aware schedulers with explicit drop accounting. Real-clock measurements, repeatability, and physical-node profiling are required to establish engineering value. The evaluation isolates queueing effects from the predictive accuracy of affect recognition. This is an unfrozen pre-preregistration methods draft; no preregistration, real-node benchmarks, improvements, or sensor-inference claims have yet been established.
 \end{abstract}
+\noindent\textbf{Keywords:} deadline-aware scheduling, multimodal streams, edge nodes, sensor faults, real-time systems
+
 \paragraph{Keywords.}
 edge computing, real-time streams, backpressure, deadlines, missingness
 
@@ -20,6 +22,9 @@ edge computing, real-time streams, backpressure, deadlines, missingness
 \input{sections/methods}
 \input{sections/results}
 \input{sections/discussion}
+\section{Limitations}
+No empirical hardware deployment or human-subjects evaluation has been completed yet. Scheduling behavior under real edge-device contention, thermal throttling, and correlated multi-sensor outages requires confirmation on target hardware.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

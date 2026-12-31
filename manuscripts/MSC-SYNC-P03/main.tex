@@ -5,13 +5,15 @@
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \title{Telemetry Age and Stale-Information Risk in Simulated Humanoid Safety Decisions}
-\author{Scientific owner: Mateusz Pomianek}
+\author{Scientific owner: Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Prospective draft 0.1.2, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 What fraction of safety decisions uses stale ROS 2 observations at different pipeline delays? This paper proposes a methodological evaluation, not a validated effect. We define a primary outcome, an independent validation strategy, and explicit stopping criteria. An exact two-state analytical example separates age from incorrect permissions and quantifies the cost of the gate in correct-permit coverage. The proposed transport replay has not been run; the examples do not establish robot safety.
 \end{abstract}
+\noindent\textbf{Keywords:} telemetry age, stale information, humanoid safety, risk simulation, real-time control
+
 \section{Research problem}
 What fraction of safety decisions uses stale ROS 2 observations at different pipeline delays? The research is framed around a verifiable computational property rather than a change of application context alone. Its scientific contribution requires an evidence-based comparison with prior work.
 \paragraph{Freshness and the decision oracle.}
@@ -66,6 +68,9 @@ The accompanying \texttt{analysis/age\_identity.py} enumerated all binary contin
 The analytical result is conditional on stationarity, a binary eligibility state, and independence of update age from state. More complex HRI tasks may require multidimensional context, continuous latent values, or human-intent estimates; the binary predicate is not a surrogate for these constructs. Transport disruptions correlated with workload or the state may change both the age distribution and mismatch probability. The proposal therefore reports the joint distribution of state and age when applicable, rather than extrapolating the stationary formula. The contribution remains IDEA\_REVIEW, distinct from general time alignment and atomic premise validation; it requires a separate defensible estimand, not a renamed application. No physical actuation, clinical, operational, or safety-certification claim follows from these examples.
 \section{Conclusions}
 This is a pre-experimental concept manuscript. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol, and an approved data or simulation pathway.
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

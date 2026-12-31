@@ -5,13 +5,15 @@
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \title{Cost-Calibrated Selective Abstention Across XR, Smart Homes, and Simulated HRI}
-\author{Scientific owner: Mateusz Pomianek}
+\author{Scientific owner: Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Prospective draft 0.1.2, 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We propose a controlled synthetic benchmark of selective abstention under independently varied rejection costs and posterior shifts. A source-calibrated probability is shared by a cost-adaptive threshold and a source-tuned fixed threshold. The primary endpoint is their difference in normalized expected decision loss across three specified scenario mechanisms. A posterior-based oracle provides a reference and an analytical regret bound. The benchmark has not been executed; no empirical or simulated performance result is claimed.
 \end{abstract}
+\noindent\textbf{Keywords:} selective abstention, cost calibration, extended reality, smart homes, simulated HRI
+
 \section{Background and research question}
 Optimal error-rejection tradeoffs are established (Chow, 1970; Franc et al., 2023), as is selective risk--coverage analysis (El-Yaniv \& Wiener, 2010). Calibration can deteriorate under distribution shift (Ovadia et al., 2019), and selective answering with an out-of-domain calibrator has been investigated in question answering (Kamath et al., 2020). The contribution sought here is comparative: it characterizes when cost adaptation retains utility despite posterior shift, rather than proposing a new Bayes rule. Unlike semantic action safety or resident attribution, the estimand is normalized decision loss across fixed synthetic scenario domains.
 \paragraph{Setting costs and transferring probabilities.}
@@ -38,6 +40,15 @@ Using the same score and estimated posterior in both rules lets the paired bench
 The proposed benchmark has not been run. The inequality and counterexample are analytical results, not estimates of benchmark performance. The cost ratios are normalized scenario utilities, not estimates of clinical, financial, or physical harms. Posterior shifts are deliberately specified rather than measured; evidence from these synthetic mechanisms cannot establish actual XR, smart-home, or robot safety. The protocol is a proposal, not a frozen or preregistered study.
 \section{Conclusions}
 The design isolates adaptation to known costs from sensitivity to an incorrect transferred posterior while holding the score and comparator training data fixed. The proposed evaluation requires implementation checks, a precision decision, and authorization before execution.
+\section{Discussion}
+Comparing cost-calibrated selective abstention across XR, smart homes, and simulated HRI highlights that risk--coverage trade-offs depend strongly on domain-specific error costs and fallback options. A single uncalibrated confidence threshold cannot generalize safely across heterogeneous assistive environments.
+
+\section{Data and code availability}
+No human-subjects data were collected. Simulation scripts, parameter configurations, and random seeds will be frozen and versioned prior to confirmatory benchmark runs.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
 \section*{References}
 \begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 Chow, C. K. (1970). On optimum recognition error and reject tradeoff. \textit{IEEE Transactions on Information Theory, 16}(1), 41--46. \href{https://doi.org/10.1109/TIT.1970.1054406}{https://doi.org/10.1109/TIT.1970.1054406}

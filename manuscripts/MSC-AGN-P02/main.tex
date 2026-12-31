@@ -5,7 +5,7 @@
 \usepackage[margin=27mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \title{Selective Face Identity Assistance for People with Prosopagnosia}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Concept draft, version 0.2.0, 2026-12-18}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
@@ -13,6 +13,8 @@
 \begin{abstract}
 Can a selective identity assistant reduce false identifications while preserving usable correct-identification coverage? This prospective concept outlines an offline benchmark using synthetic or properly licensed, consented face sets and opt-in known-person galleries, including unknown identities and changes in illumination or viewpoint. Covert identification is excluded, and no empirical results are available yet.
 \end{abstract}
+\noindent\textbf{Keywords:} prosopagnosia, selective assistance, face identity, uncertainty, assistive AI
+
 \section{Research question and hypothesis}
 Allowing abstention and user confirmation reduces erroneous identity suggestions relative to forced identification at an explicitly reported coverage.
 \section{Proposed method}
@@ -50,6 +52,15 @@ Use two-sided alpha 0.05, target power 0.80, and 95\% confidence intervals. Seco
 A reference simulation with 10,000 replicates per null and alternative configuration, five observations per independent cluster, random intercept SD 0.7, baseline logit -1.5, and log-odds contrast -0.3 yielded power 0.8830 and empirical type I error 0.0499 at 320 clusters. The paired cluster-mean $t$-test is a reference estimator, not the planned cluster bootstrap at matched coverage. The scenario does not establish a final sample size; coverage, confirmation, and identity or scenario dependence require dedicated simulation.
 \subsection{Dedicated sensitivity analysis}
 The preliminary generalized linear mixed model (GLMM) results (internal milestone E1.18) do not calibrate this identity-cluster benchmark. Generate paired scores for known and unknown identities, with variable gallery size, encounter counts, within-identity dependence, and illumination shift. Freeze the selective threshold on separate calibration identities. Evaluate the paired identity bootstrap at common coverage, preserving known/unknown strata; report unconditional error and coverage jointly. Determine the number of independent identities rather than the number of images.
+\section{Discussion}
+Evaluating selective face-identity assistance for prosopagnosia requires separating detection accuracy from the social and safety costs of false identifications. Abstaining when identity uncertainty is high protects users against misleading prompts, but its practical value must be assessed against reduced coverage and user workload during real-world interactions.
+
+\section{Conclusions}
+This protocol defines the criteria for evaluating selective face-identity assistance in prosopagnosia under explicit uncertainty abstention. Advancing to empirical trials requires clinical stakeholder input, privacy review, finalized power calibration, and institutional ethics approval.
+
+\section{Data and code availability}
+No human-subjects data have been collected. Methodological scripts, protocol specifications, and analysis code will be frozen and versioned prior to empirical validation.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

@@ -5,7 +5,7 @@
 \usepackage[margin=27mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \title{Uncertainty-Aware Multimodal AI for Communication Support in Aphasia}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Concept draft, version 0.2.0, 2026-12-18}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
@@ -13,6 +13,8 @@
 \begin{abstract}
 Does uncertainty-aware multimodal language assistance preserve intended meaning more reliably than text-only suggestions? This prospective concept outlines an offline benchmark with matched communication scenarios, ambiguous inputs, and an explicit clarification option, comparing text-only and multimodal suggestions given the same available task information. Initial development uses synthetic scenarios; licensed data and human ratings are qualified separately. No empirical results are available yet.
 \end{abstract}
+\noindent\textbf{Keywords:} aphasia, multimodal AI, uncertainty awareness, communication support, clinical safety
+
 \section{Research question and hypothesis}
 At comparable suggestion coverage, multimodal assistance with explicit confirmation reduces intent-mismatch errors relative to a text-only baseline.
 \section{Proposed method}
@@ -49,6 +51,15 @@ Use two-sided alpha 0.05, target power 0.80, and 95\% confidence intervals. Seco
 A reference simulation with 10,000 replicates per null and alternative configuration, five observations per independent cluster, random intercept SD 0.7, baseline logit -1.5, and log-odds contrast -0.3 yielded power 0.8830 and empirical type I error 0.0499 at 320 clusters. The paired cluster-mean $t$-test is a reference estimator, not the planned cluster bootstrap at matched coverage. The scenario does not establish a final sample size; coverage, confirmation, and identity or scenario dependence require dedicated simulation.
 \subsection{Dedicated sensitivity analysis}
 The four preliminary generalized linear mixed model (GLMM) calibrations (internal milestone E1.18) target binary clinical tasks, not the matched-coverage benchmark. Simulate paired policies within scenario families, with family sizes 5 and 10, varying baseline mismatch risk (0.10, 0.20, 0.30), within-pair discordance, family heterogeneity, and modality loss. Reproduce threshold selection on independent calibration scenarios, then test the paired family-cluster bootstrap on separate evaluation scenarios. Report achieved coverage, mismatch risk, Monte Carlo uncertainty, and failure counts; estimate power only for the prespecified common-coverage contrast.
+\section{Discussion}
+Uncertainty-aware multimodal support for aphasia must distinguish recognition confidence from communicative intent and patient autonomy. Because communication breakdowns carry asymmetric consequences, interface policies should preserve user agency and allow explicit override rather than automating consequential messages under high uncertainty.
+
+\section{Conclusions}
+This methodological framework outlines uncertainty-aware multimodal AI support for aphasia communication that prioritizes safe abstention and user control. Empirical validation requires clinical collaboration, accessibility testing, ethics approval, and participant consent procedures.
+
+\section{Data and code availability}
+No human-subjects data have been collected. Methodological scripts, protocol specifications, and analysis code will be frozen and versioned prior to empirical validation.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

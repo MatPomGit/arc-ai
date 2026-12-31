@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
 \title{Uncertainty-Gated Affective Adaptation for Single-User Digital Games}
-\author{Scientific owner: Mateusz Pomianek}
+\author{Scientific owner: Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Version 0.1.2, 23 December 2026}
 \begin{document}
 \setlength{\emergencystretch}{2em}
@@ -13,6 +13,8 @@
 \begin{abstract}
 Adaptive difficulty controllers use performance observations to change the challenge presented to a player. Unreliable observations create a choice between potentially inappropriate interventions and withholding adjustments that would have been beneficial. This study formalizes that choice for bounded step controllers in single-user puzzle-game simulations. We distinguish measurement quality from true task success and define a paired, fixed-horizon evaluation against an otherwise identical ungated policy. An analytical one-step condition identifies when withholding an interior difficulty increment increases or decreases absolute target deviation. Exact enumeration of a finite rational grid demonstrates that the direction of the effect depends on current deviation, observation error, and the response to a difficulty step. The calculation neither estimates the prevalence of faults nor establishes a trajectory-wide benefit. A prospective closed-loop benchmark separates stationary response, learning, sensor corruption, and dropout through independent held-out scenarios, accounting for abstention, overshoot, and recovery. No human data or affect measurements are used. The framework makes the incremental value of gating falsifiable without confounding it with controller complexity or treating a performance target as evidence of enjoyment.
 \end{abstract}
+\noindent\textbf{Keywords:} uncertainty gating, affective adaptation, digital games, single-user simulation, abstention
+
 \paragraph{Keywords.} Dynamic difficulty adjustment, uncertainty gating, closed-loop evaluation, simulation
 \section{Introduction and related methodological problem}
 Does uncertainty gating reduce synthetic player challenge-target deviation compared with an otherwise identical performance controller? The scientific goal is to distinguish a genuine computational contribution from gains due to subject overlap, dataset bias, confounded acquisition settings, or favorable synthetic conditions.
@@ -74,6 +76,12 @@ No empirical dataset analysis or confirmatory trajectory comparison has been com
 Synthetic response assumptions, feedback dependence, and fault distributions limit external validity. Stability under missingness is an untested objective, not a result. No within-person or human benefit claim is supported. A replication, comparison, or extension may contribute if its scientific value is demonstrated against prior work.
 \section{Reproducibility and provenance}
 The original research plan is preserved in \texttt{source\_plan.md}; repository and exact source commit are recorded in \texttt{provenance.json}. No sensitive recordings or private credentials are embedded.
+\section{Conclusions}
+Uncertainty-gated affective adaptation in single-user games provides a controlled testbed for weighing adaptation gains against erroneous interventions. Findings remain restricted to the modeled simulation assumptions until validated with empirical user studies.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

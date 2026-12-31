@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \title{Uncertain Android Camera Latency in Mobile Gaze-to-Game Alignment}
-\author{Scientific owner: Mateusz Pomianek}
+\author{Scientific owner: Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Prospective draft 0.1.2, 23 December 2026}
 \usepackage{booktabs}
 \begin{document}
@@ -13,6 +13,8 @@
 \begin{abstract}
 Accurate spatial gaze estimation does not ensure that a sample is attributed to the correct game event. This study formulates the distinct problem of acquisition and processing latency conditional on observable camera states. Under absolute-error loss, population medians for each condition cannot have higher risk than the best constant offset if the target distribution is stable. We derive the finite-calibration risk for a two-state latency distribution and enumerate 36 illustrative configurations. With 21 calibration events per state, the illustrative matched distribution yields an expected reduction of 17.97 ms, but reversing the conditional distributions yields an increased error of the same magnitude. These exact model calculations demonstrate why calibration cannot be assumed transferable. The proposed benchmark compares pooled and condition-specific calibration on independently timed events, reporting session-level error, prediction-interval coverage, width, and attribution ambiguity. Device calibration, empirical evaluation, and protocol activation remain outstanding; the diagnostic provides no estimate of real camera performance or gaze accuracy.
 \end{abstract}
+\noindent\textbf{Keywords:} Android camera latency, mobile eye tracking, gaze-to-game alignment, timing uncertainty, simulation
+
 \section{Research problem}
 Can explicit camera-latency uncertainty improve temporal attribution of gaze to 2D game events? The quantity of interest is the error in assigning a camera-derived observation to an independently established game-event time. It is not the accuracy of gaze point estimation. Camera metadata can establish a time convention but do not by themselves validate the physical appearance time of a stimulus.
 \paragraph{Estimating spatial gaze does not establish alignment.}
@@ -57,6 +59,9 @@ The exact enumeration (36 configurations: three odd calibration sizes, three tra
 IDEA\_HOLD: do not duplicate the same synchronization method proposed under MSC-SYNC-P01. A separate manuscript requires a distinct estimand and independently defensible scientific value, not just a renamed application, sensor set, or population.
 \section{Conclusions}
 The mathematical diagnostic identifies a condition under which latency calibration could reduce attribution error and a counterexample under distribution shift. The manuscript remains a pre-experimental concept. Research activation requires an evidence-backed scientific contribution decision, a frozen study protocol, and an approved data or simulation pathway.
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
