@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-AFFECT-P08
   title: Deadline-Aware Multimodal Stream Scheduling Under Sensor Faults on Edge Nodes
   area: edge-privacy

@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 20
   id: MSC-SYNC-P01
   title: Smartphone–EEG Clock Drift and Time-Dependent Self-Regulation Metrics
   area: temporal

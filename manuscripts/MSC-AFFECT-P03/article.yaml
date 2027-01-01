@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 30
   id: MSC-AFFECT-P03
   title: Longitudinal Drift-Aware Personal Workload Estimation With Label-Efficient Recalibration
   area: adaptive

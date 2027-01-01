@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 20
   id: MSC-AR-P19
   title: Cross-Cultural Transfer of Affective Models Between Polish and Sri Lankan Contexts
   area: domain-transfer

@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-AR-P20
   title: Counterfactual Evaluation of XR Intervention Policies With Incomplete Interaction Logs
   area: adaptive

@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-AFFECT-P02
   title: Calibrated Multimodal Affect Fusion Under Asynchrony and Missing Sensors
   area: multimodal

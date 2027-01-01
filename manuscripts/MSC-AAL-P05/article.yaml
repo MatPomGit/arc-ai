@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-AAL-P05
   title: Continual Routine Learning Under Drift and Missing Smart-Home Events
   area: aal

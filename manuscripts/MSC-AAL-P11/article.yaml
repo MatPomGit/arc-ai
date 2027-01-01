@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 30
   id: MSC-AAL-P11
   title: Selective Resident Attribution Under Unidentifiable Multi-Occupant ADL Signals
   area: aal
