@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from article_metadata import assemble, document, dumps, load_article, parse, paper_record, study_record
+from article_metadata import assemble, document, dumps, load_article, parse, paper_record, study_record, validate
 from migrate_article import apply, legacy_targets, prepare
 
 
@@ -214,3 +214,39 @@ class ArticleMetadataTests(unittest.TestCase):
             self.assertEqual(before, (first / "article.yaml").read_bytes())
             self.assertTrue((second / "article.yaml").is_file())
             self.assertFalse((second / "study.md").exists())
+
+    def test_completion_percent_optional_validated_and_not_projected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, _, _, _ = self.fixture(tmp)
+            data, _ = prepare(folder)
+            self.assertIsNone(data["metadata"]["completion_percent"])
+            legacy = paper_record(data)
+            self.assertNotIn("completion_percent", legacy)
+            for value in (None, 0, 25, 100):
+                with self.subTest(value=value):
+                    data["metadata"]["completion_percent"] = value
+                    validate(data)
+                    self.assertEqual(value, parse(dumps(data))["metadata"]["completion_percent"])
+                    self.assertEqual(legacy, paper_record(data))
+            for value in (-1, 101, True, False, "25", 25.0, []):
+                with self.subTest(value=value), self.assertRaisesRegex(ValueError, "completion_percent"):
+                    data["metadata"]["completion_percent"] = value
+                    validate(data)
+            data["metadata"].pop("completion_percent")
+            validate(data)
+            self.assertEqual(legacy, paper_record(data))
+
+    def test_completion_percent_survives_mixed_migration(self):
+        for value in (None, 35):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                folder, _, _, _ = self.fixture(tmp)
+                data, paths = prepare(folder)
+                if value is None:
+                    data["metadata"].pop("completion_percent")
+                else:
+                    data["metadata"]["completion_percent"] = value
+                apply(folder, data, paths, False)
+                restored, paths = prepare(folder, compare_existing=True)
+                self.assertEqual(data, restored)
+                apply(folder, restored, paths, True)
+                self.assertEqual(data, load_article(folder))

@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-SYNC-P02
   title: Uncertain Android Camera Latency in Mobile Gaze-to-Game Alignment
   area: temporal

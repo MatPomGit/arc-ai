@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 35
   id: MSC-AFFECT-P06
   title: Uncertainty-Gated Affective Adaptation for Single-User Digital Games
   area: adaptive

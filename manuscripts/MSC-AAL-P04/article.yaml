@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 40
   id: MSC-AAL-P04
   title: Safety-Constrained Local Intent Grounding for Ambiguous Smart-Home Commands
   area: aal

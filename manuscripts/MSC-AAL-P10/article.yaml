@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 30
   id: MSC-AAL-P10
   title: Identifiability-Aware Minimal Sensor Sets for Reliable ADL Monitoring
   area: aal

@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-AFFECT-P04
   title: Privacy-Preserving Facial Behavior Estimation on Commodity RGB Cameras
   area: edge-privacy

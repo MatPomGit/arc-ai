@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 20
   id: MSC-AAL-P03
   title: Lightweight Temporal Anomaly Detection for Smart-Home Activities of Daily Living
   area: aal

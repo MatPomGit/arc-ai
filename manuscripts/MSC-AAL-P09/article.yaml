@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 20
   id: MSC-AAL-P09
   title: A Privacy–Utility Frontier for Temporal Coarsening of Smart-Home Events
   area: edge-privacy

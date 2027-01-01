@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 50
   id: MSC-AAL-P01
   title: Privacy-Aware Fault-Tolerant Edge AI Architecture for Assisted Living
   area: aal

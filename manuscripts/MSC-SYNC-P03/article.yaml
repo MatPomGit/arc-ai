@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-SYNC-P03
   title: Telemetry Age and Stale-Information Risk in Simulated Humanoid Safety Decisions
   area: temporal
