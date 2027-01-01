@@ -235,3 +235,18 @@ class ArticleMetadataTests(unittest.TestCase):
             data["metadata"].pop("completion_percent")
             validate(data)
             self.assertEqual(legacy, paper_record(data))
+
+    def test_completion_percent_survives_mixed_migration(self):
+        for value in (None, 35):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                folder, _, _, _ = self.fixture(tmp)
+                data, paths = prepare(folder)
+                if value is None:
+                    data["metadata"].pop("completion_percent")
+                else:
+                    data["metadata"]["completion_percent"] = value
+                apply(folder, data, paths, False)
+                restored, paths = prepare(folder, compare_existing=True)
+                self.assertEqual(data, restored)
+                apply(folder, restored, paths, True)
+                self.assertEqual(data, load_article(folder))
