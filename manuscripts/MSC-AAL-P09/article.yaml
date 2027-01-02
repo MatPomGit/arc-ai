@@ -123,7 +123,7 @@ roadmap:
     | T06 | Ocenić niepewność frontu i wrażliwość na model rekonstrukcji; raport. | T05 | BLOCKED |
     | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-    Następne zadanie: T01 po uzyskaniu nowego dowodu kwalifikacji danych lub decyzji właściciela o ścieżce syntetycznej; T02 dopiero po GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+    Następne zadanie: T01, kwalifikacja projektu całkowicie syntetycznego, jawnych etykiet i odrębności od P01/P03; T02 dopiero po GO dla protokołu syntetycznego. Ścieżka empiryczna pozostaje NO-GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
     ## Audyt metodologiczny T01 (2026-12-13, PARTIAL)
 
@@ -149,6 +149,10 @@ roadmap:
 
     Rozstrzygnięcie: rekomendacja NO-GO dla obecnej ścieżki empirycznej przy dostępnych dowodach; odrębność oraz ograniczony model zagrożeń uzasadnione, brak kwalifikowanego wspólnego materiału. T01 pozostaje PARTIAL do decyzji właściciela i potwierdzenia źródła lub odrębnie zatwierdzonej ścieżki wyłącznie syntetycznej. Ta ostatnia pozwoli ocenić własności generatora, nie prywatność rzeczywistych gospodarstw. Nie aktywowano badania, nie pobierano śladów, nie uruchamiano benchmarku; T02–T07 pozostają zależne od T01 GO. Nie powtarzać kwalifikacji bez nowego dowodu.
 
+
+    ## Decyzja metodologiczna (2027-01-02)
+
+    Na podstawie upoważnienia właściciela wybrano wyłącznie benchmark w całości generowanych fikcyjnych gospodarstw, z jawnymi etykietami rutyn i anomalii zdarzeniowych wygenerowanymi bez danych osobowych lub rzeczywistych śladów. Pierwotna ścieżka empiryczna pozostaje NO-GO. W T01 potwierdzić odrębność od P01/P03, rozłączność gospodarstw i rodzin/seedów generatora oraz jawne modele zagrożeń. T02 zamrozi przed testem rodzinę generatorów (włącznie z przesunięciem rozkładu), proporcje klas, regułę detekcji, metryki utility, budżety treningu oraz poziomy agregacji, wybór progu i modeli porównawczych tylko na walidacji. Główny estymand zachowuje sparowaną różnicę przewagi rekonstrukcji nad priorem względem surowej reprezentacji przy zamrożonych ograniczeniach recall i fałszywych alarmów. Gdy ograniczenia nie są spełnione, raportować wyłącznie uzyskane metryki i opisowy front bez zmiany wyboru po teście. To odrębny benchmark zachowania modelu w warunkach generatora, a nie dowód ochrony prywatności, anonimizacji lub skuteczności na rzeczywistych gospodarstwach. T01 pozostaje PARTIAL do przeglądu literatury i potwierdzenia wiarygodności generatora. Formalny opis i manuskrypt zaktualizować w T02 przed zamrożeniem; nie pozyskiwać danych rzeczywistych, nie podejmować rekrutacji. Stan DEFER, brak zamrożenia i brak wyników pozostają bez zmian.
 
     ## Ścieżka publikacyjna do zgłoszenia
 

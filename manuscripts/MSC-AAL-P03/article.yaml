@@ -123,7 +123,7 @@ roadmap:
     | T06 | Ocenić rzadkie zdarzenia i odporność na zmianę gospodarstwa; raport. | T05 | BLOCKED |
     | T07 | Zredagować zweryfikowane wyniki i przeprowadzić odbiór manuskryptu; kompilacja i decyzja właściciela. | T06 | BLOCKED |
 
-    Następne zadanie: T01, decyzja właściciela po ocenie zgodności rozdzielczości etykiet z estymandem. Rekomendacja: NO-GO dla pierwotnego protokołu przy obecnych dowodach; rozważyć odrębnie zatwierdzoną zmianę na benchmark metodologiczny. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
+    Następne zadanie: T01, kwalifikacja licencji, rozdzielności domów i schematu etykiet MIRATAR dla wybranej ścieżki dobowej oraz porównanie wkładu z literaturą. T02 przygotowuje nowy estymand; pierwotny protokół zdarzeniowy pozostaje NO-GO. Odbiór wymaga odnośnika do dowodu i exact SHA; statusy początkowe nie cofają wcześniejszego postępu. Bez aktywacji IDEA/HOLD bez zgody właściciela.
 
 
     ### T01: dowód częściowy (2026-12-10)
@@ -156,6 +156,10 @@ roadmap:
 
     Wniosek: dostępna licencja i szeroka baza domów rozwiązują część problemu dostępności materiału, nie problem identyfikowalności zdarzeń. Nie klasyfikować niezaetykietowanych okien jako potwierdzonej normy ani rzadkich etykiet ADL jako prawdy referencyjnej anomalii. Nadal NO-GO dla pierwotnego estymandu; ewentualny benchmark syntetyczny lub dobowy wymaga odrębnej decyzji właściciela. Nie pobierano danych, nie aktywowano badania, nie zmieniono protokołu ani rejestru. Wznowienie T01 tylko po nowym dowodzie kwalifikowanych adnotacji lub zatwierdzonej zmianie estymandu; nie powtarzać przeglądu przy niezmienionych przesłankach.
 
+
+    ## Decyzja metodologiczna (2027-01-02)
+
+    Na podstawie upoważnienia właściciela do samodzielnych decyzji wybrano odrębny, niskokosztowy benchmark dobowych syntetycznych odstępstw na MIRATAR jako kierunek dalszej pracy, warunkowo względem praw i kwalifikacji danych. Pierwotny estymand zdarzeniowy pozostaje NO-GO; nie zastępowano jego etykiet. T01 pozostaje PARTIAL do potwierdzenia praw, rozłączności unikalnych domów, schematu etykiet dnia i odrębności wkładu; przy braku kwalifikacji HOLD, bez dowolnej zmiany źródła. T02 zdefiniuje sparowaną różnicę średniej czułości na doby z kontrolowanym syntetycznym odstępstwem dla lekkiego modelu Markowa/HMM i prostej reguły czasu trwania/pory dnia, przy wspólnym zamrożonym budżecie fałszywych alarmów na dobę. Progi i scenariusze brakujących sensorów wybierać tylko na rozłącznych domach rozwojowych i walidacyjnych; test bez dostrajania. Raportować osiągnięte obciążenie alarmami, niepewność po domach, koszt obliczeń i ograniczenia generatora; rozbieżny budżet wyklucza twierdzenie o przewadze przy tym samym obciążeniu. Brak klinicznej inferencji, nowych pomiarów lub deklaracji skuteczności w rzeczywistych anomaliach. Formalny opis i manuskrypt dokumentują dotychczasową koncepcję zdarzeniową; w T02 należy je spójnie zaktualizować do nowego estymandu przed zamrożeniem. Stan DEFER i brak wyników pozostają bez zmian. Dane MIRATAR nie zostały pobrane ani zakwalifikowane; ponowny odczyt DOI w tym przebiegu nie był dostępny.
 
     ## Ścieżka publikacyjna do zgłoszenia
 
